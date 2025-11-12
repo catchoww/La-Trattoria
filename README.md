@@ -2,12 +2,12 @@
 
 ## Auteurs
 
-Noa RE
-Nathan GROSS
-Mathis JEUDI
-Antoine MATHIEU
-Raphael VERY
+- Noa RE
+- Nathan GROSS
+- Mathis JEUDI
+- Antoine MATHIEU
+- Raphael VERY
 
 ## Installation / Configuration
 
-<- A remplir ->
+<-- A remplir -->
