@@ -75,6 +75,31 @@
         "symfony/polyfill-php82": "*"
     },
     "scripts": {
+	"start" : [
+            "Composer\\Config::disableProcessTimeout",
+            "symfony serve"
+        ],
+        "test:phpcs" : [
+            "php-cs-fixer fix --dry-run"
+        ],
+        "fix:phpcs": [
+            "php-cs-fixer fix"
+        ],
+        "test:twigcs" : [
+            "vendor/bin/twig-cs-fixer lint"
+        ],
+        "fix:twigcs": [
+            "vendor/bin/twig-cs-fixer lint --fix"
+        ],
+        "test" : [
+            "@test:phpcs",
+            "@test:twigcs",
+            "@test:codeception"
+        ],
+        "fix" : [
+            "@fix:phpcs",
+            "@fix:twigcs"
+        ],
         "auto-scripts": {
             "cache:clear": "symfony-cmd",
             "assets:install %PUBLIC_DIR%": "symfony-cmd",
@@ -87,6 +112,15 @@
             "@auto-scripts"
         ]
     },
+    "scripts-descriptions": {
+        "start": "Démarre le serveur",
+        "test:phpcs": "Exécute tous les tests de formatage du code PHP",
+        "fix:phpcs": "Corrige toutes les erreurs de formatage du code PHP",
+        "test:twigcs": "Exécute tous les tests de formatage du code TWIG",
+        "fix:twigcs": "Corrige toutes les erreurs de formatage du code TWIG",
+        "test": "Exécute tous les tests",
+        "fix": "Corrige les erreurs de formatage du code PHP et TWIG"
+    },
     "conflict": {
         "symfony/symfony": "*"
     },
@@ -97,12 +131,17 @@
         }
     },
     "require-dev": {
+        "codeception/codeception": "^5.3",
+        "codeception/module-asserts": "^3.2",
+        "codeception/module-symfony": "^3.7",
+        "friendsofphp/php-cs-fixer": "^3.89",
         "phpunit/phpunit": "^12.4",
         "symfony/browser-kit": "7.3.*",
         "symfony/css-selector": "7.3.*",
         "symfony/debug-bundle": "7.3.*",
         "symfony/maker-bundle": "^1.0",
         "symfony/stopwatch": "7.3.*",
-        "symfony/web-profiler-bundle": "7.3.*"
+        "symfony/web-profiler-bundle": "7.3.*",
+        "vincentlanglet/twig-cs-fixer": "^3.10"
     }
 }
