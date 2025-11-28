@@ -1,0 +1,50 @@
+<?php
+
+namespace App\Entity;
+
+use App\Repository\TablesRepository;
+use Doctrine\ORM\Mapping as ORM;
+
+#[ORM\Entity(repositoryClass: TablesRepository::class)]
+class Tables
+{
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column]
+    private ?int $id = null;
+
+    #[ORM\Column]
+    private ?int $nbPlaces = null;
+
+    #[ORM\Column]
+    private ?int $idSalle = null;
+
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+
+    public function getNbPlaces(): ?int
+    {
+        return $this->nbPlaces;
+    }
+
+    public function setNbPlaces(int $nbPlaces): static
+    {
+        $this->nbPlaces = $nbPlaces;
+
+        return $this;
+    }
+
+    public function getIdSalle(): ?int
+    {
+        return $this->idSalle;
+    }
+
+    public function setIdSalle(int $idSalle): static
+    {
+        $this->idSalle = $idSalle;
+
+        return $this;
+    }
+}
