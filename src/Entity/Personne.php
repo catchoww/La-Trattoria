@@ -8,7 +8,12 @@ use Doctrine\ORM\Mapping as ORM;
 #[ORM\Entity(repositoryClass: PersonneRepository::class)]
 #[ORM\InheritanceType('JOINED')]
 #[ORM\DiscriminatorColumn(name: 'type', type: 'string')]
-#[ORM\DiscriminatorMap(['personne' => Personne::class, 'client' => Client::class])]
+#[ORM\DiscriminatorMap([
+    'personne' => Personne::class,
+    'client' => Client::class,
+    'proprietaire' => Proprietaire::class,
+    'serveur' => Serveur::class, 
+])]
 class Personne
 {
     #[ORM\Id]
