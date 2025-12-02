@@ -25,6 +25,9 @@ class Restaurant
     #[ORM\Column]
     private ?int $idSalleResto = null;
 
+    #[ORM\OneToOne(inversedBy: 'leResto', cascade: ['persist', 'remove'])]
+    private ?SalleRestaurant $laSalleR = null;
+
 
 
     public function getId(): ?int
@@ -76,6 +79,18 @@ class Restaurant
     public function setIdSalleResto(int $idSalleResto): static
     {
         $this->idSalleResto = $idSalleResto;
+
+        return $this;
+    }
+
+    public function getLaSalleR(): ?SalleRestaurant
+    {
+        return $this->laSalleR;
+    }
+
+    public function setLaSalleR(?SalleRestaurant $laSalleR): static
+    {
+        $this->laSalleR = $laSalleR;
 
         return $this;
     }

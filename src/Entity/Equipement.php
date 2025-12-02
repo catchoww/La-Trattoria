@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\EquipementRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
@@ -28,6 +30,17 @@ class Equipement
 
     #[ORM\Column]
     private ?int $dureeGarantieEquip = null;
+
+    /**
+     * @var Collection<int, Stock>
+     */
+    #[ORM\ManyToMany(targetEntity: Stock::class, mappedBy: 'lesEquip')]
+    private Collection $lesStockes;
+
+    public function __construct()
+    {
+        $this->lesStockes = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -91,6 +104,33 @@ class Equipement
     public function setDureeGarantieEquip(int $dureeGarantieEquip): static
     {
         $this->dureeGarantieEquip = $dureeGarantieEquip;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Stock>
+     */
+    public function getLesStockes(): Collection
+    {
+        return $this->lesStockes;
+    }
+
+    public function addLesStocke(Stock $lesStocke): static
+    {
+        if (!$this->lesStockes->contains($lesStocke)) {
+            $this->lesStockes->add($lesStocke);
+            $lesStocke->addLesEquip($this);
+        }
+
+        return $this;
+    }
+
+    public function removeLesStocke(Stock $lesStocke): static
+    {
+        if ($this->lesStockes->removeElement($lesStocke)) {
+            $lesStocke->removeLesEquip($this);
+        }
 
         return $this;
     }

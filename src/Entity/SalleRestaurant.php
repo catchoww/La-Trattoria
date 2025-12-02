@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\SalleRestaurantRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: SalleRestaurantRepository::class)]
@@ -30,6 +32,20 @@ class SalleRestaurant
 
     #[ORM\Column]
     private ?int $idResto = null;
+
+    #[ORM\OneToOne(mappedBy: 'laSalleR', cascade: ['persist', 'remove'])]
+    private ?Restaurant $leResto = null;
+
+    /**
+     * @var Collection<int, Tables>
+     */
+    #[ORM\OneToMany(targetEntity: Tables::class, mappedBy: 'laSalleResto')]
+    private Collection $lesTables;
+
+    public function __construct()
+    {
+        $this->lesTables = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -104,6 +120,58 @@ class SalleRestaurant
     public function setIdResto(int $idResto): static
     {
         $this->idResto = $idResto;
+
+        return $this;
+    }
+
+    public function getLeResto(): ?Restaurant
+    {
+        return $this->leResto;
+    }
+
+    public function setLeResto(?Restaurant $leResto): static
+    {
+        // unset the owning side of the relation if necessary
+        if ($leResto === null && $this->leResto !== null) {
+            $this->leResto->setLaSalleR(null);
+        }
+
+        // set the owning side of the relation if necessary
+        if ($leResto !== null && $leResto->getLaSalleR() !== $this) {
+            $leResto->setLaSalleR($this);
+        }
+
+        $this->leResto = $leResto;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Tables>
+     */
+    public function getLesTables(): Collection
+    {
+        return $this->lesTables;
+    }
+
+    public function addLesTable(Tables $lesTable): static
+    {
+        if (!$this->lesTables->contains($lesTable)) {
+            $this->lesTables->add($lesTable);
+            $lesTable->setLaSalleResto($this);
+        }
+
+        return $this;
+    }
+
+    public function removeLesTable(Tables $lesTable): static
+    {
+        if ($this->lesTables->removeElement($lesTable)) {
+            // set the owning side to null (unless already changed)
+            if ($lesTable->getLaSalleResto() === $this) {
+                $lesTable->setLaSalleResto(null);
+            }
+        }
 
         return $this;
     }

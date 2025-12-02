@@ -19,6 +19,9 @@ class Tables
     #[ORM\Column]
     private ?int $idSalle = null;
 
+    #[ORM\ManyToOne(inversedBy: 'lesTables')]
+    private ?SalleRestaurant $laSalleResto = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -44,6 +47,18 @@ class Tables
     public function setIdSalle(int $idSalle): static
     {
         $this->idSalle = $idSalle;
+
+        return $this;
+    }
+
+    public function getLaSalleResto(): ?SalleRestaurant
+    {
+        return $this->laSalleResto;
+    }
+
+    public function setLaSalleResto(?SalleRestaurant $laSalleResto): static
+    {
+        $this->laSalleResto = $laSalleResto;
 
         return $this;
     }
