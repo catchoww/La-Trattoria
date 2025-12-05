@@ -21,6 +21,9 @@ class Serveur extends Personne
     #[ORM\OneToOne(mappedBy: 'serveur', cascade: ['persist', 'remove'])]
     private ?ContratEmbauche $contratEmbauche = null;
 
+    #[ORM\ManyToOne(inversedBy: 'serveurs')]
+    private ?SalleRestaurant $salle = null;
+
     public function getMatricule(): ?int
     {
         return $this->matricule;
@@ -67,6 +70,18 @@ class Serveur extends Personne
         }
 
         $this->contratEmbauche = $contratEmbauche;
+        return $this;
+    }
+
+    public function getSalle(): ?SalleRestaurant
+    {
+        return $this->salle;
+    }
+
+    public function setSalle(?SalleRestaurant $salle): static
+    {
+        $this->salle = $salle;
+
         return $this;
     }
 }

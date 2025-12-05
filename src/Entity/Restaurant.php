@@ -28,6 +28,10 @@ class Restaurant
     #[ORM\OneToOne(inversedBy: 'leResto', cascade: ['persist', 'remove'])]
     private ?SalleRestaurant $laSalleR = null;
 
+    #[ORM\ManyToOne(inversedBy: 'resto')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Proprietaire $proprio = null;
+
 
 
     public function getId(): ?int
@@ -91,6 +95,18 @@ class Restaurant
     public function setLaSalleR(?SalleRestaurant $laSalleR): static
     {
         $this->laSalleR = $laSalleR;
+
+        return $this;
+    }
+
+    public function getProprio(): ?Proprietaire
+    {
+        return $this->proprio;
+    }
+
+    public function setProprio(?Proprietaire $proprio): static
+    {
+        $this->proprio = $proprio;
 
         return $this;
     }

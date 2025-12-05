@@ -42,9 +42,16 @@ class SalleRestaurant
     #[ORM\OneToMany(targetEntity: Tables::class, mappedBy: 'laSalleResto')]
     private Collection $lesTables;
 
+    /**
+     * @var Collection<int, Serveur>
+     */
+    #[ORM\OneToMany(targetEntity: Serveur::class, mappedBy: 'salle')]
+    private Collection $serveurs;
+
     public function __construct()
     {
         $this->lesTables = new ArrayCollection();
+        $this->serveurs = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -170,6 +177,36 @@ class SalleRestaurant
             // set the owning side to null (unless already changed)
             if ($lesTable->getLaSalleResto() === $this) {
                 $lesTable->setLaSalleResto(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Serveur>
+     */
+    public function getServeurs(): Collection
+    {
+        return $this->serveurs;
+    }
+
+    public function addServeur(Serveur $serveur): static
+    {
+        if (!$this->serveurs->contains($serveur)) {
+            $this->serveurs->add($serveur);
+            $serveur->setSalle($this);
+        }
+
+        return $this;
+    }
+
+    public function removeServeur(Serveur $serveur): static
+    {
+        if ($this->serveurs->removeElement($serveur)) {
+            // set the owning side to null (unless already changed)
+            if ($serveur->getSalle() === $this) {
+                $serveur->setSalle(null);
             }
         }
 
