@@ -21,6 +21,13 @@ class Commande
     #[ORM\ManyToMany(targetEntity: Mets::class, inversedBy: 'lesComs')]
     private Collection $lesMets;
 
+    #[ORM\Column]
+    private ?\DateTime $jourPrep = null;
+
+    #[ORM\ManyToOne(inversedBy: 'commandes')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Tables $tableAServir = null;
+
     public function __construct()
     {
         $this->lesMets = new ArrayCollection();
@@ -51,6 +58,30 @@ class Commande
     public function removeLesMet(Mets $lesMet): static
     {
         $this->lesMets->removeElement($lesMet);
+
+        return $this;
+    }
+
+    public function getJourPrep(): ?\DateTime
+    {
+        return $this->jourPrep;
+    }
+
+    public function setJourPrep(\DateTime $jourPrep): static
+    {
+        $this->jourPrep = $jourPrep;
+
+        return $this;
+    }
+
+    public function getTableAServir(): ?Tables
+    {
+        return $this->tableAServir;
+    }
+
+    public function setTableAServir(?Tables $tableAServir): static
+    {
+        $this->tableAServir = $tableAServir;
 
         return $this;
     }
