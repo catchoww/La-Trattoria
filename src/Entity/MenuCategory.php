@@ -24,6 +24,8 @@ class MenuCategory
     #[ORM\OneToMany(targetEntity: MenuItem::class, mappedBy: 'menuCategory')]
     private Collection $menuItems;
 
+
+
     public function __construct()
     {
         $this->menuItems = new ArrayCollection();

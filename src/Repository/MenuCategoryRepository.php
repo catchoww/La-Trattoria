@@ -17,7 +17,7 @@ class MenuCategoryRepository extends ServiceEntityRepository
     }
 
     //    /**
-    //     * @return MenuCategory[] Returns an array of MenuCategory objects
+    //     * @return MenuCategoryFixtures[] Returns an array of MenuCategoryFixtures objects
     //     */
     //    public function findByExampleField($value): array
     //    {
@@ -31,7 +31,7 @@ class MenuCategoryRepository extends ServiceEntityRepository
     //        ;
     //    }
 
-    //    public function findOneBySomeField($value): ?MenuCategory
+    //    public function findOneBySomeField($value): ?MenuCategoryFixtures
     //    {
     //        return $this->createQueryBuilder('m')
     //            ->andWhere('m.exampleField = :val')
