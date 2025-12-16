@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Menu{% endblock %}
+
+{% block main %}
+    {% for category in categories %}
+        <h2>{{ category.name }}</h2>
+        <ul>
+            {% for item in category.menuItems %}
+                <li>{{ item.name }} - {{ item.price|number_format(2, ',', ' ') }} €</li>
+            {% endfor %}
+        </ul>
+    {% endfor %}
+{% endblock %}
