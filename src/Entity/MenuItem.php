@@ -19,6 +19,9 @@ class MenuItem
     #[ORM\Column]
     private ?float $price = null;
 
+    #[ORM\ManyToOne(inversedBy: 'menuItems')]
+    private ?MenuCategory $menuCategory = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -44,6 +47,18 @@ class MenuItem
     public function setPrice(float $price): static
     {
         $this->price = $price;
+
+        return $this;
+    }
+
+    public function getMenuCategory(): ?MenuCategory
+    {
+        return $this->menuCategory;
+    }
+
+    public function setMenuCategory(?MenuCategory $menuCategory): static
+    {
+        $this->menuCategory = $menuCategory;
 
         return $this;
     }
