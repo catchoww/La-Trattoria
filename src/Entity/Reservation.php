@@ -27,8 +27,8 @@ class Reservation
     #[ORM\Column(type: Types::DATE_MUTABLE)]
     private ?\DateTime $date = null;
 
-    #[ORM\Column(type: Types::TIME_MUTABLE)]
-    private ?\DateTime $time = null;
+    #[ORM\Column(type: 'string', length: 5)]
+    private string $time;
 
     #[ORM\Column(length: 100)]
     private ?string $email = null;
@@ -87,12 +87,12 @@ class Reservation
         return $this;
     }
 
-    public function getTime(): ?\DateTime
+    public function getTime(): ?string
     {
         return $this->time;
     }
 
-    public function setTime(\DateTime $time): static
+    public function setTime(string $time): self
     {
         $this->time = $time;
 

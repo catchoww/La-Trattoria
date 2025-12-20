@@ -19,8 +19,12 @@
     </div>
 
     <div class="mb-3">
+        <span class=""
         {{ form_label(form.email) }}
         {{ form_widget(form.email, {'attr': {'class': 'form-control'}}) }}
+        <div class="form-text">
+            Votre réservation sera confirmée par email.
+        </div>
         {{ form_errors(form.email) }}
     </div>
 
@@ -38,7 +42,7 @@
 
     <div class="mb-3">
         {{ form_label(form.time) }}
-        {{ form_widget(form.time.hour, {'attr': {'class': 'form-select'}}) }}
+        {{ form_widget(form.time, {'attr': {'class': 'form-select'}}) }}
         {{ form_errors(form.time) }}
     </div>
 
@@ -47,6 +51,13 @@
         {{ form_widget(form.nbPersons, {'attr': {'class': 'form-control'}}) }}
         {{ form_errors(form.nbPersons) }}
     </div>
+
+    {% for message in app.flashes('danger') %}
+        <div class="alert alert-danger mt-3">
+            {{ message }}
+        </div>
+    {% endfor %}
+
 
     <button class="btn btn-primary">Reserve</button>
 

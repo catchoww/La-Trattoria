@@ -45,7 +45,7 @@ class ReservationRepository extends ServiceEntityRepository
     public function existsForEmailAtDateTime(
         string $email,
         \DateTimeInterface $date,
-        \DateTimeInterface $time,
+        string $time,
     ): bool {
         return (bool) $this->createQueryBuilder('r')
             ->select('COUNT(r.id)')
@@ -53,7 +53,7 @@ class ReservationRepository extends ServiceEntityRepository
             ->andWhere('r.date = :date')
             ->andWhere('r.time = :time')
             ->setParameter('email', $email)
-            ->setParameter('date', $date)
+            ->setParameter('date', $date->format('Y-m-d'))
             ->setParameter('time', $time)
             ->getQuery()
             ->getSingleScalarResult();
@@ -62,7 +62,7 @@ class ReservationRepository extends ServiceEntityRepository
     public function countPersonsAtDateTime(
         Restaurant $restaurant,
         \DateTimeInterface $date,
-        \DateTimeInterface $time,
+        string $time,
     ): int {
         return (int) $this->createQueryBuilder('r')
             ->select('COALESCE(SUM(r.nbPersons), 0)')

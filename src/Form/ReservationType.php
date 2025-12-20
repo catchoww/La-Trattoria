@@ -4,6 +4,7 @@ namespace App\Form;
 
 use App\Entity\Reservation;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\DateType;
 use Symfony\Component\Form\Extension\Core\Type\EmailType;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
@@ -23,11 +24,20 @@ class ReservationType extends AbstractType
             ->add('date', DateType::class, [
                 'widget' => 'single_text',
                 'label' => 'When do you wish to come :',
+                'attr' => [
+                    'min' => (new \DateTime())->format('Y-m-d'),
+                ],
             ])
-            ->add('time', TimeType::class, [
-                'widget' => 'choice',
-                'hours' => [12, 13, 14, 19, 20, 21, 22],
-                'with_minutes' => false,
+            ->add('time', ChoiceType::class, [
+                'choices' => [
+                    '12:00' => '12:00',
+                    '13:00' => '13:00',
+                    '14:00' => '14:00',
+                    '19:00' => '19:00',
+                    '20:00' => '20:00',
+                    '21:00' => '21:00',
+                    '22:00' => '22:00',
+                ],
                 'label' => 'What time do you want to reserve :',
             ])
             ->add('nbPersons', IntegerType::class, [

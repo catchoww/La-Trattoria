@@ -7,8 +7,8 @@ use App\Form\ReservationType;
 use App\Repository\ReservationRepository;
 use App\Repository\RestaurantRepository;
 use Doctrine\ORM\EntityManagerInterface;
-use Symfony\Component\HttpFoundation\Request;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
@@ -31,10 +31,11 @@ final class ReservationController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $hour = (int) $reservation->getTime()->format('H');
-            $allowedHours = [12, 13, 14, 19, 20, 21, 22];
+            $time = $reservation->getTime();
 
-            if (!in_array($hour, $allowedHours, true)) {
+            // contrôle des heures autorisées
+            $allowedHours = ['12:00', '13:00', '14:00', '19:00', '20:00', '21:00', '22:00'];
+            if (!in_array($time, $allowedHours, true)) {
                 $this->addFlash('danger', 'Créneau horaire invalide.');
 
                 return $this->redirectToRoute('reservation_new');
@@ -43,7 +44,7 @@ final class ReservationController extends AbstractController
             if ($reservationRepository->existsForEmailAtDateTime(
                 $reservation->getEmail(),
                 $reservation->getDate(),
-                $reservation->getTime()
+                $time
             )) {
                 $this->addFlash('danger', 'Vous avez déjà une réservation à ce créneau.');
 
@@ -53,7 +54,7 @@ final class ReservationController extends AbstractController
             $alreadyBooked = $reservationRepository->countPersonsAtDateTime(
                 $restaurant,
                 $reservation->getDate(),
-                $reservation->getTime()
+                $time
             );
 
             if ($alreadyBooked + $reservation->getNbPersons() > $restaurant->getCapacity()) {
@@ -65,7 +66,7 @@ final class ReservationController extends AbstractController
             $em->persist($reservation);
             $em->flush();
 
-            $this->addFlash('success', 'Réservation confirmée 🎉');
+            $this->addFlash('success', 'Réservation confirmée !');
 
             return $this->redirectToRoute('app_accueil');
         }
