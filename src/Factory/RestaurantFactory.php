@@ -35,7 +35,7 @@ final class RestaurantFactory extends PersistentObjectFactory
         return [
             'name' => 'La Trattoria',
             'capacity' => 60,
-            'address' => '123 Rue Principale, Paris',
+            'address' => '123 Rue Principale, Reims',
         ];
     }
 

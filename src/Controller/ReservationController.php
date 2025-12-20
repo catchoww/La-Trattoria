@@ -58,7 +58,7 @@ final class ReservationController extends AbstractController
             );
 
             if ($alreadyBooked + $reservation->getNbPersons() > $restaurant->getCapacity()) {
-                $this->addFlash('danger', 'Capacité du restaurant dépassée.');
+                $this->addFlash('danger', 'Nous sommes désolés, cependant nous semblons être victimes de notre succès pour cet horaire. Vous pouvez en essayer un ultérieurement où prenez directement contact avec nos serveurs via téléphone');
 
                 return $this->redirectToRoute('reservation_new');
             }

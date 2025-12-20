@@ -41,4 +41,11 @@ class RestaurantRepository extends ServiceEntityRepository
 //        ;
 //    }
 
+    public function findOne(): ?Restaurant
+    {
+        return $this->createQueryBuilder('r')
+            ->setMaxResults(1)
+            ->getQuery()
+            ->getOneOrNullResult();
+    }
 }
