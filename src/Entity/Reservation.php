@@ -7,6 +7,10 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: ReservationRepository::class)]
+#[ORM\UniqueConstraint(
+    name: 'unique_reservation_email_datetime',
+    columns: ['email', 'date', 'time']
+)]
 class Reservation
 {
     #[ORM\Id]
