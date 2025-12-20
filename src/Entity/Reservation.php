@@ -36,9 +36,15 @@ class Reservation
     #[ORM\Column(length: 20)]
     private ?string $phone = null;
 
+    #[ORM\Column]
+    private ?int $nbPersons = null;
+
+
     #[ORM\ManyToOne(inversedBy: 'reservations')]
     #[ORM\JoinColumn(nullable: false)]
     private ?Restaurant $restaurant = null;
+
+
 
     public function getId(): ?int
     {
@@ -125,6 +131,18 @@ class Reservation
     public function setRestaurant(?Restaurant $restaurant): static
     {
         $this->restaurant = $restaurant;
+
+        return $this;
+    }
+
+    public function getNbPersons(): ?int
+    {
+        return $this->nbPersons;
+    }
+
+    public function setNbPersons(int $nbPersons): static
+    {
+        $this->nbPersons = $nbPersons;
 
         return $this;
     }
