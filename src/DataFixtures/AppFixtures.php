@@ -20,7 +20,6 @@ class AppFixtures extends Fixture implements DependentFixtureInterface
 
     public function load(ObjectManager $manager): void
     {
-        EquipmentStockFactory::createMany(5);
 
         $manager->flush();
     }

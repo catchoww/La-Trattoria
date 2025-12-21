@@ -34,8 +34,9 @@ final class EquipmentStockFactory extends PersistentObjectFactory
     protected function defaults(): array|callable
     {
         return [
-            'name' => self::faker()->text(255),
-            'quantity' => self::faker()->randomNumber(),
+            'name' => self::faker()->word(),
+            'quantity' => self::faker()->numberBetween(1, 5),
+            'conditionState' => self::faker()->randomElement(['Neuf', 'Bon état', 'Usagé', 'À remplacer']),
         ];
     }
 
