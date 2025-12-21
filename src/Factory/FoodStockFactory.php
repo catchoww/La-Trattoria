@@ -33,9 +33,11 @@ final class FoodStockFactory extends PersistentObjectFactory
     #[\Override]
     protected function defaults(): array|callable
     {
+        // @todo modifier les noms pour utiliser src/DataFixtures/data/MenuItem.json
         return [
-            'name' => self::faker()->text(255),
-            'quantity' => self::faker()->randomNumber(),
+            'name' => self::faker()->words(2, true),
+            'quantity' => self::faker()->numberBetween(1, 200),
+            'expirationDate' => \DateTimeImmutable::createFromMutable(self::faker()->dateTimeBetween('now', '+1 year')),
         ];
     }
 
