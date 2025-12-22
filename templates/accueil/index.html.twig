@@ -8,6 +8,13 @@
         <p>Découvrez une cuisine authentique, préparée avec des produits frais et locaux.</p>
         <a href="{{ path('reservation_new') }}" class="btn btn-custom mt-3">Réservez votre table</a>
     </div>
+    {% for message in app.flashes('success') %}
+        <script>
+            alert("{{ message }}");
+        </script>
+    {% endfor %}
+
+
 
     <div class="section">
         <h2>Horaires d’ouverture</h2>
