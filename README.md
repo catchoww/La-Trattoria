@@ -8,6 +8,13 @@
 - Antoine MATHIEU
 - Raphael VERY
 
+## Utilisateurs test
+
+| Prénom / Nom       | Email            | Mot de passe | Rôles      |
+|--------------------|------------------|--------------|------------|
+| Philippe Etchebest | root@example.com | test         | ROLE_ADMIN |
+| Eloy Spinnler      | user@example.com | test         | ROLE_USER  |
+
 ## Installation / Configuration
 
 ### Scripts
