@@ -11,17 +11,21 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Mailer\MailerInterface;
+use Symfony\Component\Mime\Email;
 
 #[Route('/reservation')]
 final class ReservationController extends AbstractController
 {
     #[Route('/new', name: 'reservation_new')]
     public function new(
-        Request $request,
-        ReservationRepository $reservationRepository,
-        RestaurantRepository $restaurantRepository,
+        Request                $request,
+        ReservationRepository  $reservationRepository,
+        RestaurantRepository   $restaurantRepository,
         EntityManagerInterface $em,
-    ): Response {
+        MailerInterface        $mailer,
+    ): Response
+    {
         $restaurant = $restaurantRepository->findOneBy([]);
 
         $reservation = new Reservation();
@@ -31,13 +35,13 @@ final class ReservationController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+
             $time = $reservation->getTime();
 
             // contrôle des heures autorisées
             $allowedHours = ['12:00', '13:00', '14:00', '19:00', '20:00', '21:00', '22:00'];
             if (!in_array($time, $allowedHours, true)) {
                 $this->addFlash('danger', 'Créneau horaire invalide.');
-
                 return $this->redirectToRoute('reservation_new');
             }
 
@@ -47,7 +51,6 @@ final class ReservationController extends AbstractController
                 $time
             )) {
                 $this->addFlash('danger', 'Vous avez déjà une réservation à ce créneau.');
-
                 return $this->redirectToRoute('reservation_new');
             }
 
@@ -59,7 +62,6 @@ final class ReservationController extends AbstractController
 
             if ($alreadyBooked + $reservation->getNbPersons() > $restaurant->getCapacity()) {
                 $this->addFlash('danger', 'Nous sommes désolés, cependant nous semblons être victimes de notre succès pour cet horaire. Vous pouvez en essayer un ultérieurement où prenez directement contact avec nos serveurs via téléphone');
-
                 return $this->redirectToRoute('reservation_new');
             }
 
@@ -67,6 +69,21 @@ final class ReservationController extends AbstractController
             $em->flush();
 
             $this->addFlash('success', 'Réservation confirmée !');
+            $email = (new Email())
+                ->from('contact@latrattoria.fr')
+                ->to($reservation->getEmail())
+                ->subject('Confirmation de votre réservation')
+                ->html("
+                    <h2>Merci pour votre réservation !</h2>
+                    <p>Bonjour {$reservation->getFirstname()},</p>
+                    <p>Votre réservation à <strong>La Trattoria</strong> est confirmée.</p>
+                    <p><strong>Date :</strong> {$reservation->getDate()->format('d/m/Y')}<br>
+                    <strong>Heure :</strong> {$reservation->getTime()}<br>
+                    <strong>Nombre de personnes :</strong> {$reservation->getNbPersons()}</p>
+                    <p>Nous avons hâte de vous accueillir.</p>
+                ");
+
+            $mailer->send($email);
 
             return $this->redirectToRoute('app_accueil');
         }
