@@ -1,0 +1,44 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Stock{% endblock %}
+
+{% block main %}
+    <h1>Liste du Stock</h1>
+
+    <table class="table table-bordered">
+        <thead>
+        <tr>
+            <th>Type</th>
+            <th>Nom</th>
+            <th>Quantité</th>
+            <th>Détails</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for item in stockItems %}
+            <tr>
+                <td>
+                    {% if item.expirationDate is defined %}
+                        Nourriture
+                    {% else %}
+                        Équipement
+                    {% endif %}
+                </td>
+                <td>{{ item.name }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>
+                    {% if item.expirationDate is defined %}
+                        DLC : {{ item.expirationDate|date('d/m/Y') }}
+                    {% elseif item.conditionState is defined %}
+                        État : {{ item.conditionState }}
+                    {% endif %}
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="4">Le stock est vide.</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
