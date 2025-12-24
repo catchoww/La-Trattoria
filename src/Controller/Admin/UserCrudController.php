@@ -7,6 +7,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\ArrayField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\BooleanField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\EmailField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
@@ -51,6 +52,8 @@ class UserCrudController extends AbstractCrudController
             TextField::new('lastname', 'Nom'),
 
             ArrayField::new('roles', 'Rôles'),
+
+            BooleanField::new('mustChangePassword', 'Doit changer son mot de passe'),
 
             TextField::new('password', 'Mot de passe')
                 ->onlyOnForms()
