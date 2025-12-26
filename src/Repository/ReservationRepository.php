@@ -3,7 +3,6 @@
 namespace App\Repository;
 
 use App\Entity\Reservation;
-use App\Entity\Restaurant;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -60,19 +59,62 @@ class ReservationRepository extends ServiceEntityRepository
     }
 
     public function countPersonsAtDateTime(
-        Restaurant $restaurant,
         \DateTimeInterface $date,
         string $time,
     ): int {
         return (int) $this->createQueryBuilder('r')
             ->select('COALESCE(SUM(r.nbPersons), 0)')
-            ->where('r.restaurant = :restaurant')
-            ->andWhere('r.date = :date')
+            ->Where('r.date = :date')
             ->andWhere('r.time = :time')
-            ->setParameter('restaurant', $restaurant)
             ->setParameter('date', $date)
             ->setParameter('time', $time)
             ->getQuery()
             ->getSingleScalarResult();
     }
+
+    public function findAllPassed(): array
+    {
+        $now = new \DateTimeImmutable();
+        $today = $now->format('Y-m-d');
+        $currentTime = $now->format('H:i');
+
+        return $this->createQueryBuilder('r')
+            ->where('r.date < :today')
+            ->orWhere('r.date = :today AND r.time < :currentTime')
+            ->setParameter('today', $today)
+            ->setParameter('currentTime', $currentTime)
+            ->orderBy('r.date', 'ASC')
+            ->addOrderBy('r.time', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
+
+
+    public function findAllPending(): array
+    {
+        $now = new \DateTimeImmutable();
+        $today = $now->format('Y-m-d');
+        $currentTime = $now->format('H:i');
+
+        return $this->createQueryBuilder('r')
+            ->where('r.date > :today')
+            ->orWhere('r.date = :today AND r.time > :currentTime')
+            ->setParameter('today', $today)
+            ->setParameter('currentTime', $currentTime)
+            ->orderBy('r.date', 'DESC')
+            ->addOrderBy('r.time', 'DESC')
+            ->getQuery()
+            ->getResult();
+    }
+
+    public function findAll(): array
+    {
+        return $this->createQueryBuilder('r')
+            ->orderBy('r.date', 'ASC')
+            ->addOrderBy('r.time', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
+
+
 }

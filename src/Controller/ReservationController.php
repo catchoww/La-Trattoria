@@ -10,22 +10,21 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Mime\Email;
+use Symfony\Component\Routing\Attribute\Route;
 
 #[Route('/reservation')]
 final class ReservationController extends AbstractController
 {
     #[Route('/new', name: 'reservation_new')]
     public function new(
-        Request                $request,
-        ReservationRepository  $reservationRepository,
-        RestaurantRepository   $restaurantRepository,
+        Request $request,
+        ReservationRepository $reservationRepository,
+        RestaurantRepository $restaurantRepository,
         EntityManagerInterface $em,
-        MailerInterface        $mailer,
-    ): Response
-    {
+        MailerInterface $mailer,
+    ): Response {
         $restaurant = $restaurantRepository->findOneBy([]);
 
         $reservation = new Reservation();
@@ -35,13 +34,13 @@ final class ReservationController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-
             $time = $reservation->getTime();
 
             // contrôle des heures autorisées
             $allowedHours = ['12:00', '13:00', '14:00', '19:00', '20:00', '21:00', '22:00'];
             if (!in_array($time, $allowedHours, true)) {
                 $this->addFlash('danger', 'Créneau horaire invalide.');
+
                 return $this->redirectToRoute('reservation_new');
             }
 
@@ -51,17 +50,18 @@ final class ReservationController extends AbstractController
                 $time
             )) {
                 $this->addFlash('danger', 'Vous avez déjà une réservation à ce créneau.');
+
                 return $this->redirectToRoute('reservation_new');
             }
 
             $alreadyBooked = $reservationRepository->countPersonsAtDateTime(
-                $restaurant,
                 $reservation->getDate(),
                 $time
             );
 
             if ($alreadyBooked + $reservation->getNbPersons() > $restaurant->getCapacity()) {
                 $this->addFlash('danger', 'Nous sommes désolés, cependant nous semblons être victimes de notre succès pour cet horaire. Vous pouvez en essayer un ultérieurement où prenez directement contact avec nos serveurs via téléphone');
+
                 return $this->redirectToRoute('reservation_new');
             }
 
@@ -92,4 +92,42 @@ final class ReservationController extends AbstractController
             'form' => $form,
         ]);
     }
+
+    // liste des réservations passées
+    #[Route('/passed', name: 'reservation_passed')]
+    public function passed(
+        ReservationRepository $reservationRepository,
+    ): Response {
+        $reservations = $reservationRepository->findAllPassed();
+
+        return $this->render('reservation/passed.html.twig', [
+            'reservations' => $reservations,
+        ]);
+    }
+
+    // liste des réservations à prévoir
+    #[Route('/pending', name: 'reservation_pending')]
+    public function pending(
+        ReservationRepository $reservationRepository,
+    ): Response {
+        $reservations = $reservationRepository->findAllPending();
+
+        return $this->render('reservation/pending.html.twig', [
+            'reservations' => $reservations,
+        ]);
+    }
+
+
+    // liste de la totalité des réservations
+    #[Route('/all', name: 'reservation_all')]
+    public function all(
+        ReservationRepository $reservationRepository,
+    ): Response {
+        $reservations = $reservationRepository->findAll();
+
+        return $this->render('reservation/pending.html.twig', [
+            'reservations' => $reservations,
+        ]);
+    }
+
 }

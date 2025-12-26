@@ -11,6 +11,7 @@ use Doctrine\ORM\Mapping as ORM;
     name: 'unique_reservation_email_datetime',
     columns: ['email', 'date', 'time']
 )]
+#[ORM\HasLifecycleCallbacks]
 class Reservation
 {
     #[ORM\Id]
@@ -39,12 +40,32 @@ class Reservation
     #[ORM\Column]
     private ?int $nbPersons = null;
 
-
     #[ORM\ManyToOne(inversedBy: 'reservations')]
     #[ORM\JoinColumn(nullable: false)]
     private ?Restaurant $restaurant = null;
 
+    #[ORM\Column(length: 6, unique: true)]
+    private ?string $code = null;
 
+    #[ORM\PrePersist]
+    public function generateCode(): void
+    {
+        if (null === $this->code) {
+            $this->code = strtoupper(substr(bin2hex(random_bytes(3)), 0, 6));
+        }
+    }
+
+    public function getCode(): ?string
+    {
+        return $this->code;
+    }
+
+    public function setCode(string $code): self
+    {
+        $this->code = $code;
+
+        return $this;
+    }
 
     public function getId(): ?int
     {
