@@ -40,7 +40,12 @@ final class ChangePasswordController extends AbstractController
                 $passwordHasher->hashPassword($user, $newPassword)
             );
 
-            $user->setMustChangePassword(false);
+            // Attribution du rôle
+            if ($user->isAdmin()) {
+                $user->setRoles(['ROLE_ADMIN', 'ROLE_USER']);
+            } else {
+                $user->setRoles(['ROLE_USER']);
+            }
 
             $em->flush();
 

@@ -23,12 +23,12 @@ class LoginSuccessHandler implements AuthenticationSuccessHandlerInterface
         $user = $token->getUser();
 
         // Si l'utilisateur doit changer son mot de passe
-        if ($user->isMustChangePassword()) {
+        if ($user->isPasswordReset()) {
             return new RedirectResponse($this->router->generate('app_change_password'));
         }
 
         // Si proprio panel admin
-        if (in_array('ROLE_ADMIN', $user->getRoles(), true)) {
+        if ($user->isAdmin()) {
             return new RedirectResponse($this->router->generate('admin'));
         }
 

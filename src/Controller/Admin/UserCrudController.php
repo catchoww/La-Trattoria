@@ -6,8 +6,6 @@ use App\Entity\User;
 use Doctrine\ORM\EntityManagerInterface;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
-use EasyCorp\Bundle\EasyAdminBundle\Field\ArrayField;
-use EasyCorp\Bundle\EasyAdminBundle\Field\BooleanField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\EmailField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
@@ -51,10 +49,6 @@ class UserCrudController extends AbstractCrudController
             TextField::new('firstname', 'Prénom'),
             TextField::new('lastname', 'Nom'),
 
-            ArrayField::new('roles', 'Rôles'),
-
-            BooleanField::new('mustChangePassword', 'Doit changer son mot de passe'),
-
             TextField::new('password', 'Mot de passe')
                 ->onlyOnForms()
                 ->setFormType(PasswordType::class)
@@ -85,6 +79,8 @@ class UserCrudController extends AbstractCrudController
     {
         if ($entityInstance instanceof User) {
             $this->setUserPassword($entityInstance);
+
+            $entityInstance->setRoles(['ROLE_PASSWORD_RESET']);
         }
 
         parent::persistEntity($entityManager, $entityInstance);
@@ -93,7 +89,13 @@ class UserCrudController extends AbstractCrudController
     public function updateEntity(EntityManagerInterface $entityManager, $entityInstance): void
     {
         if ($entityInstance instanceof User) {
+            $oldPassword = $entityInstance->getPassword();
+
             $this->setUserPassword($entityInstance);
+
+            if ($entityInstance->getPassword() !== $oldPassword) {
+                $entityInstance->setRoles(['ROLE_PASSWORD_RESET']);
+            }
         }
 
         parent::updateEntity($entityManager, $entityInstance);
