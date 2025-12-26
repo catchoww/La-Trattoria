@@ -145,15 +145,18 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this;
     }
 
-    public function isMustChangePassword(): ?bool
+    public function isAdmin(): bool
     {
-        return $this->mustChangePassword;
+        return in_array('ROLE_ADMIN', $this->roles, true);
     }
 
-    public function setMustChangePassword(bool $mustChangePassword): static
+    public function isEmployee(): bool
     {
-        $this->mustChangePassword = $mustChangePassword;
+        return in_array('ROLE_USER', $this->roles, true);
+    }
 
-        return $this;
+    public function isPasswordReset(): bool
+    {
+        return in_array('ROLE_PASSWORD_RESET', $this->roles, true);
     }
 }
