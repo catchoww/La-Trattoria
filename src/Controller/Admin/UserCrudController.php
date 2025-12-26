@@ -4,12 +4,16 @@ namespace App\Controller\Admin;
 
 use App\Entity\User;
 use Doctrine\ORM\EntityManagerInterface;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\EmailField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
+use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGenerator;
 use Symfony\Component\Form\Extension\Core\Type\PasswordType;
+use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
@@ -99,5 +103,39 @@ class UserCrudController extends AbstractCrudController
         }
 
         parent::updateEntity($entityManager, $entityInstance);
+    }
+
+    // Bouton reset mot de passe dans modifier un employé
+    public function configureActions(Actions $actions): Actions
+    {
+        $resetPassword = Action::new('resetPassword', 'Forcer reset mot de passe')
+            ->linkToCrudAction('resetPasswordAction')
+            ->setCssClass('btn btn-warning');
+
+        return $actions
+            ->add(Crud::PAGE_EDIT, $resetPassword);
+    }
+
+    public function resetPasswordAction(
+        AdminUrlGenerator $adminUrlGenerator,
+        EntityManagerInterface $em,
+    ): RedirectResponse {
+        $id = $this->requestStack->getCurrentRequest()->query->get('entityId');
+        $user = $em->getRepository(User::class)->find($id);
+
+        if (!$user) {
+            $this->addFlash('danger', 'Utilisateur introuvable.');
+
+            return $this->redirect($adminUrlGenerator->setAction('index')->generateUrl());
+        }
+
+        $user->setRoles(['ROLE_PASSWORD_RESET']);
+        $em->flush();
+
+        $this->addFlash('success', 'Le mot de passe devra être changé à la prochaine connexion.');
+
+        return $this->redirect(
+            $adminUrlGenerator->setAction('edit')->setEntityId($id)->generateUrl()
+        );
     }
 }
