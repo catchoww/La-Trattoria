@@ -18,5 +18,4 @@ final class MenuController extends AbstractController
             'categories' => $categories,
         ]);
     }
-
 }

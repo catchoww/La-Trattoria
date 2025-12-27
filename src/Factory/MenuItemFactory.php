@@ -33,13 +33,12 @@ final class MenuItemFactory extends PersistentObjectFactory
     #[\Override]
     protected function defaults(): array|callable
     {
-
-        /**
-        return [
-            'name' => self::faker()->word(),
-            'price' => self::faker()->randomFloat(2, 4, 25),
-            'menuCategory' => MenuCategoryFactory::random(),
-        ];
+        /*
+         * return [
+         * 'name' => self::faker()->word(),
+         * 'price' => self::faker()->randomFloat(2, 4, 25),
+         * 'menuCategory' => MenuCategoryFactory::random(),
+         * ];
          */
         return [
             'name' => ucfirst(self::faker()->word()),
