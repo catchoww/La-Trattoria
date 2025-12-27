@@ -22,12 +22,13 @@ class Order
     /**
      * @var Collection<int, MenuItem>
      */
-    #[ORM\ManyToMany(targetEntity: MenuItem::class, inversedBy: 'status')]
+    #[ORM\ManyToMany(targetEntity: MenuItem::class, inversedBy: 'orders')]
+    #[ORM\JoinTable(name: 'order_menu_item')]
     private Collection $relation;
 
     #[ORM\ManyToOne(inversedBy: 'orders')]
     #[ORM\JoinColumn(nullable: false)]
-    private ?orderStatus $status = null;
+    private ?OrderStatus $status = null;
 
     public function __construct()
     {

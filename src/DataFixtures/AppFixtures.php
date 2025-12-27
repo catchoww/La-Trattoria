@@ -15,6 +15,7 @@ class AppFixtures extends Fixture implements DependentFixtureInterface
             MenuItemFixtures::class,
             OrderFixtures::class,
             TableFixtures::class,
+            OrderStatusFixtures::class,
         ];
     }
 

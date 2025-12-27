@@ -2,8 +2,7 @@
 
 namespace App\DataFixtures;
 
-use App\Factory\MenuCategoryFactory;
-use App\Factory\MenuItemFactory;
+use App\Factory\TableFactory;
 
 final class TableJsonLoader
 {
@@ -12,7 +11,7 @@ final class TableJsonLoader
         $tables = json_decode(file_get_contents($jsonPath), true);
 
         foreach ($tables as $data) {
-            MenuItemFactory::createOne([
+            TableFactory::createOne([
                 'places' => $data['places'],
                 'occupied' => $data['occupied'],
             ]);

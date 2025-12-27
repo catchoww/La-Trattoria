@@ -9,13 +9,13 @@ use Doctrine\Persistence\ObjectManager;
 class TableFixtures extends Fixture implements DependentFixtureInterface
 {
     public function __construct(
-        private TableJsonLoader $loader,
+        private readonly TableJsonLoader $loader,
     ) {
     }
 
     public function getDependencies(): array
     {
-        return [TableFixtures::class];
+        return [OrderFixtures::class];
     }
 
     public function load(ObjectManager $manager): void
