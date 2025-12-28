@@ -76,3 +76,172 @@ main {
     font-size: 1.2rem;
     color: #333;
 }
+
+/* VUE DES COMMANDES */
+
+.orders-container {
+    padding: 3rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.orders-title {
+    font-size: 2.5rem;
+    color: #7A1C1C;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+/* Colonnes de statut */
+.order-column {
+    background-color: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #E0D4C2;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    height: calc(100vh - 260px);
+    display: flex;
+    flex-direction: column;
+}
+
+.order-column-header {
+    padding: 1.25rem 1.5rem;
+    border-radius: 12px 12px 0 0;
+    background-color: #0F3057;
+    display: flex;
+    align-items: center;
+}
+
+.order-column-header h2 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin: 0;
+    color: #F5E9D7;
+}
+
+.order-column-header .badge {
+    background-color: #C9A227;
+    color: #0F3057;
+    padding: 0.3rem 0.9rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-left: auto;
+}
+
+.order-column-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    background-color: #F5E9D7;
+}
+
+/* Scrollbar personnalisée */
+.order-column-body::-webkit-scrollbar {
+    width: 8px;
+}
+
+.order-column-body::-webkit-scrollbar-track {
+    background: #E0D4C2;
+    border-radius: 10px;
+}
+
+.order-column-body::-webkit-scrollbar-thumb {
+    background: #C9A227;
+    border-radius: 10px;
+}
+
+.order-column-body::-webkit-scrollbar-thumb:hover {
+    background: #7A1C1C;
+}
+
+/* Carte de commande */
+.order-card {
+    background-color: #ffffff;
+    border: 2px solid #E0D4C2;
+    border-radius: 10px;
+    padding: 1.25rem;
+    transition: all 0.3s ease;
+}
+
+.order-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px rgba(122, 28, 28, 0.2);
+    border-color: #C9A227;
+}
+
+.order-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid #F5E9D7;
+}
+
+.order-number {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #7A1C1C;
+}
+
+.order-table {
+    background-color: #0F3057;
+    color: #F5E9D7;
+    padding: 0.35rem 0.85rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.order-card-body {
+    margin-bottom: 0.5rem;
+}
+
+.order-items {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.order-items li {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.6rem 0;
+    border-bottom: 1px dashed #E0D4C2;
+}
+
+.order-items li:last-child {
+    border-bottom: none;
+}
+
+.item-name {
+    color: #333333;
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.item-price {
+    color: #7A1C1C;
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.order-total {
+    margin-top: 0.5rem;
+    color: #7A1C1C;
+}
+
+.order-card-footer {
+    text-align: center;
+    margin-top: 0.25rem;
+}
+
+.order-card-footer .text-muted {
+    color: #6c757d !important;
+    font-weight: 500;
+    font-size: 0.95rem;
+}

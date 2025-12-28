@@ -3,7 +3,182 @@
 {% block title %}Commandes{% endblock %}
 
 {% block main %}
-    <div class="container my-4">
-        <p class="text-center">Vue des commandes à définir</p>
+    <div class="orders-container">
+        <h1 class="mb-4">Suivi des commandes</h1>
+
+        {# COLONNE : PRISE #}
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <section class="order-column order-column-prise">
+                    <header class="order-column-header d-flex justify-content-between align-items-center">
+                        <h2 class="h4 mb-0">
+                            Prise
+                        </h2>
+                        <span class="badge bg-secondary">
+                        {{ ordersPrise|default([])|length }}
+                    </span>
+                    </header>
+
+                    <div class="order-column-body mt-3">
+                        {% for order in ordersPrise|default([]) %}
+                            <article class="order-card mb-3" data-order-id="{{ order.id }}">
+                                <div class="order-card-header d-flex justify-content-between">
+                                    <span class="order-number">Commande #{{ order.id }}</span>
+
+                                    {% if order.laTable %}
+                                        {# adapte "number" si ton entité Table a un autre attribut #}
+                                        <span class="order-table">Table {{ order.laTable.number }}</span>
+                                    {% else %}
+                                        <span class="order-table text-muted">Sans table</span>
+                                    {% endif %}
+                                </div>
+
+                                <div class="order-card-body mt-2">
+                                    <ul class="order-items list-unstyled mb-2">
+                                        {% set total = 0 %}
+                                        {% for item in order.relation %}
+                                            <li class="d-flex justify-content-between">
+                                                <span class="item-name">{{ item.name }}</span>
+                                                <span class="item-price">
+                                                {{ item.price|number_format(2, ',', ' ') }} €
+                                            </span>
+                                            </li>
+                                            {% set total = total + item.price %}
+                                        {% endfor %}
+                                    </ul>
+
+                                    <div class="order-total text-end fw-semibold">
+                                        Total : {{ total|number_format(2, ',', ' ') }} €
+                                    </div>
+                                </div>
+
+                                <footer class="order-card-footer mt-2 text-muted small">
+                                    Commande prise
+                                </footer>
+                            </article>
+                        {% else %}
+                            <div class="empty-state text-center text-muted py-4">
+                                Aucune commande prise
+                            </div>
+                        {% endfor %}
+                    </div>
+                </section>
+            </div>
+
+            {# COLONNE : EN PRÉPARATION #}
+            <div class="col-lg-4">
+                <section class="order-column order-column-preparation">
+                    <header class="order-column-header d-flex justify-content-between align-items-center">
+                        <h2 class="h4 mb-0">
+                            En préparation
+                        </h2>
+                        <span class="badge bg-warning text-dark">
+                        {{ ordersEnPreparation|default([])|length }}
+                    </span>
+                    </header>
+
+                    <div class="order-column-body mt-3">
+                        {% for order in ordersEnPreparation|default([]) %}
+                            <article class="order-card mb-3" data-order-id="{{ order.id }}">
+                                <div class="order-card-header d-flex justify-content-between">
+                                    <span class="order-number">Commande #{{ order.id }}</span>
+
+                                    {% if order.laTable %}
+                                        <span class="order-table">Table {{ order.laTable.number }}</span>
+                                    {% else %}
+                                        <span class="order-table text-muted">Sans table</span>
+                                    {% endif %}
+                                </div>
+
+                                <div class="order-card-body mt-2">
+                                    <ul class="order-items list-unstyled mb-2">
+                                        {% set total = 0 %}
+                                        {% for item in order.relation %}
+                                            <li class="d-flex justify-content-between">
+                                                <span class="item-name">{{ item.name }}</span>
+                                                <span class="item-price">
+                                                {{ item.price|number_format(2, ',', ' ') }} €
+                                            </span>
+                                            </li>
+                                            {% set total = total + item.price %}
+                                        {% endfor %}
+                                    </ul>
+
+                                    <div class="order-total text-end fw-semibold">
+                                        Total : {{ total|number_format(2, ',', ' ') }} €
+                                    </div>
+                                </div>
+
+                                <footer class="order-card-footer mt-2 text-muted small">
+                                    En préparation
+                                </footer>
+                            </article>
+                        {% else %}
+                            <div class="empty-state text-center text-muted py-4">
+                                Aucune commande en préparation
+                            </div>
+                        {% endfor %}
+                    </div>
+                </section>
+            </div>
+
+            {# COLONNE : SERVIE #}
+            <div class="col-lg-4">
+                <section class="order-column order-column-servie">
+                    <header class="order-column-header d-flex justify-content-between align-items-center">
+                        <h2 class="h4 mb-0">
+                            Servie
+                        </h2>
+                        <span class="badge bg-success">
+                        {{ ordersServie|default([])|length }}
+                    </span>
+                    </header>
+
+                    <div class="order-column-body mt-3">
+                        {% for order in ordersServie|default([]) %}
+                            <article class="order-card mb-3" data-order-id="{{ order.id }}">
+                                <div class="order-card-header d-flex justify-content-between">
+                                    <span class="order-number">Commande #{{ order.id }}</span>
+
+                                    {% if order.laTable %}
+                                        <span class="order-table">Table {{ order.laTable.number }}</span>
+                                    {% else %}
+                                        <span class="order-table text-muted">Sans table</span>
+                                    {% endif %}
+                                </div>
+
+                                <div class="order-card-body mt-2">
+                                    <ul class="order-items list-unstyled mb-2">
+                                        {% set total = 0 %}
+                                        {% for item in order.relation %}
+                                            <li class="d-flex justify-content-between">
+                                                <span class="item-name">{{ item.name }}</span>
+                                                <span class="item-price">
+                                                {{ item.price|number_format(2, ',', ' ') }} €
+                                            </span>
+                                            </li>
+                                            {% set total = total + item.price %}
+                                        {% endfor %}
+                                    </ul>
+
+                                    <div class="order-total text-end fw-semibold">
+                                        Total : {{ total|number_format(2, ',', ' ') }} €
+                                    </div>
+                                </div>
+
+                                <footer class="order-card-footer mt-2 text-muted small">
+                                    Commande servie
+                                </footer>
+                            </article>
+                        {% else %}
+                            <div class="empty-state text-center text-muted py-4">
+                                Aucune commande servie
+                            </div>
+                        {% endfor %}
+                    </div>
+                </section>
+            </div>
+
+        </div>
     </div>
 {% endblock %}
