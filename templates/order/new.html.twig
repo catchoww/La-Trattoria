@@ -6,18 +6,6 @@
     <div class="order-form-container">
         <h1 class="order-form-title">Ajouter une commande :</h1>
 
-        {% for message in app.flashes('success') %}
-            <div class="alert alert-success mt-3">
-                {{ message }}
-            </div>
-        {% endfor %}
-
-        {% for message in app.flashes('danger') %}
-            <div class="alert alert-danger mt-3">
-                {{ message }}
-            </div>
-        {% endfor %}
-
         {{ form_start(form) }}
 
         <div class="mb-3">
