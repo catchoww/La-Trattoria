@@ -16,12 +16,31 @@ use Symfony\Component\Routing\Attribute\Route;
 final class OrderController extends AbstractController
 {
     #[Route('/', name: 'app_order')]
-    public function index(OrderRepository $orderRepository): Response
-    {
-        $orders = $orderRepository->findAll();
+    public function index(
+        OrderRepository $orderRepository,
+        EntityManagerInterface $em
+    ): Response {
+        // Récupération des statuts
+        $statusPrise = $em->getRepository(OrderStatus::class)
+            ->findOneBy(['name' => 'Prise']);
+
+        $statusEnPreparation = $em->getRepository(OrderStatus::class)
+            ->findOneBy(['name' => 'En préparation']);
+
+        $statusServie = $em->getRepository(OrderStatus::class)
+            ->findOneBy(['name' => 'Servie']);
+
+        // Récupération des commandes par statut
+        $ordersPrise = $orderRepository->findBy(['status' => $statusPrise]);
+
+        $ordersEnPreparation = $orderRepository->findBy(['status' => $statusEnPreparation]);
+
+        $ordersServie = $orderRepository->findBy(['status' => $statusServie]);
 
         return $this->render('order/index.html.twig', [
-            'orders' => $orders,
+            'ordersPrise'        => $ordersPrise,
+            'ordersEnPreparation'=> $ordersEnPreparation,
+            'ordersServie'       => $ordersServie,
         ]);
     }
 
@@ -49,7 +68,7 @@ final class OrderController extends AbstractController
             $this->addFlash('success', 'Commande ajoutée avec succès.');
 
             // redirection vers ta page de liste des commandes
-            return $this->redirectToRoute('app_order_index');
+            return $this->redirectToRoute('app_order');
         }
 
         return $this->render('order/new.html.twig', [

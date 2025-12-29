@@ -4,6 +4,12 @@
 
 {% block main %}
     <div class="orders-container">
+        <div class="d-flex justify-content-end mb-1">
+            <a href="{{ path('order_new') }}" class="btn btn-custom">
+                + Nouvelle commande
+            </a>
+        </div>
+
         <h1 class="mb-4">Suivi des commandes</h1>
 
         {# COLONNE : PRISE #}
@@ -26,8 +32,7 @@
                                     <span class="order-number">Commande #{{ order.id }}</span>
 
                                     {% if order.laTable %}
-                                        {# adapte "number" si ton entité Table a un autre attribut #}
-                                        <span class="order-table">Table {{ order.laTable.number }}</span>
+                                        <span class="order-table">Table {{ order.laTable.id }}</span>
                                     {% else %}
                                         <span class="order-table text-muted">Sans table</span>
                                     {% endif %}
@@ -84,7 +89,7 @@
                                     <span class="order-number">Commande #{{ order.id }}</span>
 
                                     {% if order.laTable %}
-                                        <span class="order-table">Table {{ order.laTable.number }}</span>
+                                        <span class="order-table">Table {{ order.laTable.id }}</span>
                                     {% else %}
                                         <span class="order-table text-muted">Sans table</span>
                                     {% endif %}
@@ -141,7 +146,7 @@
                                     <span class="order-number">Commande #{{ order.id }}</span>
 
                                     {% if order.laTable %}
-                                        <span class="order-table">Table {{ order.laTable.number }}</span>
+                                        <span class="order-table">Table {{ order.laTable.id }}</span>
                                     {% else %}
                                         <span class="order-table text-muted">Sans table</span>
                                     {% endif %}
