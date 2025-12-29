@@ -2,10 +2,10 @@
 
 namespace App\Form;
 
-use App\Entity\Order;
-use App\Entity\Table;
 use App\Entity\MenuItem;
+use App\Entity\Order;
 use App\Entity\OrderStatus;
+use App\Entity\Table;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
@@ -50,4 +50,3 @@ class OrderType extends AbstractType
         ]);
     }
 }
-
