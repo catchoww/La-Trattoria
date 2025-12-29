@@ -10,7 +10,7 @@ class OrderStatusFixtures extends Fixture
 {
     public function load(ObjectManager $manager): void
     {
-        $jsonPath = __DIR__.'/data/MenuCategory.json';
+        $jsonPath = __DIR__.'/data/OrderStatus.json';
 
         $jsonContent = file_get_contents($jsonPath);
 
