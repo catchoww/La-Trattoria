@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvelle commande{% endblock %}
+
+{% block main %}
+    <div class="order-form-container">
+        <h1 class="order-form-title">Ajouter une commande :</h1>
+
+        {% for message in app.flashes('success') %}
+            <div class="alert alert-success mt-3">
+                {{ message }}
+            </div>
+        {% endfor %}
+
+        {% for message in app.flashes('danger') %}
+            <div class="alert alert-danger mt-3">
+                {{ message }}
+            </div>
+        {% endfor %}
+
+        {{ form_start(form) }}
+
+        <div class="mb-3">
+            {{ form_label(form.laTable) }}
+            {{ form_widget(form.laTable, {'attr': {'class': 'form-select'}}) }}
+            {{ form_errors(form.laTable) }}
+        </div>
+
+        <div class="mb-3">
+            {{ form_label(form.relation) }}
+            <div class="order-form-plates">
+                {{ form_widget(form.relation) }}
+            </div>
+            {{ form_errors(form.relation) }}
+        </div>
+
+        <div class="mb-3">
+            {{ form_label(form.status) }}
+            {{ form_widget(form.status, {'attr': {'class': 'form-select'}}) }}
+            {{ form_errors(form.status) }}
+        </div>
+
+        <button class="btn btn-custom">Enregistrer la commande</button>
+
+        {{ form_end(form) }}
+    </div>
+{% endblock %}
