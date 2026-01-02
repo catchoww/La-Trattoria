@@ -119,6 +119,7 @@ class UserCrudController extends AbstractCrudController
     public function resetPasswordAction(
         AdminUrlGenerator $adminUrlGenerator,
         EntityManagerInterface $em,
+        UserPasswordHasherInterface $passwordHasher,
     ): RedirectResponse {
         $id = $this->requestStack->getCurrentRequest()->query->get('entityId');
         $user = $em->getRepository(User::class)->find($id);
@@ -129,10 +130,16 @@ class UserCrudController extends AbstractCrudController
             return $this->redirect($adminUrlGenerator->setAction('index')->generateUrl());
         }
 
+        // Génère un mot de passe aléatoire de 8 caractères hexa(0-9, a-f)
+        $tempPassword = bin2hex(random_bytes(4));
+
+        $hashed = $passwordHasher->hashPassword($user, $tempPassword);
+        $user->setPassword($hashed);
+
         $user->setRoles(['ROLE_PASSWORD_RESET']);
         $em->flush();
 
-        $this->addFlash('success', 'Le mot de passe devra être changé à la prochaine connexion.');
+        $this->addFlash('success', 'Le mot de passe temporaire est : '.$tempPassword);
 
         return $this->redirect(
             $adminUrlGenerator->setAction('edit')->setEntityId($id)->generateUrl()
