@@ -12,7 +12,6 @@ use EasyCorp\Bundle\EasyAdminBundle\Field\EmailField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGenerator;
-use Symfony\Component\Form\Extension\Core\Type\PasswordType;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
@@ -52,16 +51,6 @@ class UserCrudController extends AbstractCrudController
 
             TextField::new('firstname', 'Prénom'),
             TextField::new('lastname', 'Nom'),
-
-            TextField::new('password', 'Mot de passe')
-                ->onlyOnForms()
-                ->setFormType(PasswordType::class)
-                ->setRequired(false)
-                ->setFormTypeOption('mapped', false)
-                ->setEmptyData('')
-                ->setFormTypeOption('attr', [
-                    'autocomplete' => 'new-password',
-                ]),
         ];
     }
 
@@ -82,9 +71,17 @@ class UserCrudController extends AbstractCrudController
     public function persistEntity(EntityManagerInterface $entityManager, $entityInstance): void
     {
         if ($entityInstance instanceof User) {
-            $this->setUserPassword($entityInstance);
+
+            $tempPassword = bin2hex(random_bytes(4));
+
+            $hashed = $this->passwordHasher->hashPassword($entityInstance, $tempPassword);
+            $entityInstance->setPassword($hashed);
 
             $entityInstance->setRoles(['ROLE_PASSWORD_RESET']);
+
+            $entityInstance->setPreviousRole('ROLE_USER');
+
+            $this->addFlash('success', 'Mot de passe temporaire : '.$tempPassword);
         }
 
         parent::persistEntity($entityManager, $entityInstance);
