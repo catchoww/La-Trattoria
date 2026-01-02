@@ -110,7 +110,8 @@ class UserCrudController extends AbstractCrudController
             ->setCssClass('btn btn-warning');
 
         return $actions
-            ->add(Crud::PAGE_EDIT, $resetPassword);
+            ->add(Crud::PAGE_EDIT, $resetPassword)
+            ->remove(Crud::PAGE_EDIT, Action::SAVE_AND_CONTINUE);
     }
 
     public function resetPasswordAction(
