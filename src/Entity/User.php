@@ -37,6 +37,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(length: 150)]
     private ?string $lastname = null;
 
+    #[ORM\Column(length: 50, nullable: true)]
+    private ?string $previousRole = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -151,5 +154,17 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function isPasswordReset(): bool
     {
         return in_array('ROLE_PASSWORD_RESET', $this->roles, true);
+    }
+
+    public function getPreviousRole(): ?string
+    {
+        return $this->previousRole;
+    }
+
+    public function setPreviousRole(?string $previousRole): static
+    {
+        $this->previousRole = $previousRole;
+
+        return $this;
     }
 }

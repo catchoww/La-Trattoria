@@ -136,6 +136,16 @@ class UserCrudController extends AbstractCrudController
         $hashed = $passwordHasher->hashPassword($user, $tempPassword);
         $user->setPassword($hashed);
 
+        if (null === $user->getPreviousRole()) {
+            $currentRoles = $user->getRoles();
+
+            if (!empty($currentRoles)) {
+                $user->setPreviousRole($currentRoles[0]);
+            } else {
+                $user->setPreviousRole('ROLE_USER');
+            }
+        }
+
         $user->setRoles(['ROLE_PASSWORD_RESET']);
         $em->flush();
 

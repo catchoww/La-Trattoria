@@ -41,11 +41,12 @@ final class ChangePasswordController extends AbstractController
             );
 
             // Attribution du rôle
-            if ($user->isAdmin()) {
-                $user->setRoles(['ROLE_ADMIN', 'ROLE_USER']);
+            if ($user->getPreviousRole()) {
+                $user->setRoles([$user->getPreviousRole()]);
             } else {
                 $user->setRoles(['ROLE_USER']);
             }
+            $user->setPreviousRole(null);
 
             $em->flush();
 
