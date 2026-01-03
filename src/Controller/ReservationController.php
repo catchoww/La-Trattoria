@@ -74,12 +74,12 @@ final class ReservationController extends AbstractController
                 ->to($reservation->getEmail())
                 ->subject('Confirmation de votre réservation')
                 ->html("
-                    <h1>La Trattoria</h1>
-                    <h2>Merci pour votre réservation !</h2>
+                    <h3>La Trattoria</h3>
+                    <h4>Merci pour votre réservation !</h4>
                     <p>Bonjour {$reservation->getFirstname()} {$reservation->getLastname()},</p>
                     <p>Votre réservation à <strong>La Trattoria</strong> est confirmée.</p>
                     <p>Votre code de réservation utilisable auprès de nos serveurs et sur le site est :
-                        <span style='display:inline-block; background-color:#007bff; color:white; padding:6px 12px; border-radius:4px; font-weight:bold; font-size:16px;'>
+                        <span style='  padding:6px 12px; border-radius:4px; font-weight:bold; font-size:16px;'>
                             {$reservation->getCode()}
                         </span>
                     </p>
