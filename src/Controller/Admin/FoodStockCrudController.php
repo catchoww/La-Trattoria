@@ -20,7 +20,9 @@ class FoodStockCrudController extends AbstractCrudController
     {
         return [
             TextField::new('name', 'Nom du produit'),
-            MoneyField::new('price', 'Prix')->setCurrency('EUR'),
+            MoneyField::new('price', 'Prix')
+                ->setCurrency('EUR')
+                ->setStoredAsCents(false),
             IntegerField::new('quantity', 'Quantité en stock'),
             DateField::new('expirationDate', 'Date de péremption'),
         ];

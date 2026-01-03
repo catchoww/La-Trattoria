@@ -10,6 +10,7 @@
         <tr>
             <th>Type</th>
             <th>Nom</th>
+            <th>Prix</th>
             <th>Quantité</th>
             <th>Détails</th>
         </tr>
@@ -19,12 +20,15 @@
             <tr>
                 <td>
                     {% if item.expirationDate is defined %}
-                        Nourriture
+                        <span class="badge bg-success">Nourriture</span>
                     {% else %}
-                        Équipement
+                        <span class="badge bg-primary">Équipement</span>
                     {% endif %}
                 </td>
                 <td>{{ item.name }}</td>
+
+                <td>{{ item.price|number_format(2, ',', ' ') }} €</td>
+
                 <td>{{ item.quantity }}</td>
                 <td>
                     {% if item.expirationDate is defined %}
@@ -36,7 +40,7 @@
             </tr>
         {% else %}
             <tr>
-                <td colspan="4">Le stock est vide.</td>
+                <td colspan="5" class="text-center">Le stock est vide.</td>
             </tr>
         {% endfor %}
         </tbody>
