@@ -3,46 +3,87 @@
 {% block title %}Stock{% endblock %}
 
 {% block main %}
-    <h1>Liste du Stock</h1>
+    <div class="container mt-4">
+        <h1>Liste du Stock</h1>
 
-    <table class="table table-bordered">
-        <thead>
-        <tr>
-            <th>Type</th>
-            <th>Nom</th>
-            <th>Prix</th>
-            <th>Quantité</th>
-            <th>Détails</th>
-        </tr>
-        </thead>
-        <tbody>
-        {% for item in stockItems %}
-            <tr>
-                <td>
-                    {% if item.expirationDate is defined %}
-                        <span class="badge bg-success">Nourriture</span>
-                    {% else %}
-                        <span class="badge bg-primary">Équipement</span>
+        {% if alerts.lowStock > 0 or alerts.shortDlc > 0 or alerts.badCondition > 0 %}
+            <div class="alert alert-danger mb-4 shadow-sm">
+                <h4 class="alert-heading"><i class="fas fa-exclamation-triangle"></i> Actions requises</h4>
+                <p>Certains éléments du stock nécessitent votre attention :</p>
+                <ul class="mb-0">
+                    {% if alerts.shortDlc > 0 %}
+                        <li><strong>DLC Courtes :</strong> {{ alerts.shortDlc }} produit(s) à consommer.</li>
                     {% endif %}
-                </td>
-                <td>{{ item.name }}</td>
-
-                <td>{{ item.price|number_format(2, ',', ' ') }} €</td>
-
-                <td>{{ item.quantity }}</td>
-                <td>
-                    {% if item.expirationDate is defined %}
-                        DLC : {{ item.expirationDate|date('d/m/Y') }}
-                    {% elseif item.conditionState is defined %}
-                        État : {{ item.conditionState }}
+                    {% if alerts.lowStock > 0 %}
+                        <li><strong>Stocks Alimentaires Critiques :</strong> {{ alerts.lowStock }} article(s).</li>
                     {% endif %}
-                </td>
-            </tr>
-        {% else %}
+                    {% if alerts.badCondition > 0 %}
+                        <li><strong>Matériel défectueux :</strong> {{ alerts.badCondition }} équipement(s).</li>
+                    {% endif %}
+                </ul>
+            </div>
+        {% endif %}
+
+        <table class="table table-bordered table-hover align-middle">
+            <thead class="table-light">
             <tr>
-                <td colspan="5" class="text-center">Le stock est vide.</td>
+                <th>Type</th>
+                <th>Nom</th>
+                <th>Prix</th>
+                <th>Quantité</th>
+                <th>Détails</th>
             </tr>
-        {% endfor %}
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+            {% for item in stockItems %}
+                {% set isFood = item.expirationDate is defined %}
+
+                {% set isLowStock = (isFood and item.quantity < 5) %}
+
+                {% set isShortDlc = (isFood and item.expirationDate <= date('+7 days')) %}
+
+                {% set isBadState = (item.conditionState is defined and item.conditionState == 'À remplacer') %}
+
+                <tr>
+                    <td>
+                        {% if isFood %}
+                            <span class="badge bg-success">Nourriture</span>
+                        {% else %}
+                            <span class="badge bg-primary">Équipement</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ item.name }}</td>
+                    <td>{{ item.price|number_format(2, ',', ' ') }} €</td>
+
+                    <td>
+                        {% if isLowStock %}
+                            <div class="d-inline-block border border-danger border-2 rounded px-2 py-1 text-danger fw-bold bg-white">
+                                {{ item.quantity }}
+                                <i class="fas fa-arrow-down small ms-1"></i>
+                            </div>
+                        {% else %}
+                            {{ item.quantity }}
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if isFood %}
+                            DLC :
+                            <span class="{% if isShortDlc %}badge bg-danger{% endif %}">
+                                {{ item.expirationDate|date('d/m/Y') }}
+                            </span>
+                        {% elseif item.conditionState is defined %}
+                            État :
+                            <span class="{% if isBadState %}badge bg-danger{% endif %}">
+                                {{ item.conditionState }}
+                            </span>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% else %}
+                <tr><td colspan="5" class="text-center">Le stock est vide.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
 {% endblock %}
