@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier commande{% endblock %}
+
+{% block main %}
+    <div class="order-form-container">
+        <h1 class="order-form-title">Modifier la commande #{{ order.id }} :</h1>
+
+        {{ form_start(form) }}
+
+        <div class="mb-3">
+            {{ form_label(form.laTable) }}
+            {{ form_widget(form.laTable, {attr: {class: 'form-select'}}) }}
+            {{ form_errors(form.laTable) }}
+        </div>
+
+        <div class="mb-3">
+            {{ form_label(form.menu_item) }}
+            <div class="order-form-plates">
+                {{ form_widget(form.menu_item) }}
+            </div>
+            {{ form_errors(form.menu_item) }}
+        </div>
+
+        <div class="mb-3">
+            {{ form_label(form.status) }}
+            {{ form_widget(form.status, {attr: {class: 'form-select'}}) }}
+            {{ form_errors(form.status) }}
+        </div>
+
+        <div class="d-flex gap-3 mt-3">
+            <button class="btn btn-custom">Enregistrer les modifications</button>
+
+            <a href="{{ path('order_index') }}" class="btn btn-outline-secondary">
+                Retour
+            </a>
+        </div>
+
+        {{ form_end(form) }}
+    </div>
+{% endblock %}

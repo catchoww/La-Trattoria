@@ -57,9 +57,17 @@
                                     </div>
                                 </div>
 
-                                <footer class="order-card-footer mt-2 text-muted small">
-                                    Commande prise
+                                <footer class="order-card-footer mt-2 d-flex justify-content-between align-items-center">
+                                    <div class="order-actions d-flex gap-2">
+                                        <a href="{{ path('order_edit', { id: order.id }) }}"
+                                           class="btn btn-sm btn-outline-primary">
+                                            Modifier
+                                        </a>
+
+                                        {% include 'order/_delete_form.html.twig' with { order: order } %}
+                                    </div>
                                 </footer>
+
                             </article>
                         {% else %}
                             <div class="empty-state text-center text-muted py-4">
@@ -113,9 +121,14 @@
                                         Total : {{ total|number_format(2, ',', ' ') }} €
                                     </div>
                                 </div>
-
-                                <footer class="order-card-footer mt-2 text-muted small">
-                                    En préparation
+                                <footer class="order-card-footer mt-2 d-flex justify-content-between align-items-center">
+                                    <div class="order-actions d-flex gap-2">
+                                        <a href="{{ path('order_edit', { id: order.id }) }}"
+                                           class="btn btn-sm btn-outline-primary">
+                                            Modifier
+                                        </a>
+                                        {% include 'order/_delete_form.html.twig' with { order: order } %}
+                                    </div>
                                 </footer>
                             </article>
                         {% else %}
@@ -138,13 +151,11 @@
                         {{ ordersServie|default([])|length }}
                     </span>
                     </header>
-
                     <div class="order-column-body mt-3">
                         {% for order in ordersServie|default([]) %}
                             <article class="order-card mb-3" data-order-id="{{ order.id }}">
                                 <div class="order-card-header d-flex justify-content-between">
                                     <span class="order-number">Commande #{{ order.id }}</span>
-
                                     {% if order.laTable %}
                                         <span class="order-table">Table {{ order.laTable.id }}</span>
                                     {% else %}
@@ -171,9 +182,17 @@
                                     </div>
                                 </div>
 
-                                <footer class="order-card-footer mt-2 text-muted small">
-                                    Commande servie
+                                <footer class="order-card-footer mt-2 d-flex justify-content-between align-items-center">
+                                    <div class="order-actions d-flex gap-2">
+                                        <a href="{{ path('order_edit', { id: order.id }) }}"
+                                           class="btn btn-sm btn-outline-primary">
+                                            Modifier
+                                        </a>
+
+                                        {% include 'order/_delete_form.html.twig' with { order: order } %}
+                                    </div>
                                 </footer>
+
                             </article>
                         {% else %}
                             <div class="empty-state text-center text-muted py-4">
