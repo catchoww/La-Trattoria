@@ -79,16 +79,16 @@ class ReservationRepository extends ServiceEntityRepository
         $currentTime = $now->format('H:i');
 
         return $this->createQueryBuilder('r')
-            ->where('r.date < :today')
-            ->orWhere('r.date = :today AND r.time < :currentTime')
+            ->where('r.date < :today AND r.status NOT LIKE :stat')
+            ->orWhere('r.date = :today AND r.time < :currentTime AND r.status NOT LIKE :stat')
             ->setParameter('today', $today)
             ->setParameter('currentTime', $currentTime)
+            ->setParameter('stat', 'annulée')
             ->orderBy('r.date', 'ASC')
             ->addOrderBy('r.time', 'ASC')
             ->getQuery()
             ->getResult();
     }
-
 
     public function findAllPending(): array
     {
@@ -97,10 +97,12 @@ class ReservationRepository extends ServiceEntityRepository
         $currentTime = $now->format('H:i');
 
         return $this->createQueryBuilder('r')
-            ->where('r.date > :today')
-            ->orWhere('r.date = :today AND r.time > :currentTime')
+            ->where('r.date > :today AND r.status NOT LIKE :stat AND r.status NOT LIKE :stat2')
+            ->orWhere('r.date = :today AND r.time > :currentTime AND r.status NOT LIKE :stat AND r.status NOT LIKE :stat2')
             ->setParameter('today', $today)
             ->setParameter('currentTime', $currentTime)
+            ->setParameter('stat', 'annulée')
+            ->setParameter('stat2', 'arrivée')
             ->orderBy('r.date', 'DESC')
             ->addOrderBy('r.time', 'DESC')
             ->getQuery()
@@ -116,5 +118,60 @@ class ReservationRepository extends ServiceEntityRepository
             ->getResult();
     }
 
+    public function findToday(): array
+    {
+        $today = (new \DateTimeImmutable())->format('Y-m-d');
 
+        return $this->createQueryBuilder('r')
+            ->where('r.date = :today AND r.status NOT LIKE :stat')
+            ->setParameter('today', $today)
+            ->setParameter('stat', 'annulée')
+            ->orderBy('r.time', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
+
+    public function findThisWeek(): array
+    {
+        $now = new \DateTimeImmutable();
+        $start = $now->modify('monday this week')->format('Y-m-d');
+        $end = $now->modify('sunday this week')->format('Y-m-d');
+
+        return $this->createQueryBuilder('r')
+            ->where('r.date BETWEEN :start AND :end AND r.status NOT LIKE :stat')
+            ->setParameter('start', $start)
+            ->setParameter('end', $end)
+            ->setParameter('stat', 'annulée')
+            ->orderBy('r.date', 'ASC')
+            ->addOrderBy('r.time', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
+
+    // la c'est pour la barre de recherche
+    public function search(string $query): array
+    {
+        return $this->createQueryBuilder('r')
+            ->where('r.firstname LIKE :q AND r.status NOT LIKE :stat')
+            ->orWhere('r.lastname LIKE :q')
+            ->orWhere('r.code LIKE :q')
+            ->setParameter('q', '%'.$query.'%')
+            ->setParameter('stat', 'annulée')
+            ->orderBy('r.date', 'ASC')
+            ->addOrderBy('r.time', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
+
+    public function findCancelled(): array
+    {
+        $today = (new \DateTimeImmutable())->format('Y-m-d');
+
+        return $this->createQueryBuilder('r')
+            ->where('r.status LIKE :stat')
+            ->setParameter('stat', 'annulée')
+            ->orderBy('r.time', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
 }

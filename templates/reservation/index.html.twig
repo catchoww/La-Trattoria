@@ -1,20 +1,57 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Hello ReservationController!{% endblock %}
+{% block title %}Réservations Programmées{% endblock %}
 
-{% block body %}
-<style>
-    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
-</style>
+{% block main %}
 
-<div class="example-wrapper">
-    <h1>Hello {{ controller_name }}! ✅</h1>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Réservations Programmées</h2>
 
-    This friendly message is coming from:
-    <ul>
-        <li>Your controller at <code>C:/Users/Utilisateur/Desktop/SAE S3/sae3.01.real/src/Controller/ReservationController.php</code></li>
-        <li>Your template at <code>C:/Users/Utilisateur/Desktop/SAE S3/sae3.01.real/templates/reservation/index.html.twig</code></li>
-    </ul>
-</div>
+        <form method="get" class="d-flex">
+            <input type="text" name="q" value="{{ search }}" class="form-control me-2"
+                   placeholder="Rechercher (nom, prénom, code)">
+            <button class="btn btn-primary">Rechercher</button>
+        </form>
+    </div>
+
+    <div class="mb-3">
+
+        <a href="{{ path('reservation_today', {filter: 'day'}) }}"
+           class="btn btn-outline-primary {{ filter == 'day' ? 'active' }}">
+            Aujourd'hui
+        </a>
+
+        <a href="{{ path('reservation_today', {filter: 'week'}) }}"
+           class="btn btn-outline-primary {{ filter == 'week' ? 'active' }}">
+            Cette semaine
+        </a>
+
+        <a href="{{ path('reservation_today', {filter: 'all'}) }}"
+           class="btn btn-outline-primary {{ filter == 'all' ? 'active' }}">
+            Toutes les réservations
+        </a>
+
+        <a href="{{ path('reservation_today', {filter: 'passed'}) }}"
+           class="btn btn-outline-primary {{ filter == 'passed' ? 'active' }}">
+            Réservations passées
+        </a>
+
+        <a href="{{ path('reservation_today', {filter: 'pending'}) }}"
+           class="btn btn-outline-primary {{ filter == 'pending' ? 'active' }}">
+            Réservations en attente
+        </a>
+
+        <a href="{{ path('reservation_today', {filter: 'cancelled'}) }}"
+           class="btn btn-outline-primary {{ filter == 'cancelled' ? 'active' }}">
+            Réservations annulées
+        </a>
+
+    </div>
+
+
+    {% include 'reservation/_reservation.html.twig' with {
+        reservations: reservations,
+        titre: filter == 'week' ? 'Réservations de la semaine' : 'Réservations du jour'
+    } %}
+
 {% endblock %}

@@ -117,7 +117,6 @@ final class ReservationController extends AbstractController
         ]);
     }
 
-
     // liste de la totalité des réservations
     #[Route('/all', name: 'reservation_all')]
     public function all(
@@ -125,9 +124,88 @@ final class ReservationController extends AbstractController
     ): Response {
         $reservations = $reservationRepository->findAll();
 
-        return $this->render('reservation/pending.html.twig', [
+        return $this->render('reservation/all.html.twig', [
             'reservations' => $reservations,
         ]);
     }
 
+    // liste de la totalité des réservations annulées
+    #[Route('/cancelled', name: 'reservation_cancelled')]
+    public function allCancelled(
+        ReservationRepository $reservationRepository,
+    ): Response {
+        $reservations = $reservationRepository->findCancelled();
+
+        return $this->render('reservation/cancelled.html.twig', [
+            'reservations' => $reservations,
+        ]);
+    }
+
+    // vue pour les employés
+    #[Route('/', name: 'reservation_today')]
+    public function today(
+        Request $request,
+        ReservationRepository $reservationRepository,
+    ): Response {
+        $filter = $request->query->get('filter', 'day');
+        $search = $request->query->get('q');
+
+        // Recherche prioritaire
+        if ($search) {
+            $reservations = $reservationRepository->search($search);
+        } else {
+            switch ($filter) {
+                case 'week':
+                    $reservations = $reservationRepository->findThisWeek();
+                    break;
+
+                case 'all':
+                    $reservations = $reservationRepository->findAll();
+                    break;
+
+                case 'passed':
+                    $reservations = $reservationRepository->findAllPassed();
+                    break;
+
+                case 'pending':
+                    $reservations = $reservationRepository->findAllPending();
+                    break;
+
+                case 'cancelled':
+                    $reservations = $reservationRepository->findCancelled();
+                    break;
+
+                case 'day':
+                default:
+                    $reservations = $reservationRepository->findToday();
+                    break;
+            }
+        }
+
+        return $this->render('reservation/index.html.twig', [
+            'reservations' => $reservations,
+            'filter' => $filter,
+            'search' => $search,
+        ]);
+    }
+
+
+    // controller de changement de l'état
+    #[Route('/reservation/{id}/status/{status}', name: 'reservation_change_status')]
+    public function changeStatus(
+        Reservation $reservation,
+        string $status,
+        EntityManagerInterface $em,
+    ): Response {
+        $allowed = ['passée', 'arrivée', 'annulée'];
+
+        if (!in_array($status, $allowed, true)) {
+            throw $this->createNotFoundException('Statut invalide');
+        }
+
+        $reservation->setStatus($status);
+        $em->flush();
+
+        return $this->redirectToRoute('reservation_today'); // ou autre page
+    }
 }
