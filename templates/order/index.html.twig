@@ -41,7 +41,7 @@
                                 <div class="order-card-body mt-2">
                                     <ul class="order-items list-unstyled mb-2">
                                         {% set total = 0 %}
-                                        {% for item in order.relation %}
+                                        {% for item in order.menuitem %}
                                             <li class="d-flex justify-content-between">
                                                 <span class="item-name">{{ item.name }}</span>
                                                 <span class="item-price">
@@ -98,7 +98,7 @@
                                 <div class="order-card-body mt-2">
                                     <ul class="order-items list-unstyled mb-2">
                                         {% set total = 0 %}
-                                        {% for item in order.relation %}
+                                        {% for item in order.menuitem %}
                                             <li class="d-flex justify-content-between">
                                                 <span class="item-name">{{ item.name }}</span>
                                                 <span class="item-price">
@@ -155,7 +155,7 @@
                                 <div class="order-card-body mt-2">
                                     <ul class="order-items list-unstyled mb-2">
                                         {% set total = 0 %}
-                                        {% for item in order.relation %}
+                                        {% for item in order.menuitem %}
                                             <li class="d-flex justify-content-between">
                                                 <span class="item-name">{{ item.name }}</span>
                                                 <span class="item-price">

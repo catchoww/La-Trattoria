@@ -24,7 +24,7 @@ class Order
      */
     #[ORM\ManyToMany(targetEntity: MenuItem::class, inversedBy: 'orders')]
     #[ORM\JoinTable(name: 'order_menu_item')]
-    private Collection $relation;
+    private Collection $menu_item;
 
     #[ORM\ManyToOne(inversedBy: 'orders')]
     #[ORM\JoinColumn(nullable: false)]
@@ -32,7 +32,7 @@ class Order
 
     public function __construct()
     {
-        $this->relation = new ArrayCollection();
+        $this->menu_item = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -55,23 +55,23 @@ class Order
     /**
      * @return Collection<int, MenuItem>
      */
-    public function getRelation(): Collection
+    public function getMenuItem(): Collection
     {
-        return $this->relation;
+        return $this->menu_item;
     }
 
-    public function addRelation(MenuItem $relation): static
+    public function addMenuItem(MenuItem $menu_item): static
     {
-        if (!$this->relation->contains($relation)) {
-            $this->relation->add($relation);
+        if (!$this->menu_item->contains($menu_item)) {
+            $this->menu_item->add($menu_item);
         }
 
         return $this;
     }
 
-    public function removeRelation(MenuItem $relation): static
+    public function removeMenuItem(MenuItem $menu_item): static
     {
-        $this->relation->removeElement($relation);
+        $this->menu_item->removeElement($menu_item);
 
         return $this;
     }

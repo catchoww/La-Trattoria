@@ -26,7 +26,7 @@ class OrderType extends AbstractType
                 'required' => false,
                 'label' => 'Table',
             ])
-            ->add('relation', EntityType::class, [
+            ->add('menu_item', EntityType::class, [
                 'class' => MenuItem::class,
                 'choice_label' => 'name',
                 'multiple' => true,
