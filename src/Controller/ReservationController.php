@@ -74,9 +74,15 @@ final class ReservationController extends AbstractController
                 ->to($reservation->getEmail())
                 ->subject('Confirmation de votre réservation')
                 ->html("
+                    <h1>La Trattoria</h1>
                     <h2>Merci pour votre réservation !</h2>
-                    <p>Bonjour {$reservation->getFirstname()},</p>
+                    <p>Bonjour {$reservation->getFirstname()} {$reservation->getLastname()},</p>
                     <p>Votre réservation à <strong>La Trattoria</strong> est confirmée.</p>
+                    <p>Votre code de réservation utilisable auprès de nos serveurs et sur le site est :
+                        <span style='display:inline-block; background-color:#007bff; color:white; padding:6px 12px; border-radius:4px; font-weight:bold; font-size:16px;'>
+                            {$reservation->getCode()}
+                        </span>
+                    </p>
                     <p><strong>Date :</strong> {$reservation->getDate()->format('d/m/Y')}<br>
                     <strong>Heure :</strong> {$reservation->getTime()}<br>
                     <strong>Nombre de personnes :</strong> {$reservation->getNbPersons()}</p>
@@ -93,57 +99,10 @@ final class ReservationController extends AbstractController
         ]);
     }
 
-    // liste des réservations passées
-    #[Route('/passed', name: 'reservation_passed')]
-    public function passed(
-        ReservationRepository $reservationRepository,
-    ): Response {
-        $reservations = $reservationRepository->findAllPassed();
-
-        return $this->render('reservation/passed.html.twig', [
-            'reservations' => $reservations,
-        ]);
-    }
-
-    // liste des réservations à prévoir
-    #[Route('/pending', name: 'reservation_pending')]
-    public function pending(
-        ReservationRepository $reservationRepository,
-    ): Response {
-        $reservations = $reservationRepository->findAllPending();
-
-        return $this->render('reservation/pending.html.twig', [
-            'reservations' => $reservations,
-        ]);
-    }
-
-    // liste de la totalité des réservations
-    #[Route('/all', name: 'reservation_all')]
-    public function all(
-        ReservationRepository $reservationRepository,
-    ): Response {
-        $reservations = $reservationRepository->findAll();
-
-        return $this->render('reservation/all.html.twig', [
-            'reservations' => $reservations,
-        ]);
-    }
-
-    // liste de la totalité des réservations annulées
-    #[Route('/cancelled', name: 'reservation_cancelled')]
-    public function allCancelled(
-        ReservationRepository $reservationRepository,
-    ): Response {
-        $reservations = $reservationRepository->findCancelled();
-
-        return $this->render('reservation/cancelled.html.twig', [
-            'reservations' => $reservations,
-        ]);
-    }
 
     // vue pour les employés
     #[Route('/', name: 'reservation_today')]
-    public function today(
+    public function index(
         Request $request,
         ReservationRepository $reservationRepository,
     ): Response {

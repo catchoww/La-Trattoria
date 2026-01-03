@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Réservations Programmées{% endblock %}
+{% block title %}Réservations {% endblock %}
 
 {% block main %}
 
@@ -51,7 +51,16 @@
 
     {% include 'reservation/_reservation.html.twig' with {
         reservations: reservations,
-        titre: filter == 'week' ? 'Réservations de la semaine' : 'Réservations du jour'
+        titre: {
+            'day': 'Réservations du jour',
+            'week': 'Réservations de la semaine',
+            'all': 'Toutes les réservations',
+            'passed': 'Réservations passées',
+            'pending': 'Réservations en attente',
+            'cancelled': 'Réservations annulées'
+        }[filter] ?? 'Réservations',
+        filtre: filter
     } %}
+
 
 {% endblock %}

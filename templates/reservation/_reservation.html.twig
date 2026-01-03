@@ -1,5 +1,6 @@
 <div class="container mt-4">
     <div class="row">
+        <h3 class="text-center mb-5">{{ titre }}</h3>
         {% for reservation in reservations %}
             <div class="col-md-6 col-lg-4 mb-4">
                 <div class="card shadow-sm h-100">
@@ -47,9 +48,18 @@
         {% else %}
             <div class="col-12">
                 <div class="alert alert-warning text-center">
-                    Aucune réservation passée.
+                    {% set messages = {
+                        'day': "Aucune réservation aujourd'hui.",
+                        'week': "Aucune réservation cette semaine.",
+                        'all': "Aucune réservation enregistrée.",
+                        'passed': "Aucune réservation passée.",
+                        'pending': "Aucune réservation en attente.",
+                        'cancelled': "Aucune réservation annulée."
+                    } %}
+                    {{ messages[filtre]|default("Aucune réservation disponible.") }}
                 </div>
             </div>
         {% endfor %}
+
     </div>
 </div>
