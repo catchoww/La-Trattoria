@@ -4,8 +4,8 @@ namespace App\Controller\Admin;
 
 use App\Entity\EquipmentStock;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
-use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
-use EasyCorp\Bundle\EasyAdminBundle\Field\TextEditorField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\ChoiceField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\IntegerField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 
 class EquipmentStockCrudController extends AbstractCrudController
@@ -15,14 +15,18 @@ class EquipmentStockCrudController extends AbstractCrudController
         return EquipmentStock::class;
     }
 
-    /*
     public function configureFields(string $pageName): iterable
     {
         return [
-            IdField::new('id'),
-            TextField::new('title'),
-            TextEditorField::new('description'),
+            TextField::new('name', 'Nom de l\'équipement'),
+            IntegerField::new('quantity', 'Quantité'),
+            ChoiceField::new('conditionState', 'État')
+                ->setChoices([
+                    'Neuf' => 'Neuf',
+                    'Bon état' => 'Bon état',
+                    'Usagé' => 'Usagé',
+                    'À remplacer' => 'À remplacer',
+                ]),
         ];
     }
-    */
 }

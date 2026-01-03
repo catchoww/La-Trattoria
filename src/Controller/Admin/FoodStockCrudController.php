@@ -4,8 +4,9 @@ namespace App\Controller\Admin;
 
 use App\Entity\FoodStock;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
-use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
-use EasyCorp\Bundle\EasyAdminBundle\Field\TextEditorField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\DateField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\IntegerField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\MoneyField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 
 class FoodStockCrudController extends AbstractCrudController
@@ -15,14 +16,13 @@ class FoodStockCrudController extends AbstractCrudController
         return FoodStock::class;
     }
 
-    /*
     public function configureFields(string $pageName): iterable
     {
         return [
-            IdField::new('id'),
-            TextField::new('title'),
-            TextEditorField::new('description'),
+            TextField::new('name', 'Nom du produit'),
+            MoneyField::new('price', 'Prix')->setCurrency('EUR'),
+            IntegerField::new('quantity', 'Quantité en stock'),
+            DateField::new('expirationDate', 'Date de péremption'),
         ];
     }
-    */
 }
