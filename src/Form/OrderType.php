@@ -23,23 +23,91 @@ class OrderType extends AbstractType
                     return sprintf('Table %d (%d places)', $table->getId(), $table->getPlaces());
                 },
                 'placeholder' => 'Choisissez une table',
-                'required' => false,
+                'required' => true,
                 'label' => 'Table',
             ])
-            ->add('menu_item', EntityType::class, [
+            // ENTRÉES
+            ->add('menu_item_entrees', EntityType::class, [
                 'class' => MenuItem::class,
-                'choice_label' => 'name',
+                'choice_label' => function (MenuItem $item) {
+                    return sprintf('%s - %.2f€', $item->getName(), $item->getPrice());
+                },
+                'label' => 'Entrées',
                 'multiple' => true,
                 'expanded' => true,
-                'label' => 'Plats',
+                'required' => false,
+                'mapped' => false, // Important : pas mappé directement
+                'query_builder' => function ($repository) {
+                    return $repository->createQueryBuilder('m')
+                        ->where('m.menuCategory = :category')
+                        ->setParameter('category', 1)
+                        ->orderBy('m.name', 'ASC');
+                },
             ])
-            // Statut de la commande
+
+            // PLATS
+            ->add('menu_item_plats', EntityType::class, [
+                'class' => MenuItem::class,
+                'choice_label' => function (MenuItem $item) {
+                    return sprintf('%s - %.2f€', $item->getName(), $item->getPrice());
+                },
+                'label' => 'Plats',
+                'multiple' => true,
+                'expanded' => true,
+                'required' => false,
+                'mapped' => false,
+                'query_builder' => function ($repository) {
+                    return $repository->createQueryBuilder('m')
+                        ->where('m.menuCategory = :category')
+                        ->setParameter('category', 2)
+                        ->orderBy('m.name', 'ASC');
+                },
+            ])
+
+            // BOISSONS
+            ->add('menu_item_boissons', EntityType::class, [
+                'class' => MenuItem::class,
+                'choice_label' => function (MenuItem $item) {
+                    return sprintf('%s - %.2f€', $item->getName(), $item->getPrice());
+                },
+                'label' => 'Boissons',
+                'multiple' => true,
+                'expanded' => true,
+                'required' => false,
+                'mapped' => false,
+                'query_builder' => function ($repository) {
+                    return $repository->createQueryBuilder('m')
+                        ->where('m.menuCategory = :category')
+                        ->setParameter('category', 4)
+                        ->orderBy('m.name', 'ASC');
+                },
+            ])
+
+            // DESSERTS
+            ->add('menu_item_desserts', EntityType::class, [
+                'class' => MenuItem::class,
+                'choice_label' => function (MenuItem $item) {
+                    return sprintf('%s - %.2f€', $item->getName(), $item->getPrice());
+                },
+                'label' => 'Desserts',
+                'multiple' => true,
+                'expanded' => true,
+                'required' => false,
+                'mapped' => false,
+                'query_builder' => function ($repository) {
+                    return $repository->createQueryBuilder('m')
+                        ->where('m.menuCategory = :category')
+                        ->setParameter('category', 3)
+                        ->orderBy('m.name', 'ASC');
+                },
+            ])
             ->add('status', EntityType::class, [
                 'class' => OrderStatus::class,
                 'choice_label' => 'name',
-                'placeholder' => 'Choisissez un statut',
                 'label' => 'Statut',
-            ])
+                'placeholder' => 'Choisir un statut',
+                'required' => true,
+            ]);
         ;
     }
 

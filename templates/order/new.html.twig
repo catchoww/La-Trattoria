@@ -3,33 +3,108 @@
 {% block title %}Nouvelle commande{% endblock %}
 
 {% block main %}
-    <div class="order-form-container">
-        <h1 class="order-form-title">Ajouter une commande :</h1>
-
-        {{ form_start(form) }}
-
-        <div class="mb-3">
-            {{ form_label(form.laTable) }}
-            {{ form_widget(form.laTable, {attr: {class: 'form-select'}}) }}
-            {{ form_errors(form.laTable) }}
-        </div>
-
-        <div class="mb-3">
-            {{ form_label(form.menu_item) }}
-            <div class="order-form-plates">
-                {{ form_widget(form.menu_item) }}
+    <div class="container my-5">
+        <div class="card shadow">
+            <div class="card-header bg-info text-white">
+                <h1 class="h3 mb-0">
+                    <i class="bi bi-plus-circle"></i> Ajouter une commande
+                </h1>
             </div>
-            {{ form_errors(form.menu_item) }}
+            <div class="card-body">
+                {{ form_start(form) }}
+
+                {# Table #}
+                <div class="mb-4">
+                    {{ form_label(form.laTable, null, {label_attr: {class: 'form-label fw-bold'}}) }}
+                    {{ form_widget(form.laTable, {attr: {class: 'form-select'}}) }}
+                    {{ form_errors(form.laTable) }}
+                </div>
+
+                {# ENTRÉES #}
+                <div class="mb-4">
+                    <h5 class="text-primary mb-3">
+                        <i class="bi bi-egg-fried"></i> {{ form_label(form.menu_item_entrees) }}
+                    </h5>
+                    <div class="row g-2">
+                        {% for child in form.menu_item_entrees %}
+                            <div class="col-md-6 col-lg-4">
+                                <div class="form-check p-3">
+                                    {{ form_widget(child, {attr: {class: 'form-check-input'}}) }}
+                                    {{ form_label(child, null, {label_attr: {class: 'form-check-label ms-2'}}) }}
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                    {{ form_errors(form.menu_item_entrees) }}
+                </div>
+
+                {# PLATS #}
+                <div class="mb-4">
+                    <h5 class="text-danger mb-3">
+                        <i class="bi bi-bowl-hot-fill"></i> {{ form_label(form.menu_item_plats) }}
+                    </h5>
+                    <div class="row g-2">
+                        {% for child in form.menu_item_plats %}
+                            <div class="col-md-6 col-lg-4">
+                                <div class="form-check p-3">
+                                    {{ form_widget(child, {attr: {class: 'form-check-input'}}) }}
+                                    {{ form_label(child, null, {label_attr: {class: 'form-check-label ms-2'}}) }}
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                    {{ form_errors(form.menu_item_plats) }}
+                </div>
+
+                {# BOISSONS #}
+                <div class="mb-4">
+                    <h5 class="text-info mb-3">
+                        <i class="bi bi-cup-straw"></i> {{ form_label(form.menu_item_boissons) }}
+                    </h5>
+                    <div class="row g-2">
+                        {% for child in form.menu_item_boissons %}
+                            <div class="col-md-6 col-lg-4">
+                                <div class="form-check p-3">
+                                    {{ form_widget(child, {attr: {class: 'form-check-input'}}) }}
+                                    {{ form_label(child, null, {label_attr: {class: 'form-check-label ms-2'}}) }}
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                    {{ form_errors(form.menu_item_boissons) }}
+                </div>
+
+                {# DESSERTS #}
+                <div class="mb-4">
+                    <h5 class="text-success mb-3">
+                        <i class="bi bi-cake2"></i> {{ form_label(form.menu_item_desserts) }}
+                    </h5>
+                    <div class="row g-2">
+                        {% for child in form.menu_item_desserts %}
+                            <div class="col-md-6 col-lg-4">
+                                <div class="form-check p-3">
+                                    {{ form_widget(child, {attr: {class: 'form-check-input'}}) }}
+                                    {{ form_label(child, null, {label_attr: {class: 'form-check-label ms-2'}}) }}
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                    {{ form_errors(form.menu_item_desserts) }}
+                </div>
+
+
+                {# Boutons #}
+                <div class="d-flex justify-content-end gap-2">
+                    <a href="{{ path('order_index') }}" class="btn btn-secondary">
+                        <i class="bi bi-x-circle"></i> Annuler
+                    </a>
+                    <button type="submit" class="btn btn-info text-white">
+                        <i class="bi bi-check-circle"></i> Enregistrer la commande
+                    </button>
+                </div>
+
+                {{ form_end(form) }}
+            </div>
         </div>
-
-        <div class="mb-3">
-            {{ form_label(form.status) }}
-            {{ form_widget(form.status, {attr: {class: 'form-select'}}) }}
-            {{ form_errors(form.status) }}
-        </div>
-
-        <button class="btn btn-custom">Enregistrer la commande</button>
-
-        {{ form_end(form) }}
     </div>
 {% endblock %}
