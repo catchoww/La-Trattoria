@@ -6,24 +6,6 @@
     <div class="container mt-4">
         <h1>Liste du Stock</h1>
 
-        {% if alerts.lowStock > 0 or alerts.shortDlc > 0 or alerts.badCondition > 0 %}
-            <div class="alert alert-danger mb-4 shadow-sm">
-                <h4 class="alert-heading"><i class="fas fa-exclamation-triangle"></i> Actions requises</h4>
-                <p>Certains éléments du stock nécessitent votre attention :</p>
-                <ul class="mb-0">
-                    {% if alerts.shortDlc > 0 %}
-                        <li><strong>DLC Courtes :</strong> {{ alerts.shortDlc }} produit(s) à consommer.</li>
-                    {% endif %}
-                    {% if alerts.lowStock > 0 %}
-                        <li><strong>Stocks Alimentaires Critiques :</strong> {{ alerts.lowStock }} article(s).</li>
-                    {% endif %}
-                    {% if alerts.badCondition > 0 %}
-                        <li><strong>Matériel défectueux :</strong> {{ alerts.badCondition }} équipement(s).</li>
-                    {% endif %}
-                </ul>
-            </div>
-        {% endif %}
-
         <table class="table table-bordered table-hover align-middle">
             <thead class="table-light">
             <tr>
