@@ -24,8 +24,27 @@ class FoodStockCrudController extends AbstractCrudController
             MoneyField::new('price', 'Prix')
                 ->setCurrency('EUR')
                 ->setStoredAsCents(false),
-            IntegerField::new('quantity', 'Quantité en stock'),
-            DateField::new('expirationDate', 'Date de péremption'),
+            IntegerField::new('quantity', 'Quantité')
+                ->formatValue(function ($value) {
+                    if ($value < 5) {
+                        return sprintf(
+                            '<span class="badge badge-danger" style="background-color: #dc3545;">%d</span>',
+                            $value);
+                    }
+                    return $value;
+                }),
+            DateField::new('expirationDate', 'Date de péremption')
+                ->formatValue(function ($value, $entity) {
+                    if (!$value) return '';
+                    $limitDate = (new \DateTime())->modify('+7 days');
+                    if ($entity->getExpirationDate() <= $limitDate) {
+                        return sprintf(
+                            '<span class="badge badge-danger" style="background-color: #dc3545;">%s</span>',
+                            $value->format('d/m/Y')
+                        );
+                    }
+                    return $value->format('d/m/Y');
+                }),
         ];
     }
 

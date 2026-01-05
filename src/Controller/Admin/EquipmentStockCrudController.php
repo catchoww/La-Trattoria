@@ -31,7 +31,15 @@ class EquipmentStockCrudController extends AbstractCrudController
                     'Bon état' => 'Bon état',
                     'Usagé' => 'Usagé',
                     'À remplacer' => 'À remplacer',
-                ]),
+                ])
+                ->formatValue(function ($value) {
+                    if ($value === 'À remplacer') {
+                        return sprintf(
+                            '<span class="badge badge-danger" style="background-color: #dc3545;">%s</span>',
+                            $value);
+                    }
+                    return $value;
+                }),
         ];
     }
 
