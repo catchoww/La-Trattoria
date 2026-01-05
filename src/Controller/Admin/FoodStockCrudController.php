@@ -3,6 +3,7 @@
 namespace App\Controller\Admin;
 
 use App\Entity\FoodStock;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\DateField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IntegerField;
@@ -26,5 +27,13 @@ class FoodStockCrudController extends AbstractCrudController
             IntegerField::new('quantity', 'Quantité en stock'),
             DateField::new('expirationDate', 'Date de péremption'),
         ];
+    }
+
+    public function configureCrud(Crud $crud): Crud
+    {
+        return $crud
+            ->setEntityLabelInSingular('Aliment')
+            ->setEntityLabelInPlural('Nourriture')
+            ->setPageTitle('index', 'Gestion de la Nourriture');
     }
 }

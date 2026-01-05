@@ -3,6 +3,7 @@
 namespace App\Controller\Admin;
 
 use App\Entity\EquipmentStock;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\ChoiceField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IntegerField;
@@ -32,5 +33,13 @@ class EquipmentStockCrudController extends AbstractCrudController
                     'À remplacer' => 'À remplacer',
                 ]),
         ];
+    }
+
+    public function configureCrud(Crud $crud): Crud
+    {
+        return $crud
+            ->setEntityLabelInSingular('Equipement')
+            ->setEntityLabelInPlural('Equipements')
+            ->setPageTitle('index', 'Gestion des Equipements');
     }
 }
