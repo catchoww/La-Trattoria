@@ -10,7 +10,7 @@ use Doctrine\Migrations\AbstractMigration;
 /**
  * Auto-generated Migration: Please modify to your needs!
  */
-final class Version20251220190741 extends AbstractMigration
+final class Version20260103152818 extends AbstractMigration
 {
     public function getDescription(): string
     {
@@ -20,12 +20,12 @@ final class Version20251220190741 extends AbstractMigration
     public function up(Schema $schema): void
     {
         // this up() migration is auto-generated, please modify it to your needs
-        $this->addSql('ALTER TABLE reservation CHANGE time time VARCHAR(5) NOT NULL');
+        $this->addSql('ALTER TABLE reservation ADD status VARCHAR(20) NOT NULL');
     }
 
     public function down(Schema $schema): void
     {
         // this down() migration is auto-generated, please modify it to your needs
-        $this->addSql('ALTER TABLE reservation CHANGE time time TIME NOT NULL');
+        $this->addSql('ALTER TABLE reservation DROP status');
     }
 }
