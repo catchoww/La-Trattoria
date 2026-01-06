@@ -3,7 +3,7 @@
     <head>
         <meta charset="UTF-8">
         <title>{% apply striptags %}
-                Resto'N - {{ block('title') }}
+                {{ restaurant.get().name }} - {{ block('title') }}
             {% endapply %}
         </title>
 
