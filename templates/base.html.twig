@@ -29,7 +29,7 @@
         <nav class="navbar navbar-expand-lg custom-navbar">
             <div class="container-fluid">
                 {# Logo / Accueil #}
-                <a class="navbar-brand" href="{{ path('app_accueil') }}">Resto'N(logo)</a>
+                <a class="navbar-brand" href="{{ path('app_accueil') }}">{{ restaurant.get().name }} (logo)</a>
 
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                         data-bs-target="#navbarSupportedContent"
@@ -73,7 +73,7 @@
 
         <main class="mt-3 mx-lg-3 mb-5">
             {% block main %}
-
+            {% endblock %}
                 <style>
                     #chat-window {
                         transition: transform 0.3s ease, opacity 0.3s ease;
@@ -114,7 +114,7 @@
                 </div>
             </div>
 
-            {% endblock %}
+
         </main>
 {# messages flash #}
 {% for label, messages in app.flashes %}
@@ -132,7 +132,7 @@
 
         <footer class="custom-footer mt-4">
             <div class="container">
-                <span>Resto'N - © 2025</span>
+                <span>{{ restaurant.get().name }} - © 2025</span>
             </div>
         </footer>
 

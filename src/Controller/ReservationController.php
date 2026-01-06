@@ -87,6 +87,7 @@ final class ReservationController extends AbstractController
                     <strong>Heure :</strong> {$reservation->getTime()}<br>
                     <strong>Nombre de personnes :</strong> {$reservation->getNbPersons()}</p>
                     <p>Nous avons hâte de vous accueillir.</p>
+                    <p>Au {{ restaurant.get().address }}</p>
                 ");
 
             $mailer->send($email);

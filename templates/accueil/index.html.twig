@@ -4,9 +4,9 @@
 
 {% block main %}
 
-
+    {{ parent() }}
     <div class="accueil">
-        <h1>Bienvenue chez {{ restaurant.name }}</h1>
+        <h1>Bienvenue chez {{ restaurant.get().name }}</h1>
         <p>Découvrez une cuisine authentique, préparée avec des produits frais et locaux.</p>
         <a href="{{ path('reservation_new') }}" class="btn btn-custom mt-3">Réservez votre table</a>
     </div>
@@ -29,7 +29,7 @@
 
     <div class="section">
         <h2>Nous trouver</h2>
-        <p>{{ restaurant.address }}</p>
+        <p>{{ restaurant.get().address }}</p>
         <p>+33 3 26 00 00 00</p>
     </div>
 {% endblock %}
