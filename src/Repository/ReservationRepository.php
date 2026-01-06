@@ -174,4 +174,32 @@ class ReservationRepository extends ServiceEntityRepository
             ->getQuery()
             ->getResult();
     }
+
+
+    public function findByDate(\DateTimeInterface $date): array
+    {
+        return $this->createQueryBuilder('r')
+            ->where('r.date = :date')
+            ->setParameter('date', $date->format('Y-m-d'))
+            ->orderBy('r.time', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
+
+    public function findByMonth(int $year, int $month): array
+    {
+        $start = sprintf('%04d-%02d-01', $year, $month);
+        $end = (new \DateTimeImmutable($start))->modify('last day of this month')->format('Y-m-d');
+
+        return $this->createQueryBuilder('r')
+            ->where('r.date BETWEEN :start AND :end')
+            ->setParameter('start', $start)
+            ->setParameter('end', $end)
+            ->orderBy('r.date', 'ASC')
+            ->addOrderBy('r.time', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
+
+
 }

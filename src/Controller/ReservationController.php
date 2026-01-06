@@ -99,15 +99,15 @@ final class ReservationController extends AbstractController
         ]);
     }
 
-
     // vue pour les employés
-    #[Route('/', name: 'reservation_today')]
+    #[Route('/', name: 'reservation_view')]
     public function index(
         Request $request,
         ReservationRepository $reservationRepository,
     ): Response {
         $filter = $request->query->get('filter', 'day');
         $search = $request->query->get('q');
+        $selectedDate = $request->query->get('selected_date');
 
         // Recherche prioritaire
         if ($search) {
@@ -134,20 +134,43 @@ final class ReservationController extends AbstractController
                     $reservations = $reservationRepository->findCancelled();
                     break;
 
+                case 'date':
+                    if ($selectedDate) {
+                        $date = new \DateTimeImmutable($selectedDate);
+                        $reservations = $reservationRepository->findByDate($date);
+                    } else {
+                        $reservations = [];
+                    }
+                    break;
+
                 case 'day':
                 default:
                     $reservations = $reservationRepository->findToday();
                     break;
+
+                case 'month':
+                    if ($selectedMonth = $request->query->get('selected_month')) {
+                        [$year, $month] = explode('-', $selectedMonth);
+                        $reservations = $reservationRepository->findByMonth((int) $year, (int) $month);
+                    } else {
+                        $reservations = [];
+                    }
+                    break;
             }
         }
+
+        $count = count($reservations);
 
         return $this->render('reservation/index.html.twig', [
             'reservations' => $reservations,
             'filter' => $filter,
             'search' => $search,
+            'selectedDate' => $selectedDate,
+            'count' => $count,
+            'selectedMonth' => $selectedMonth ?? null,
+
         ]);
     }
-
 
     // controller de changement de l'état
     #[Route('/reservation/{id}/status/{status}', name: 'reservation_change_status')]
@@ -165,6 +188,6 @@ final class ReservationController extends AbstractController
         $reservation->setStatus($status);
         $em->flush();
 
-        return $this->redirectToRoute('reservation_today'); // ou autre page
+        return $this->redirectToRoute('reservation_view'); // ou autre page
     }
 }
