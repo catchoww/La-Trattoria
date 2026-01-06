@@ -17,6 +17,15 @@
 
 ## Installation / Configuration
 
+
+
+##### Mailer 
+Pour configurer le mailer permettant de recevoir une confirmation par mail lors d'une réservation réussie, 
+copier cette ligne dans votre .env au niveau de la config 'Mailer':
+```
+    MAILER_DSN=smtp://grossnathan293@gmail.com:jlqgifvjzooxiqry@smtp.gmail.com:587
+```
+'
 ### Scripts
 
 Script permettant de lancer le serveur à l'adresse : https://127.0.0.1:8000

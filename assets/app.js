@@ -53,5 +53,30 @@ document.addEventListener('DOMContentLoaded', function () {
         setTimeout(() => chatWindow.style.display = 'none', 300);
     });
 
+
+    // Partie pour pouvoir déplaccer la chatbox
+    function makeDraggable(element) {
+        let offsetX = 0, offsetY = 0, isDown = false;
+
+        element.addEventListener('mousedown', function(e) {
+            isDown = true;
+            offsetX = element.offsetLeft - e.clientX;
+            offsetY = element.offsetTop - e.clientY;
+        });
+
+        document.addEventListener('mouseup', function() {
+            isDown = false;
+        });
+
+        document.addEventListener('mousemove', function(e) {
+            if (isDown) {
+                element.style.left = (e.clientX + offsetX) + 'px';
+                element.style.top = (e.clientY + offsetY) + 'px';
+            }
+        });
+    }
+
+    makeDraggable(document.getElementById('chat-window'));
+
 });
 
