@@ -37,6 +37,7 @@ final class EquipmentStockFactory extends PersistentObjectFactory
             'name' => self::faker()->word(),
             'quantity' => self::faker()->numberBetween(1, 5),
             'conditionState' => self::faker()->randomElement(['Neuf', 'Bon état', 'Usagé', 'À remplacer']),
+            'price' => self::faker()->randomFloat(2, 10, 500)
         ];
     }
 

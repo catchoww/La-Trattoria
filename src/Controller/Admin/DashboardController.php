@@ -3,6 +3,9 @@
 namespace App\Controller\Admin;
 
 use App\Entity\User;
+use App\Entity\FoodStock;
+use App\Entity\EquipmentStock;
+use App\Repository\StockItemRepository;
 use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminDashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Dashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\MenuItem;
@@ -12,9 +15,33 @@ use Symfony\Component\HttpFoundation\Response;
 #[AdminDashboard(routePath: '/admin', routeName: 'admin')]
 class DashboardController extends AbstractDashboardController
 {
+    private StockItemRepository $stockRepository;
+
+    public function __construct(StockItemRepository $stockRepository)
+    {
+        $this->stockRepository = $stockRepository;
+    }
+
     public function index(): Response
     {
-        return $this->render('admin/index.html.twig');
+        $stockItems = $this->stockRepository->findAll();
+
+        $alerts = ['lowStock' => 0, 'shortDlc' => 0, 'badCondition' => 0];
+        $dateThreshold = (new \DateTime())->modify('+7 days');
+
+        foreach ($stockItems as $item) {
+            if ($item instanceof FoodStock && $item->getQuantity() < 5) {
+                $alerts['lowStock']++;
+            }
+            if ($item instanceof FoodStock && $item->getExpirationDate() <= $dateThreshold) {
+                $alerts['shortDlc']++;
+            }
+            if ($item instanceof EquipmentStock && $item->getConditionState() === 'À remplacer') {
+                $alerts['badCondition']++;
+            }
+        }
+
+        return $this->render('admin/index.html.twig', ['alerts' => $alerts]);
     }
 
     public function configureDashboard(): Dashboard
@@ -28,5 +55,8 @@ class DashboardController extends AbstractDashboardController
         yield MenuItem::linkToDashboard('Dashboard', 'fa fa-home');
         yield MenuItem::section('Utilisateurs');
         yield MenuItem::linkToCrud('Employés', 'fa fa-user', User::class);
+        yield MenuItem::section('Gestion des Stocks');
+        yield MenuItem::linkToCrud('Nourriture', 'fas fa-utensils', FoodStock::class);
+        yield MenuItem::linkToCrud('Équipement', 'fas fa-tools', EquipmentStock::class);
     }
 }

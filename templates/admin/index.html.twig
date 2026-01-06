@@ -1,1 +1,34 @@
 {% extends '@EasyAdmin/page/content.html.twig' %}
+
+{% block main %}
+    <div class="container-fluid mt-4">
+
+        {% if alerts.lowStock > 0 or alerts.shortDlc > 0 or alerts.badCondition > 0 %}
+            <div class="alert alert-danger shadow-sm">
+                <h4 class="alert-heading"><i class="fas fa-exclamation-triangle"></i> Actions requises</h4>
+                <p>Certains éléments du stock nécessitent votre attention :</p>
+                <hr>
+                <ul class="mb-0">
+                    {% if alerts.shortDlc > 0 %}
+                        <li><strong>DLC Courtes :</strong> {{ alerts.shortDlc }} produit(s) à vérifier.</li>
+                    {% endif %}
+                    {% if alerts.lowStock > 0 %}
+                        <li><strong>Stocks Alimentaires Critiques :</strong> {{ alerts.lowStock }} article(s).</li>
+                    {% endif %}
+                    {% if alerts.badCondition > 0 %}
+                        <li><strong>Matériel à remplacer :</strong> {{ alerts.badCondition }} équipement(s).</li>
+                    {% endif %}
+                </ul>
+            </div>
+        {% else %}
+            <div class="alert alert-success shadow-sm">
+                <h4 class="alert-heading"><i class="fas fa-check-circle"></i> Tout est opérationnel !</h4>
+                <p>Aucune alerte de stock ni de matériel aujourd'hui.</p>
+            </div>
+        {% endif %}
+
+        <div class="mt-4">
+            <p class="text-muted">Sélectionnez un menu à gauche pour gérer les ressources.</p>
+        </div>
+    </div>
+{% endblock %}

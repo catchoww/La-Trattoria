@@ -38,6 +38,7 @@ final class FoodStockFactory extends PersistentObjectFactory
             'name' => self::faker()->words(2, true),
             'quantity' => self::faker()->numberBetween(1, 200),
             'expirationDate' => \DateTimeImmutable::createFromMutable(self::faker()->dateTimeBetween('now', '+1 year')),
+            'price' => self::faker()->randomFloat(2, 5, 100)
         ];
     }
 

@@ -2,6 +2,8 @@
 
 namespace App\Controller;
 
+use App\Entity\EquipmentStock;
+use App\Entity\FoodStock;
 use App\Repository\StockItemRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
@@ -14,8 +16,28 @@ final class StockController extends AbstractController
     {
         $stockItems = $repository->findAll();
 
+        $alerts = ['lowStock' => 0, 'shortDlc' => 0, 'badCondition' => 0];
+
+        $dateThreshold = (new \DateTime())->modify('+7 days');
+
+        foreach ($stockItems as $item) {
+            if ($item instanceof FoodStock) {
+                if ($item->getQuantity() < 5) {
+                    $alerts['lowStock']++;
+                }
+                if ($item->getExpirationDate() <= $dateThreshold) {
+                    $alerts['shortDlc']++;
+                }
+            } else if ($item instanceof EquipmentStock) {
+                if ($item->getConditionState() === 'À remplacer') {
+                    $alerts['badCondition']++;
+                }
+            }
+        }
+
         return $this->render('stock/index.html.twig', [
             'stockItems' => $stockItems,
+            'alerts' => $alerts,
         ]);
     }
 }
