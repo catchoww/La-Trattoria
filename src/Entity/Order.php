@@ -19,20 +19,19 @@ class Order
     #[ORM\ManyToOne(inversedBy: 'items')]
     private ?Table $laTable = null;
 
-    /**
-     * @var Collection<int, MenuItem>
-     */
-    #[ORM\ManyToMany(targetEntity: MenuItem::class, inversedBy: 'orders')]
-    #[ORM\JoinTable(name: 'order_menu_item')]
-    private Collection $menu_item;
-
     #[ORM\ManyToOne(inversedBy: 'orders')]
     #[ORM\JoinColumn(nullable: false)]
     private ?OrderStatus $status = null;
 
+    /**
+     * @var Collection<int, OrderItem>
+     */
+    #[ORM\OneToMany(targetEntity: OrderItem::class, mappedBy: 'orders')]
+    private Collection $orderItems;
+
     public function __construct()
     {
-        $this->menu_item = new ArrayCollection();
+        $this->orderItems = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -55,27 +54,6 @@ class Order
     /**
      * @return Collection<int, MenuItem>
      */
-    public function getMenuItem(): Collection
-    {
-        return $this->menu_item;
-    }
-
-    public function addMenuItem(MenuItem $menu_item): static
-    {
-        if (!$this->menu_item->contains($menu_item)) {
-            $this->menu_item->add($menu_item);
-        }
-
-        return $this;
-    }
-
-    public function removeMenuItem(MenuItem $menu_item): static
-    {
-        $this->menu_item->removeElement($menu_item);
-
-        return $this;
-    }
-
     public function getStatus(): ?orderStatus
     {
         return $this->status;
@@ -84,6 +62,36 @@ class Order
     public function setStatus(?orderStatus $status): static
     {
         $this->status = $status;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, OrderItem>
+     */
+    public function getOrderItems(): Collection
+    {
+        return $this->orderItems;
+    }
+
+    public function addOrderItem(OrderItem $orderItem): static
+    {
+        if (!$this->orderItems->contains($orderItem)) {
+            $this->orderItems->add($orderItem);
+            $orderItem->setOrders($this);
+        }
+
+        return $this;
+    }
+
+    public function removeOrderItem(OrderItem $orderItem): static
+    {
+        if ($this->orderItems->removeElement($orderItem)) {
+            // set the owning side to null (unless already changed)
+            if ($orderItem->getOrders() === $this) {
+                $orderItem->setOrders(null);
+            }
+        }
 
         return $this;
     }

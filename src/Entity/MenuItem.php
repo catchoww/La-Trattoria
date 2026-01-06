@@ -25,14 +25,14 @@ class MenuItem
     private ?MenuCategory $menuCategory = null;
 
     /**
-     * @var Collection<int, Order>
+     * @var Collection<int, OrderItem>
      */
-    #[ORM\ManyToMany(targetEntity: Order::class, mappedBy: 'relation')]
-    private Collection $orders;
+    #[ORM\OneToMany(targetEntity: OrderItem::class, mappedBy: 'menuItem')]
+    private Collection $orderItems;
 
     public function __construct()
     {
-        $this->orders = new ArrayCollection();
+        $this->orderItems = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -77,27 +77,30 @@ class MenuItem
     }
 
     /**
-     * @return Collection<int, Order>
+     * @return Collection<int, OrderItem>
      */
-    public function getOrders(): Collection
+    public function getOrderItems(): Collection
     {
-        return $this->orders;
+        return $this->orderItems;
     }
 
-    public function addOrders(Order $order): static
+    public function addOrderItem(OrderItem $orderItem): static
     {
-        if (!$this->orders->contains($order)) {
-            $this->orders->add($order);
-            $order->addRelation($this);
+        if (!$this->orderItems->contains($orderItem)) {
+            $this->orderItems->add($orderItem);
+            $orderItem->setMenuItem($this);
         }
 
         return $this;
     }
 
-    public function removeOrder(Order $order): static
+    public function removeOrderItem(OrderItem $orderItem): static
     {
-        if ($this->orders->removeElement($order)) {
-            $order->removeRelation($this);
+        if ($this->orderItems->removeElement($orderItem)) {
+            // set the owning side to null (unless already changed)
+            if ($orderItem->getMenuItem() === $this) {
+                $orderItem->setMenuItem(null);
+            }
         }
 
         return $this;
