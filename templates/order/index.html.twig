@@ -25,7 +25,7 @@
                     </span>
                     </header>
 
-                    <div class="order-column-body mt-3">
+                    <div class="order-column-body">
                         {% for order in ordersPrise|default([]) %}
                             <article class="order-card mb-3" data-order-id="{{ order.id }}">
                                 <div class="order-card-header d-flex justify-content-between">
@@ -38,7 +38,7 @@
                                     {% endif %}
                                 </div>
 
-                                {{ include('_card_body_index.html.twig') }}
+                                {{ include('order/_card_body_index.html.twig') }}
 
                                 <footer class="order-card-footer mt-2 d-flex justify-content-between align-items-center">
                                     <div class="order-actions d-flex gap-2">
@@ -73,37 +73,16 @@
                     </span>
                     </header>
 
-                    <div class="order-column-body mt-3">
+                    <div class="order-column-body">
                         {% for order in ordersEnPreparation|default([]) %}
                             <article class="order-card mb-3" data-order-id="{{ order.id }}">
                                 <div class="order-card-header d-flex justify-content-between">
                                     <span class="order-number">Commande #{{ order.id }}</span>
-
-                                    {% if order.laTable %}
-                                        <span class="order-table">Table {{ order.laTable.id }}</span>
-                                    {% else %}
-                                        <span class="order-table text-muted">Sans table</span>
-                                    {% endif %}
+                                    <span class="order-table">Table {{ order.laTable.id }}</span>
                                 </div>
 
-                                <div class="order-card-body mt-2">
-                                    <ul class="order-items list-unstyled mb-2">
-                                        {% set total = 0 %}
-                                        {% for item in order.menuitem %}
-                                            <li class="d-flex justify-content-between">
-                                                <span class="item-name">{{ item.name }}</span>
-                                                <span class="item-price">
-                                                {{ item.price|number_format(2, ',', ' ') }} €
-                                            </span>
-                                            </li>
-                                            {% set total = total + item.price %}
-                                        {% endfor %}
-                                    </ul>
+                                {{ include('order/_card_body_index.html.twig') }}
 
-                                    <div class="order-total text-end fw-semibold">
-                                        Total : {{ total|number_format(2, ',', ' ') }} €
-                                    </div>
-                                </div>
                                 <footer class="order-card-footer mt-2 d-flex justify-content-between align-items-center">
                                     <div class="order-actions d-flex gap-2">
                                         <a href="{{ path('order_edit', { id: order.id }) }}"
@@ -134,7 +113,7 @@
                         {{ ordersServie|default([])|length }}
                     </span>
                     </header>
-                    <div class="order-column-body mt-3">
+                    <div class="order-column-body">
                         {% for order in ordersServie|default([]) %}
                             <article class="order-card mb-3" data-order-id="{{ order.id }}">
                                 <div class="order-card-header d-flex justify-content-between">
@@ -146,24 +125,7 @@
                                     {% endif %}
                                 </div>
 
-                                <div class="order-card-body mt-2">
-                                    <ul class="order-items list-unstyled mb-2">
-                                        {% set total = 0 %}
-                                        {% for item in order.menuitem %}
-                                            <li class="d-flex justify-content-between">
-                                                <span class="item-name">{{ item.name }}</span>
-                                                <span class="item-price">
-                                                {{ item.price|number_format(2, ',', ' ') }} €
-                                            </span>
-                                            </li>
-                                            {% set total = total + item.price %}
-                                        {% endfor %}
-                                    </ul>
-
-                                    <div class="order-total text-end fw-semibold">
-                                        Total : {{ total|number_format(2, ',', ' ') }} €
-                                    </div>
-                                </div>
+                                {{ include('order/_card_body_index.html.twig') }}
 
                                 <footer class="order-card-footer mt-2 d-flex justify-content-between align-items-center">
                                     <div class="order-actions d-flex gap-2">

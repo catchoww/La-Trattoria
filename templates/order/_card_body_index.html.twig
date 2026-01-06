@@ -2,76 +2,76 @@
     {% set total = 0 %}
 
     {# Entrées #}
-    {% set entrees = order.menuitem|filter(item => item.menuCategory.id == 1) %}
+    {% set entrees = order.orderItems|filter(orderItem => orderItem.menuItem.menuCategory.id == 1) %}
     {% if entrees|length > 0 %}
         <div class="mb-2">
             <strong class="text-primary">
                 <i class="bi bi-egg-fried"></i> Entrées :
             </strong>
             <ul class="list-unstyled ms-3">
-                {% for item in entrees %}
+                {% for orderItem in entrees %}
                     <li class="d-flex justify-content-between">
-                        <span>{{ item.name }}</span>
-                        <span class="text-muted">{{ item.price|number_format(2, ',', ' ') }} €</span>
+                        <span>{{ orderItem.menuItem.name }} {{ orderItem.quantite }}</span>
+                        <span class="text-muted">{{ orderItem.menuItem.price*orderItem.quantite }} €</span>
                     </li>
-                    {% set total = total + item.price %}
+                    {% set total = total + orderItem.menuItem.price*orderItem.quantite %}
                 {% endfor %}
             </ul>
         </div>
     {% endif %}
 
     {# Plats #}
-    {% set plats = order.menuitem|filter(item => item.menuCategory.id == 2) %}
+    {% set plats = order.orderItems|filter(orderItem => orderItem.menuItem.menuCategory.id == 2) %}
     {% if plats|length > 0 %}
         <div class="mb-2">
             <strong class="text-danger">
                 <i class="bi bi-bowl-hot-fill"></i> Plats :
             </strong>
             <ul class="list-unstyled ms-3">
-                {% for item in plats %}
+                {% for orderItem in plats %}
                     <li class="d-flex justify-content-between">
-                        <span>{{ item.name }}</span>
-                        <span class="text-muted">{{ item.price|number_format(2, ',', ' ') }} €</span>
+                        <span>{{ orderItem.menuItem.name }} {{ orderItem.quantite }}</span>
+                        <span class="text-muted">{{ orderItem.menuItem.price*orderItem.quantite }} €</span>
                     </li>
-                    {% set total = total + item.price %}
+                    {% set total = total + orderItem.menuItem.price*orderItem.quantite %}
                 {% endfor %}
             </ul>
         </div>
     {% endif %}
 
     {# Boissons #}
-    {% set boissons = order.menuitem|filter(item => item.menuCategory.id == 4) %}
+    {% set boissons = order.orderItems|filter(orderItem => orderItem.menuItem.menuCategory.id == 4) %}
     {% if boissons|length > 0 %}
         <div class="mb-2">
             <strong class="text-info">
                 <i class="bi bi-cup-straw"></i> Boissons :
             </strong>
             <ul class="list-unstyled ms-3">
-                {% for item in boissons %}
+                {% for orderItem in boissons %}
                     <li class="d-flex justify-content-between">
-                        <span>{{ item.name }}</span>
-                        <span class="text-muted">{{ item.price|number_format(2, ',', ' ') }} €</span>
+                        <span>{{ orderItem.menuItem.name }} {{ orderItem.quantite }}</span>
+                        <span class="text-muted">{{ orderItem.menuItem.price*orderItem.quantite }} €</span>
                     </li>
-                    {% set total = total + item.price %}
+                    {% set total = total + orderItem.menuItem.price*orderItem.quantite %}
                 {% endfor %}
             </ul>
         </div>
     {% endif %}
 
     {# Desserts #}
-    {% set desserts = order.menuitem|filter(item => item.menuCategory.id == 3) %}
+    {% set desserts = order.orderItems|filter(orderItem => orderItem.menuItem.menuCategory.id == 3) %}
     {% if desserts|length > 0 %}
         <div class="mb-2">
             <strong class="text-success">
                 <i class="bi bi-cake2"></i> Desserts :
             </strong>
             <ul class="list-unstyled ms-3">
-                {% for item in desserts %}
+                {% for orderItem in desserts %}
                     <li class="d-flex justify-content-between">
-                        <span>{{ item.name }}</span>
-                        <span class="text-muted">{{ item.price|number_format(2, ',', ' ') }} €</span>
+                        <span>{{ orderItem.menuItem.name }} {{ orderItem.quantite }}</span>
+                        <span class="text-muted">{{ orderItem.menuItem.price*orderItem.quantite }} €</span>
                     </li>
-                    {% set total = total + item.price %}
+                    {% set total = total + orderItem.menuItem.price*orderItem.quantite %}
                 {% endfor %}
             </ul>
         </div>

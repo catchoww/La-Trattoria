@@ -79,12 +79,6 @@ main {
 
 /* VUE DES COMMANDES */
 
-.orders-container {
-    padding: 3rem 2rem;
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
 .orders-title {
     font-size: 2.5rem;
     color: #7A1C1C;

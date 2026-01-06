@@ -3,8 +3,10 @@
 namespace App\Controller;
 
 use App\Entity\Order;
+use App\Entity\OrderItem;
 use App\Entity\OrderStatus;
 use App\Form\OrderType;
+use App\Repository\MenuItemRepository;
 use App\Repository\OrderRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -31,48 +33,145 @@ final class OrderController extends AbstractController
         ]);
     }
 
-    #[Route('/new', name: 'order_new')]
-    public function new(Request $request, EntityManagerInterface $em): Response
+    #[Route('/new', name: 'order_new', methods: ['GET', 'POST'])]
+    public function new(Request $request, MenuItemRepository $menuItemRepository, EntityManagerInterface $entityManager): Response
     {
         $order = new Order();
-
-        $defaultStatus = $em->getRepository(OrderStatus::class)->findOneBy(['name' => 'Prise']);
-        if ($defaultStatus) {
-            $order->setStatus($defaultStatus);
-        }
-
         $form = $this->createForm(OrderType::class, $order);
         $form->handleRequest($request);
 
-        if ($form->isSubmitted() && $form->isValid()) {
-            $em->persist($order);
-            $em->flush();
+        $items = $menuItemRepository->findBy([], ['name' => 'ASC']);
+        $menuByCat = [
+            'Entrées' => [],
+            'Plats' => [],
+            'Desserts' => [],
+            'Boissons' => []
+        ];
 
-            $this->addFlash('success', 'Commande ajoutée avec succès.');
-            return $this->redirectToRoute('order_index');
+        foreach ($items as $item) {
+            $catId = $item->getMenuCategory()->getId();
+            switch ($catId) {
+                case 1: $menuByCat['Entrées'][] = $item; break;
+                case 2: $menuByCat['Plats'][] = $item; break;
+                case 3: $menuByCat['Desserts'][] = $item; break;
+                case 4: $menuByCat['Boissons'][] = $item; break;
+            }
+        }
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $quantities = $request->request->all('qte');
+
+            $hasItems = false;
+            foreach ($quantities as $itemId => $qty) {
+                $qty = (int)$qty;
+                if ($qty > 0) {
+                    $menuItem = $menuItemRepository->find($itemId);
+                    if ($menuItem) {
+                        $orderItem = new OrderItem();
+                        $orderItem->setMenuItem($menuItem);
+                        $orderItem->setQuantite($qty);
+
+                        $order->addOrderItem($orderItem);
+                        $hasItems = true;
+                    }
+                }
+            }
+
+            if (!$hasItems) {
+                $this->addFlash('error', 'Veuillez sélectionner au moins un article.');
+            } else {
+                $entityManager->persist($order);
+                $entityManager->flush();
+
+                $this->addFlash('success', 'Commande créée avec succès !');
+                return $this->redirectToRoute('order_index');
+            }
         }
 
         return $this->render('order/new.html.twig', [
-            'form' => $form,
+            'order' => $order,
+            'form' => $form->createView(),
+            'menuByCat' => $menuByCat,
         ]);
     }
 
     #[Route('/{id}/edit', name: 'order_edit')]
-    public function edit(Request $request, Order $order, EntityManagerInterface $em): Response
+    public function edit(Request $request, Order $order,MenuItemRepository $menuItemRepository, EntityManagerInterface $entityManager ): Response
     {
         $form = $this->createForm(OrderType::class, $order);
         $form->handleRequest($request);
 
-        if ($form->isSubmitted() && $form->isValid()) {
-            $em->flush();
+        $items = $menuItemRepository->findBy([], ['name' => 'ASC']);
+        $menuByCat = [
+            'Entrées' => [],
+            'Plats' => [],
+            'Desserts' => [],
+            'Boissons' => []
+        ];
 
-            $this->addFlash('success', 'Commande modifiée avec succès.');
+        foreach ($items as $item) {
+            $catId = $item->getMenuCategory()->getId();
+            switch ($catId) {
+                case 1: $menuByCat['Entrées'][] = $item; break;
+                case 2: $menuByCat['Plats'][] = $item; break;
+                case 3: $menuByCat['Desserts'][] = $item; break;
+                case 4: $menuByCat['Boissons'][] = $item; break;
+            }
+        }
+
+        $form = $this->createForm(OrderType::class, $order);
+        $form->handleRequest($request);
+
+        $currentQuantities = [];
+        foreach ($order->getOrderItems() as $orderItem) {
+            $currentQuantities[$orderItem->getMenuItem()->getId()] = $orderItem->getQuantite();
+        }
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $quantities = $request->request->all('qte');
+
+            foreach ($quantities as $itemId => $qty) {
+                $qty = (int)$qty;
+                $itemId = (int)$itemId;
+
+                $existingItem = null;
+                foreach ($order->getOrderItems() as $oi) {
+                    if ($oi->getMenuItem()->getId() === $itemId) {
+                        $existingItem = $oi;
+                        break;
+                    }
+                }
+
+                if ($existingItem) {
+                    if ($qty > 0) {
+                        $existingItem->setQuantite($qty);
+                    } else {
+                        $order->removeOrderItem($existingItem);
+                        $entityManager->remove($existingItem);
+                    }
+                } elseif ($qty > 0) {
+                    $menuItem = $menuItemRepository->find($itemId);
+                    if ($menuItem) {
+                        $orderItem = new OrderItem();
+                        $orderItem->setMenuItem($menuItem);
+                        $orderItem->setQuantite($qty);
+                        $order->addOrderItem($orderItem);
+                    }
+                }
+            }
+            $entityManager->flush();
+
+            $this->addFlash('success', 'Commande modifiée avec succès !');
             return $this->redirectToRoute('order_index');
         }
+
+
 
         return $this->render('order/edit.html.twig', [
             'order' => $order,
             'form' => $form,
+            'menuByCat' => $menuByCat,
+            'currentQuantities' => $currentQuantities,
         ]);
     }
 
