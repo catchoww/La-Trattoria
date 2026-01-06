@@ -14,6 +14,7 @@ final class MenuController extends AbstractController
     {
         $categories = $menuCategoryRepository->findAll();
 
+
         return $this->render('menu/index.html.twig', [
             'categories' => $categories,
         ]);
