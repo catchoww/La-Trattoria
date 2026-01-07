@@ -54,7 +54,7 @@ final class OrderController extends AbstractController
                     if ($menuItem) {
                         $orderItem = new OrderItem();
                         $orderItem->setMenuItem($menuItem);
-                        $orderItem->setQuantite($qty);
+                        $orderItem->setQuantity($qty);
 
                         $order->addOrderItem($orderItem);
                         $hasItems = true;
@@ -94,7 +94,7 @@ final class OrderController extends AbstractController
 
         $currentQuantities = [];
         foreach ($order->getOrderItems() as $orderItem) {
-            $currentQuantities[$orderItem->getMenuItem()->getId()] = $orderItem->getQuantite();
+            $currentQuantities[$orderItem->getMenuItem()->getId()] = $orderItem->getQuantity();
         }
 
         if ($form->isSubmitted() && $form->isValid()) {
@@ -114,7 +114,7 @@ final class OrderController extends AbstractController
 
                 if ($existingItem) {
                     if ($qty > 0) {
-                        $existingItem->setQuantite($qty);
+                        $existingItem->setQuantity($qty);
                     } else {
                         $order->removeOrderItem($existingItem);
                         $entityManager->remove($existingItem);
@@ -124,7 +124,7 @@ final class OrderController extends AbstractController
                     if ($menuItem) {
                         $orderItem = new OrderItem();
                         $orderItem->setMenuItem($menuItem);
-                        $orderItem->setQuantite($qty);
+                        $orderItem->setQuantity($qty);
                         $order->addOrderItem($orderItem);
                     }
                 }
