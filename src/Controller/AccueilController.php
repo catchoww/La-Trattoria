@@ -15,7 +15,6 @@ final class AccueilController extends AbstractController
         $restaurant = $restaurantRepository->findOne();
 
         return $this->render('accueil/index.html.twig', [
-            'restaurant' => $restaurant,
         ]);
     }
 }

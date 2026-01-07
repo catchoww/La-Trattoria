@@ -302,3 +302,70 @@ main {
     column-gap: 1rem;
     row-gap: 0.25rem;
 }
+
+
+
+
+
+
+/* Chat Bot*/
+
+#chat-window {
+    position: fixed;
+    bottom: 230px;
+    right: 30px;
+    width: 300px;
+    height: 400px;
+    display: none;
+    z-index: 1000;
+    transform: scale(0.95);
+    opacity: 0;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+#chat-window.open {
+    transform: scale(1);
+    opacity: 1;
+}
+
+.chat-header {
+    background-color: #0F3057;
+    color: white;
+    cursor: move;
+    font-size: 1.2rem;
+    font-weight: 600;
+    padding: 12px 16px;
+    flex-shrink: 0;
+}
+
+#chat-body {
+    overflow-y: auto;
+    height: calc(100% - 120px);
+    padding: 10px;
+}
+
+.chat-footer {
+    flex-shrink: 0;
+    padding: 10px;
+    background: #fff;
+}
+
+.chat-btn {
+    background-color: #0F3057;
+    border: none;
+    color: white;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    z-index: 1000;
+}
+
+#chat-body .badge {
+    text-align: left;
+    white-space: normal;
+    word-wrap: break-word;
+    max-width: 80%;
+    display: inline-block;
+}
