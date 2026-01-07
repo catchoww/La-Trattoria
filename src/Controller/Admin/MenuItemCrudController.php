@@ -3,9 +3,11 @@
 namespace App\Controller\Admin;
 
 use App\Entity\MenuItem;
+use App\Form\RecipeIngredientType;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\CollectionField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\MoneyField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
@@ -44,6 +46,13 @@ class MenuItemCrudController extends AbstractCrudController
                 ->setFormTypeOption('choice_label', 'name')
                 ->setQueryBuilder(fn ($qb) => $qb->orderBy('entity.name', 'ASC'))
                 ->formatValue(fn ($value, $entity) => $entity->getMenuCategory()?->getName()),
+
+            CollectionField::new('recipeIngredients', 'Recette (Nombre d\'ingrédients)')
+                ->setEntryType(RecipeIngredientType::class)
+                ->allowAdd()
+                ->allowDelete()
+                ->setEntryIsComplex(false)
+                ->renderExpanded(),
         ];
     }
 }
