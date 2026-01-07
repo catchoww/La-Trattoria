@@ -11,10 +11,10 @@
             <ul class="list-unstyled ms-3">
                 {% for orderItem in entrees %}
                     <li class="d-flex justify-content-between">
-                        <span>{{ orderItem.menuItem.name }} {{ orderItem.quantite }}</span>
-                        <span class="text-muted">{{ orderItem.menuItem.price*orderItem.quantite }} €</span>
+                        <span>{{ orderItem.menuItem.name }} x {{ orderItem.quantite }}</span>
+                        <span class="text-muted">{{ orderItem.menuItem.price * orderItem.quantite }} €</span>
                     </li>
-                    {% set total = total + orderItem.menuItem.price*orderItem.quantite %}
+                    {% set total = total + orderItem.menuItem.price * orderItem.quantite %}
                 {% endfor %}
             </ul>
         </div>
@@ -30,10 +30,10 @@
             <ul class="list-unstyled ms-3">
                 {% for orderItem in plats %}
                     <li class="d-flex justify-content-between">
-                        <span>{{ orderItem.menuItem.name }} {{ orderItem.quantite }}</span>
-                        <span class="text-muted">{{ orderItem.menuItem.price*orderItem.quantite }} €</span>
+                        <span>{{ orderItem.menuItem.name }} x {{ orderItem.quantite }}</span>
+                        <span class="text-muted">{{ orderItem.menuItem.price * orderItem.quantite }} €</span>
                     </li>
-                    {% set total = total + orderItem.menuItem.price*orderItem.quantite %}
+                    {% set total = total + orderItem.menuItem.price * orderItem.quantite %}
                 {% endfor %}
             </ul>
         </div>
@@ -49,10 +49,10 @@
             <ul class="list-unstyled ms-3">
                 {% for orderItem in boissons %}
                     <li class="d-flex justify-content-between">
-                        <span>{{ orderItem.menuItem.name }} {{ orderItem.quantite }}</span>
-                        <span class="text-muted">{{ orderItem.menuItem.price*orderItem.quantite }} €</span>
+                        <span>{{ orderItem.menuItem.name }} x {{ orderItem.quantite }}</span>
+                        <span class="text-muted">{{ orderItem.menuItem.price * orderItem.quantite }} €</span>
                     </li>
-                    {% set total = total + orderItem.menuItem.price*orderItem.quantite %}
+                    {% set total = total + orderItem.menuItem.price * orderItem.quantite %}
                 {% endfor %}
             </ul>
         </div>
@@ -68,10 +68,10 @@
             <ul class="list-unstyled ms-3">
                 {% for orderItem in desserts %}
                     <li class="d-flex justify-content-between">
-                        <span>{{ orderItem.menuItem.name }} {{ orderItem.quantite }}</span>
-                        <span class="text-muted">{{ orderItem.menuItem.price*orderItem.quantite }} €</span>
+                        <span>{{ orderItem.menuItem.name }} x {{ orderItem.quantite }}</span>
+                        <span class="text-muted">{{ orderItem.menuItem.price * orderItem.quantite }} €</span>
                     </li>
-                    {% set total = total + orderItem.menuItem.price*orderItem.quantite %}
+                    {% set total = total + orderItem.menuItem.price * orderItem.quantite %}
                 {% endfor %}
             </ul>
         </div>

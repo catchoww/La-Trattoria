@@ -1,4 +1,5 @@
 <?php
+
 // src/Form/OrderType.php
 
 namespace App\Form;
@@ -8,7 +9,6 @@ use App\Entity\OrderStatus;
 use App\Entity\Table;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\Extension\Core\Type\CollectionType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
@@ -31,7 +31,6 @@ class OrderType extends AbstractType
                 'class' => OrderStatus::class,
                 'choice_label' => 'name',
                 'label' => 'Statut',
-                'placeholder' => 'Choisir un statut',
                 'required' => true,
                 'attr' => ['class' => 'form-select'],
             ])
