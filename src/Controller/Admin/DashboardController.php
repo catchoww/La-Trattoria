@@ -31,13 +31,13 @@ class DashboardController extends AbstractDashboardController
 
         foreach ($stockItems as $item) {
             if ($item instanceof FoodStock && $item->getQuantity() < 5) {
-                $alerts['lowStock']++;
+                ++$alerts['lowStock'];
             }
             if ($item instanceof FoodStock && $item->getExpirationDate() <= $dateThreshold) {
-                $alerts['shortDlc']++;
+                ++$alerts['shortDlc'];
             }
-            if ($item instanceof EquipmentStock && $item->getConditionState() === 'À remplacer') {
-                $alerts['badCondition']++;
+            if ($item instanceof EquipmentStock && 'À remplacer' === $item->getConditionState()) {
+                ++$alerts['badCondition'];
             }
         }
 
