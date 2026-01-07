@@ -11,8 +11,10 @@ console.log('This log comes from assets/app.js - welcome to AssetMapper! 🎉');
 
 document.addEventListener('DOMContentLoaded', function () {
 
+    // variables
     const toggle = document.getElementById('chat-toggle');
     const chatWindow = document.getElementById('chat-window');
+    const chatHeader = document.getElementById('chat-header');
     const closeBtn = document.getElementById('chat-close');
     const form = document.getElementById('chat-form');
     const input = document.getElementById('chat-input');
@@ -20,29 +22,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (!toggle || !chatWindow) return;
 
-    toggle.addEventListener('click', () => {
-        chatWindow.style.display = 'block';
-    });
-
-    closeBtn.addEventListener('click', () => {
-        chatWindow.style.display = 'none';
-    });
-
-    form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        const message = input.value.trim();
-        if (!message) return;
-
-        body.innerHTML += `
-            <div class="text-end mb-2">
-                <span class="badge bg-secondary">${message}</span>
-            </div>
-        `;
-
-        input.value = '';
-        body.scrollTop = body.scrollHeight;
-    });
-
+    // ouverture/fermeture de la case
     toggle.addEventListener('click', () => {
         chatWindow.style.display = 'block';
         setTimeout(() => chatWindow.classList.add('open'), 10);
@@ -53,30 +33,71 @@ document.addEventListener('DOMContentLoaded', function () {
         setTimeout(() => chatWindow.style.display = 'none', 300);
     });
 
+    // envoi du message et réponse
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
 
-    // Partie pour pouvoir déplaccer la chatbox
-    function makeDraggable(element) {
+        const message = input.value.trim();
+        console.log("Submit OK, message =", message);
+        if (!message) return;
+
+        // Affichage du message user
+        body.innerHTML += `
+            <div class="text-end mb-2">
+                <span class="badge bg-secondary">${message}</span>
+            </div>
+        `;
+        console.log("Envoi au backend…");
+        // Envoi au backend
+        fetch('/chatbot', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+            body: new URLSearchParams({message})
+        })
+
+            .then(res => res.json())
+            .then(data => {
+                const reply = data.reply;
+                console.log("Réponse backend :", data);
+                body.innerHTML += `
+                <div class="mb-2">
+                    <span class="badge bg-primary">${reply.replace(/\n/g, '<br>')}</span>
+                </div>
+            `;
+
+                body.scrollTop = body.scrollHeight;
+            });
+
+        input.value = '';
+        body.scrollTop = body.scrollHeight;
+    });
+
+    // déplacement de la case
+    function makeMovable(Header, window) {
         let offsetX = 0, offsetY = 0, isDown = false;
 
-        element.addEventListener('mousedown', function(e) {
+        Header.addEventListener('mousedown', function(e) {
             isDown = true;
-            offsetX = element.offsetLeft - e.clientX;
-            offsetY = element.offsetTop - e.clientY;
+            offsetX = window.offsetLeft - e.clientX;
+            offsetY = window.offsetTop - e.clientY;
+            Header.style.userSelect = "none";
         });
 
         document.addEventListener('mouseup', function() {
             isDown = false;
+            Header.style.userSelect = "auto";
         });
 
         document.addEventListener('mousemove', function(e) {
             if (isDown) {
-                element.style.left = (e.clientX + offsetX) + 'px';
-                element.style.top = (e.clientY + offsetY) + 'px';
+                window.style.left = (e.clientX + offsetX) + 'px';
+                window.style.top = (e.clientY + offsetY) + 'px';
             }
         });
     }
 
-    makeDraggable(document.getElementById('chat-window'));
+    if (chatHeader && chatWindow) {
+        makeMovable(chatHeader, chatWindow);
+    }
 
 });
-

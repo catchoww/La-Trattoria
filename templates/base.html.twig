@@ -22,13 +22,10 @@
 
     </head>
 
-    <script src="{{ asset('app.js') }}"></script>
-
     <body class="container-xxl p-0">
 
         <nav class="navbar navbar-expand-lg custom-navbar">
             <div class="container-fluid">
-                {# Logo / Accueil #}
                 <a class="navbar-brand" href="{{ path('app_accueil') }}">{{ restaurant.get().name }} (logo)</a>
 
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
@@ -40,7 +37,6 @@
                 </button>
 
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                    {# Liens #}
                     <ul class="navbar-nav flex-grow-1 justify-content-evenly mb-2 mb-lg-0">
                         <li class="nav-item">
                             <a class="nav-link" href="{{ path('app_menu') }}">Menu</a>
@@ -51,7 +47,6 @@
                         <li class="nav-item">
                             <a class="nav-link" href="{{ path('app_accueil') }}">Contact</a>
                         </li>
-                        {# login #}
                         <li class="nav-item">
                             {% if app.user %}
                                 <form action="{{ path('app_logout') }}" method="post" class="d-inline">
@@ -81,7 +76,7 @@
                 </button>
 
                 <div id="chat-window" class="card shadow">
-                <div class="card-header chat-header d-flex justify-content-between align-items-center">
+                <div id="chat-header" class="card-header chat-header d-flex justify-content-between align-items-center">
                     <strong>Chatbot</strong>
                     <button type="button" class="btn-close btn-close-white" id="chat-close"></button>
                 </div>

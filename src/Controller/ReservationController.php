@@ -189,6 +189,6 @@ final class ReservationController extends AbstractController
         $reservation->setStatus($status);
         $em->flush();
 
-        return $this->redirectToRoute('reservation_view'); // ou autre page
+        return $this->redirectToRoute('reservation_view');
     }
 }
