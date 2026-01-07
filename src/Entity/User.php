@@ -148,7 +148,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     public function isEmployee(): bool
     {
-        return in_array('ROLE_USER', $this->roles, true);
+        return in_array('ROLE_EMPLOYEE', $this->roles, true);
     }
 
     public function isPasswordReset(): bool

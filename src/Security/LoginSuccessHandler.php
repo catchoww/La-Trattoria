@@ -32,7 +32,12 @@ class LoginSuccessHandler implements AuthenticationSuccessHandlerInterface
             return new RedirectResponse($this->router->generate('admin'));
         }
 
-        // Sinon accueil employé
+        // Si employé espace employé
+        if ($user->isEmployee()) {
+            return new RedirectResponse($this->router->generate('employee_dashboard'));
+        }
+
+        // Sinon accueil
         return new RedirectResponse($this->router->generate('app_accueil'));
     }
 
