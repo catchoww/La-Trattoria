@@ -9,6 +9,7 @@ use App\Form\OrderType;
 use App\Repository\MenuItemRepository;
 use App\Repository\OrderRepository;
 use App\Service\MenuOrderService;
+use App\Service\StockManager;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -82,7 +83,7 @@ final class OrderController extends AbstractController
     }
 
     #[Route('/{id}/edit', name: 'order_edit')]
-    public function edit(Request $request, Order $order, MenuItemRepository $menuItemRepository, EntityManagerInterface $entityManager, MenuOrderService $menuOrderService,): Response
+    public function edit(Request $request, Order $order, MenuItemRepository $menuItemRepository, EntityManagerInterface $entityManager, MenuOrderService $menuOrderService): Response
     {
         $form = $this->createForm(OrderType::class, $order);
         $form->handleRequest($request);
@@ -152,6 +153,31 @@ final class OrderController extends AbstractController
             $em->flush();
             $this->addFlash('success', 'Commande supprimée.');
         }
+
+        return $this->redirectToRoute('order_index');
+    }
+
+    #[Route('/{id}/update-status/{status}', name: 'order_update_status', methods: ['GET', 'POST'])]
+    public function updateStatus(
+        Order $order,
+        string $status,
+        EntityManagerInterface $em,
+        StockManager $stockManager
+    ): Response {
+        $newStatus = $em->getRepository(OrderStatus::class)->findOneBy(['name' => $status]);
+
+        if (!$newStatus) {
+            $this->addFlash('error', 'Statut introuvable.');
+            return $this->redirectToRoute('order_index');
+        }
+
+        if ($status === 'En préparation' && $order->getStatus()->getName() === 'Prise') {
+            $stockManager->decrementStockForOrder($order);
+            $this->addFlash('success', 'Commande validée et stocks mis à jour !');
+        }
+
+        $order->setStatus($newStatus);
+        $em->flush();
 
         return $this->redirectToRoute('order_index');
     }
