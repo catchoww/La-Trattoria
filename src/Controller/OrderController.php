@@ -8,6 +8,7 @@ use App\Entity\OrderStatus;
 use App\Form\OrderType;
 use App\Repository\MenuItemRepository;
 use App\Repository\OrderRepository;
+use App\Service\MenuOrderService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -34,33 +35,13 @@ final class OrderController extends AbstractController
     }
 
     #[Route('/new', name: 'order_new', methods: ['GET', 'POST'])]
-    public function new(Request $request, MenuItemRepository $menuItemRepository, EntityManagerInterface $entityManager): Response
+    public function new(Request $request, MenuItemRepository $menuItemRepository, EntityManagerInterface $entityManager, MenuOrderService $menuOrderService): Response
     {
         $order = new Order();
         $form = $this->createForm(OrderType::class, $order);
         $form->handleRequest($request);
 
-        $items = $menuItemRepository->findBy([], ['name' => 'ASC']);
-        $menuByCat = [
-            'Entrées' => [],
-            'Plats' => [],
-            'Desserts' => [],
-            'Boissons' => [],
-        ];
-
-        foreach ($items as $item) {
-            $catId = $item->getMenuCategory()->getId();
-            switch ($catId) {
-                case 1: $menuByCat['Entrées'][] = $item;
-                    break;
-                case 2: $menuByCat['Plats'][] = $item;
-                    break;
-                case 3: $menuByCat['Desserts'][] = $item;
-                    break;
-                case 4: $menuByCat['Boissons'][] = $item;
-                    break;
-            }
-        }
+        $menuByCat = $menuOrderService->getMenuOrganizedByCategory();
 
         if ($form->isSubmitted() && $form->isValid()) {
             $quantities = $request->request->all('qte');
@@ -101,32 +82,12 @@ final class OrderController extends AbstractController
     }
 
     #[Route('/{id}/edit', name: 'order_edit')]
-    public function edit(Request $request, Order $order, MenuItemRepository $menuItemRepository, EntityManagerInterface $entityManager): Response
+    public function edit(Request $request, Order $order, MenuItemRepository $menuItemRepository, EntityManagerInterface $entityManager, MenuOrderService $menuOrderService,): Response
     {
         $form = $this->createForm(OrderType::class, $order);
         $form->handleRequest($request);
 
-        $items = $menuItemRepository->findBy([], ['name' => 'ASC']);
-        $menuByCat = [
-            'Entrées' => [],
-            'Plats' => [],
-            'Desserts' => [],
-            'Boissons' => [],
-        ];
-
-        foreach ($items as $item) {
-            $catId = $item->getMenuCategory()->getId();
-            switch ($catId) {
-                case 1: $menuByCat['Entrées'][] = $item;
-                    break;
-                case 2: $menuByCat['Plats'][] = $item;
-                    break;
-                case 3: $menuByCat['Desserts'][] = $item;
-                    break;
-                case 4: $menuByCat['Boissons'][] = $item;
-                    break;
-            }
-        }
+        $menuByCat = $menuOrderService->getMenuOrganizedByCategory();
 
         $form = $this->createForm(OrderType::class, $order);
         $form->handleRequest($request);
