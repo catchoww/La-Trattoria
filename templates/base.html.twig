@@ -41,14 +41,26 @@
                     <a class="nav-link" href="{{ path('app_menu') }}">Menu</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ path('app_accueil') }}">Réservez votre table</a>
+                    <a class="nav-link" href="{{ path('reservation_new') }}">Réservez votre table</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="{{ path('app_accueil') }}">Contact</a>
                 </li>
+                {# login #}
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ path('app_accueil') }}">Login</a>
+                    {% if app.user %}
+                        <form action="{{ path('app_logout') }}" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-secondary btn-sm">
+                                Déconnexion {{ app.user.firstname }}  {{ app.user.lastname }}
+                            </button>
+                        </form>
+                    {% else %}
+                        <a href="{{ path('app_login') }}" class="btn btn-primary btn-sm">
+                            Connexion
+                        </a>
+                    {% endif %}
                 </li>
+
             </ul>
         </div>
     </div>

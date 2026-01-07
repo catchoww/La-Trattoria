@@ -1,0 +1,70 @@
+<div class="container mt-4">
+    <div class="row">
+        <h3 class="text-center mb-5">
+            {{ titre }}
+            <span class="badge bg-primary ms-2">{{ count }}</span>
+        </h3>
+        {% for reservation in reservations %}
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            <i class="bi bi-person-fill"></i>
+                            {{ reservation.firstname }} {{ reservation.lastname }}
+                        </h5>
+                        <p>{{ reservation.code }}</p>
+
+                        <span class="badge
+                                        {% if reservation.status == 'passée' %} bg-secondary
+                                        {% elseif reservation.status == 'arrivée' %} bg-success
+                                        {% elseif reservation.status == 'annulée' %} bg-danger
+                                        {% endif %}
+                                    ">{{ reservation.status|capitalize }}
+                        </span>
+
+                        <ul class="list-unstyled mb-3 ">
+                            <li><i class="bi bi-calendar-event"></i> <strong>Date :</strong> {{ reservation.date|date('d/m/Y') }}</li>
+                            <li><i class="bi bi-clock"></i> <strong>Heure :</strong> <span class="badge bg-primary">{{ reservation.time }}</span></li>
+                            <li><i class="bi bi-people-fill"></i> <strong>Personnes :</strong> <span class="badge bg-success">{{ reservation.nbPersons }}</span></li>
+                        </ul>
+                        <p class="text-muted small">
+                            <i class="bi bi-shop"></i> {{ reservation.email  }}
+                        </p>
+                        <p class="text-muted small">
+                            <i class="bi bi-shop"></i> {{ reservation.phone  }}
+                        </p>
+
+                        <div class="mt-3">
+                            <a href="{{ path('reservation_change_status', {id: reservation.id, status: 'arrivée'}) }}"
+                               class="btn btn-success btn-sm">
+                                Marquer comme arrivée
+                            </a>
+                            <a href="{{ path('reservation_change_status', {id: reservation.id, status: 'annulée'}) }}"
+                               class="btn btn-danger btn-sm">
+                                Annuler
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="col-12">
+                <div class="alert alert-warning text-center">
+                    {% set messages = {
+                        'day': "Aucune réservation aujourd'hui.",
+                        'week': "Aucune réservation cette semaine.",
+                        'all': "Aucune réservation enregistrée.",
+                        'passed': "Aucune réservation passée.",
+                        'pending': "Aucune réservation en attente.",
+                        'cancelled': "Aucune réservation annulée.",
+                        'date': "Aucune réservation pour cette date.",
+                        'month': "Aucune réservation pour ce mois.",
+                    } %}
+                    {{ messages[filtre]|default("Aucune réservation disponible.") }}
+                </div>
+            </div>
+        {% endfor %}
+
+    </div>
+</div>

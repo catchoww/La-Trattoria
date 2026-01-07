@@ -1,0 +1,82 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Réservations {% endblock %}
+
+{% block main %}
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Réservations Programmées</h2>
+
+        <form method="get" class="d-flex">
+            <input type="text" name="q" value="{{ search }}" class="form-control me-2"
+                   placeholder="Rechercher (nom, prénom, code)">
+            <button class="btn btn-primary">Rechercher</button>
+        </form>
+    </div>
+
+    <div class="mb-3 d-flex flex-wrap gap-2">
+
+        <a href="{{ path('reservation_view', {filter: 'day'}) }}"
+           class="btn btn-outline-primary {{ filter == 'day' ? 'active' }}">
+            Aujourd'hui
+        </a>
+
+        <a href="{{ path('reservation_view', {filter: 'week'}) }}"
+           class="btn btn-outline-primary {{ filter == 'week' ? 'active' }}">
+            Cette semaine
+        </a>
+
+
+        <form method="get" action="{{ path('reservation_view') }}" class="d-inline-flex">
+            <input type="date" name="selected_date" class="form-control form-control-sm me-2" required>
+            <input type="hidden" name="filter" value="date">
+            <button class="btn btn-sm btn-primary">Voir</button>
+        </form>
+
+        <form method="get" action="{{ path('reservation_view') }}" class="d-inline-flex">
+            <input type="month" name="selected_month" class="form-control form-control-sm me-2" required>
+            <input type="hidden" name="filter" value="month">
+            <button class="btn btn-sm btn-primary">Voir</button>
+        </form>
+
+        <a href="{{ path('reservation_view', {filter: 'pending'}) }}"
+           class="btn btn-warning {{ filter == 'pending' ? 'active' }}">
+            <i class="bi bi-hourglass-split me-1"></i> En attente
+        </a>
+
+        <a href="{{ path('reservation_view', {filter: 'passed'}) }}"
+           class="btn btn-secondary {{ filter == 'passed' ? 'active' }}">
+            <i class="bi bi-check-circle me-1"></i> Passées
+        </a>
+
+        <a href="{{ path('reservation_view', {filter: 'cancelled'}) }}"
+           class="btn btn-danger {{ filter == 'cancelled' ? 'active' }}">
+            <i class="bi bi-x-circle me-1"></i> Annulées
+        </a>
+
+        <a href="{{ path('reservation_view', {filter: 'all'}) }}"
+           class="btn btn-dark {{ filter == 'all' ? 'active' }}">
+            <i class="bi bi-list-ul me-1"></i> Toutes
+        </a>
+
+    </div>
+
+
+
+    {% include 'reservation/_reservation.html.twig' with {
+        reservations: reservations,
+        titre: {
+            'day': 'Réservations du jour',
+            'week': 'Réservations de la semaine',
+            'all': 'Toutes les réservations',
+            'passed': 'Réservations passées',
+            'pending': 'Réservations en attente',
+            'cancelled': 'Réservations annulées',
+            'date': "Réservations du " ~ (selectedDate ? selectedDate|date('d/m/Y') : ''),
+            'month': "Réservations de " ~ (selectedMonth ? selectedMonth|date('F Y') : ''),
+        }[filter] ?? 'Réservations',
+        filtre: filter
+    } %}
+
+
+{% endblock %}
