@@ -1,5 +1,5 @@
 <form method="post"
-      action="{{ path('order_delete', {id: order.id}) }}"
+      action="{{ path('employee_order_delete', {id: order.id}) }}"
       onsubmit="return confirm('Supprimer cette commande ?');">
     <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ order.id) }}">
     <button class="btn btn-sm btn-outline-danger">Supprimer</button>

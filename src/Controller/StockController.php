@@ -11,7 +11,7 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class StockController extends AbstractController
 {
-    #[Route('/stock', name: 'app_stock')]
+    #[Route('/employee/stock', name: 'app_stock')]
     public function index(StockItemRepository $repository): Response
     {
         $stockItems = $repository->findAll();

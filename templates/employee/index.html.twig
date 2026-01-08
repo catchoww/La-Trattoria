@@ -1,8 +1,29 @@
-{% extends 'base.html.twig' %}
+{% extends 'employee/base.html.twig' %}
 
-{% block title %}Espace Employé{% endblock %}
+{% block title %}Dashboard{% endblock %}
 
 {% block main %}
-    test
-{% endblock %}
+    <h1 class="mb-4">Bienvenue dans l’espace employé</h1>
 
+    <div class="row g-4">
+
+        <div class="col-md-6">
+            <a href="{{ path('employee_reservation_view') }}" class="text-decoration-none">
+                <div class="card shadow-sm p-4">
+                    <h3>Réservations</h3>
+                    <p>Voir les réservations du jour, gérer les arrivées, annulations…</p>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-6">
+            <a href="{{ path('employee_order_index') }}" class="text-decoration-none">
+                <div class="card shadow-sm p-4">
+                    <h3>Commandes</h3>
+                    <p>Gérer les commandes en cours, les plats servis…</p>
+                </div>
+            </a>
+        </div>
+
+    </div>
+{% endblock %}
