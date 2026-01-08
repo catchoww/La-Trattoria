@@ -45,12 +45,10 @@ class RestaurantCrudController extends AbstractCrudController
             IdField::new('id', 'Identifiant')
                 ->hideOnForm()
                 ->hideOnIndex(),
-
             TextField::new('name', 'Nom du restaurant'),
-
             IntegerField::new('capacity', 'Capacité (nombre de places)'),
-
             TextField::new('address', 'Adresse'),
+            TextField::new('phone', 'Numéro de téléphone'),
         ];
     }
 
