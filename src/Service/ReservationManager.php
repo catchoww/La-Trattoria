@@ -63,6 +63,7 @@ class ReservationManager
                 <p>Bonjour {$reservation->getFirstname()} {$reservation->getLastname()},</p>
                 <p>Votre réservation est confirmée.</p>
                 <p>
+                    <strong>Votre code unique :</strong> {$reservation->getCode()}</strong><br>
                     <strong>Date :</strong> {$reservation->getDate()->format('d/m/Y')}<br>
                     <strong>Heure :</strong> {$reservation->getTime()}<br>
                     <strong>Nombre de personnes :</strong> {$reservation->getNbPersons()}
