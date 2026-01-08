@@ -38,9 +38,12 @@ security:
     access_control:
         - { path: ^/change_password, roles: ROLE_PASSWORD_RESET }
         - { path: ^/admin, roles: ROLE_ADMIN }
-        - { path: ^/employee, roles: ROLE_EMPLOYEE } # ajouter ROLE_ADMIN si proprio effectue les tâches EMPLOYEE
+        - { path: ^/employee, roles: ROLE_EMPLOYEE }
         - { path: ^/, roles: PUBLIC_ACCESS }
         # - { path: ^/profile, roles: ROLE_USER }
+
+    role_hierarchy:
+        ROLE_ADMIN: [ ROLE_EMPLOYEE ]
 
 when@test:
     security:
