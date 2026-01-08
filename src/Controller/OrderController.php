@@ -146,12 +146,22 @@ final class OrderController extends AbstractController
     }
 
     #[Route('/{id}', name: 'order_delete', methods: ['POST'])]
-    public function delete(Request $request, Order $order, EntityManagerInterface $em): Response
-    {
+    public function delete(
+        Request $request,
+        Order $order,
+        EntityManagerInterface $em,
+        StockManager $stockManager)
+    : Response {
         if ($this->isCsrfTokenValid('delete'.$order->getId(), $request->request->get('_token'))) {
+
+            $status = $order->getStatus()->getName();
+            if ($status === 'En préparation' || $status === 'Servie') {
+                $stockManager->updateStock($order, true);
+            }
+
             $em->remove($order);
             $em->flush();
-            $this->addFlash('success', 'Commande supprimée.');
+            $this->addFlash('success', 'Commande supprimée et stocks restaurés si nécessaire.');
         }
 
         return $this->redirectToRoute('order_index');
@@ -172,7 +182,7 @@ final class OrderController extends AbstractController
         }
 
         if ($status === 'En préparation' && $order->getStatus()->getName() === 'Prise') {
-            $stockManager->decrementStockForOrder($order);
+            $stockManager->updateStock($order, false);
             $this->addFlash('success', 'Commande validée et stocks mis à jour !');
         }
 

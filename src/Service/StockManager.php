@@ -14,26 +14,21 @@ class StockManager
         $this->entityManager = $entityManager;
     }
 
-    public function decrementStockForOrder(Order $order): void
+    public function updateStock(Order $order, bool $add): void
     {
+        $factor = $add ? 1 : -1;
         foreach ($order->getOrderItems() as $orderItem) {
-
             $menuItem = $orderItem->getMenuItem();
             $quantityOrdered = $orderItem->getQuantity();
-
             foreach ($menuItem->getRecipeIngredients() as $recipeIngredient) {
-
                 $stock = $recipeIngredient->getFoodStock();
-
                 $qtyPerUnit = $recipeIngredient->getQuantityRequired();
-
-                $totalToRemove = $qtyPerUnit * $quantityOrdered;
+                $totalUpdate = $qtyPerUnit * $quantityOrdered * $factor;
 
                 $currentStock = $stock->getQuantity();
-                $stock->setQuantity($currentStock - $totalToRemove);
+                $stock->setQuantity($currentStock + $totalUpdate);
             }
         }
-
         $this->entityManager->flush();
     }
 }
