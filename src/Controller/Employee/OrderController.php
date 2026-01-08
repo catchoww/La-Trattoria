@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Controller;
+namespace App\Controller\Employee;
 
 use App\Entity\Order;
 use App\Entity\OrderItem;
@@ -95,7 +95,7 @@ final class OrderController extends AbstractController
 
         $currentQuantities = [];
         foreach ($order->getOrderItems() as $orderItem) {
-            $currentQuantities[$orderItem->getMenuItem()->getId()] = $orderItem->getQuantite();
+            $currentQuantities[$orderItem->getMenuItem()->getId()] = $orderItem->getQuantity();
         }
 
         if ($form->isSubmitted() && $form->isValid()) {
@@ -115,7 +115,7 @@ final class OrderController extends AbstractController
 
                 if ($existingItem) {
                     if ($qty > 0) {
-                        $existingItem->setQuantite($qty);
+                        $existingItem->setQuantity($qty);
                     } else {
                         $order->removeOrderItem($existingItem);
                         $entityManager->remove($existingItem);
@@ -125,7 +125,7 @@ final class OrderController extends AbstractController
                     if ($menuItem) {
                         $orderItem = new OrderItem();
                         $orderItem->setMenuItem($menuItem);
-                        $orderItem->setQuantite($qty);
+                        $orderItem->setQuantity($qty);
                         $order->addOrderItem($orderItem);
                     }
                 }
@@ -134,10 +134,10 @@ final class OrderController extends AbstractController
 
             $this->addFlash('success', 'Commande modifiée avec succès !');
 
-            return $this->redirectToRoute('order_index');
+            return $this->redirectToRoute('employee_order_index');
         }
 
-        return $this->render('order/edit.html.twig', [
+        return $this->render('employee/order/edit.html.twig', [
             'order' => $order,
             'form' => $form,
             'menuByCat' => $menuByCat,
@@ -164,7 +164,7 @@ final class OrderController extends AbstractController
             $this->addFlash('success', 'Commande supprimée et stocks restaurés si nécessaire.');
         }
 
-        return $this->redirectToRoute('order_index');
+        return $this->redirectToRoute('employee_order_index');
     }
 
     #[Route('/{id}/update-status/{status}', name: 'order_update_status', methods: ['GET', 'POST'])]
@@ -178,7 +178,7 @@ final class OrderController extends AbstractController
 
         if (!$newStatus) {
             $this->addFlash('error', 'Statut introuvable.');
-            return $this->redirectToRoute('order_index');
+            return $this->redirectToRoute('employee_order_index');
         }
 
         if ($status === 'En préparation' && $order->getStatus()->getName() === 'Prise') {
