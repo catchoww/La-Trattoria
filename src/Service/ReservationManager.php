@@ -54,14 +54,20 @@ class ReservationManager
             ->from('contact@latrattoria.fr')
             ->to($reservation->getEmail())
             ->subject('Confirmation de votre réservation')
+            ->embedFromPath('images/logo.png', 'logo_img')
             ->html("
-                <h3>La Trattoria</h3>
+                <div style='margin-bottom: 20px;'>
+                    <img src='cid:logo_img' alt='La Trattoria' style='width: 150px; height: auto;'>
+                </div>
                 <h4>Merci pour votre réservation !</h4>
                 <p>Bonjour {$reservation->getFirstname()} {$reservation->getLastname()},</p>
                 <p>Votre réservation est confirmée.</p>
-                <p><strong>Date :</strong> {$reservation->getDate()->format('d/m/Y')}<br>
-                <strong>Heure :</strong> {$reservation->getTime()}<br>
-                <strong>Nombre de personnes :</strong> {$reservation->getNbPersons()}</p>
+                <p>
+                    <strong>Votre code unique :</strong> {$reservation->getCode()}</strong><br>
+                    <strong>Date :</strong> {$reservation->getDate()->format('d/m/Y')}<br>
+                    <strong>Heure :</strong> {$reservation->getTime()}<br>
+                    <strong>Nombre de personnes :</strong> {$reservation->getNbPersons()}
+                </p>
                 <p>Au {$restau}</p>
                 <p>Contact : {$restaurant->getPhone()}</p>
             ");

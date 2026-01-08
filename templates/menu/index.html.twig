@@ -19,9 +19,31 @@
                             <div class="card h-100 shadow-sm">
                                 <div class="card-body">
                                     <h5 class="card-title">{{ item.name }}</h5>
-                                    <p class="card-text">
+                                    <p class="card-text mb-2">
                                         Prix : <strong>{{ item.price|number_format(2, ',', ' ') }} €</strong>
                                     </p>
+
+                                    {% if item.recipeIngredients is not empty %}
+                                        <a class="text-decoration-none small text-primary"
+                                           data-bs-toggle="collapse"
+                                           href="#ingredients-{{ item.id }}"
+                                           role="button"
+                                           aria-expanded="false"
+                                           aria-controls="ingredients-{{ item.id }}">
+                                            Voir les ingrédients <span class="small">▼</span>
+                                        </a>
+
+                                        <div class="collapse mt-2" id="ingredients-{{ item.id }}">
+                                            <div class="card card-body bg-light p-2 border-0">
+                                                <small class="text-muted fst-italic">
+                                                    {% for relation in item.recipeIngredients %}
+                                                        {{ relation.foodStock.name }}{% if not loop.last %}, {% endif %}
+                                                    {% endfor %}
+                                                </small>
+                                            </div>
+                                        </div>
+                                    {% endif %}
+
                                 </div>
                             </div>
                         </div>
