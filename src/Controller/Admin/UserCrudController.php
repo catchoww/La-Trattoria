@@ -8,6 +8,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
+use EasyCorp\Bundle\EasyAdminBundle\Field\ChoiceField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\EmailField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
@@ -45,12 +46,24 @@ class UserCrudController extends AbstractCrudController
     public function configureFields(string $pageName): iterable
     {
         return [
-            IdField::new('id')->hideOnForm(),
+            IdField::new('id')
+                ->hideOnForm()
+                ->hideOnIndex(),
 
             EmailField::new('email', 'Adresse email'),
 
             TextField::new('firstname', 'Prénom'),
             TextField::new('lastname', 'Nom'),
+
+            ChoiceField::new('roles', 'Rôle')
+                ->setChoices([
+                    'Employé' => 'ROLE_EMPLOYEE',
+                    'Administrateur' => 'ROLE_ADMIN',
+                ])
+                ->allowMultipleChoices(true)
+                ->renderExpanded(false)
+                ->setFormTypeOption('multiple', true)
+                ->setHelp('Sélectionnez un seul rôle pour cet utilisateur.'),
         ];
     }
 
@@ -77,9 +90,18 @@ class UserCrudController extends AbstractCrudController
             $hashed = $this->passwordHasher->hashPassword($entityInstance, $tempPassword);
             $entityInstance->setPassword($hashed);
 
-            $entityInstance->setRoles(['ROLE_PASSWORD_RESET']);
+            // Récupération du rôle choisi dans EasyAdmin
+            $roles = $entityInstance->getRoles();
 
-            $entityInstance->setPreviousRole('ROLE_USER');
+            if (!empty($roles)) {
+                $entityInstance->setPreviousRole($roles[0]);
+            } else {
+                // Si aucun rôle défini, on met ROLE_EMPLOYEE par défaut
+                $entityInstance->setPreviousRole('ROLE_EMPLOYEE');
+            }
+
+            // On force le reset du mot de passe
+            $entityInstance->setRoles(['ROLE_PASSWORD_RESET']);
 
             $this->addFlash('success', 'Mot de passe temporaire : '.$tempPassword);
         }
@@ -90,6 +112,13 @@ class UserCrudController extends AbstractCrudController
     public function updateEntity(EntityManagerInterface $entityManager, $entityInstance): void
     {
         if ($entityInstance instanceof User) {
+
+            $roles = $entityInstance->getRoles();
+
+            if (!empty($roles)) {
+                $entityInstance->setRoles([$roles[0]]);
+            }
+
             $oldPassword = $entityInstance->getPassword();
 
             $this->setUserPassword($entityInstance);
