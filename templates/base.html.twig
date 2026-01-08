@@ -43,8 +43,23 @@
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" href="{{ path('reservation_new') }}">Réservez votre table</a>
+                        </li>
                     </ul>
                         <li class="nav-item">
+                            {% if is_granted('ROLE_EMPLOYEE') or is_granted('ROLE_ADMIN') %}
+                                <li class="nav-item">
+                                    <a class="nav-link btn btn-outline-secondary me-2" href="{{ path('employee_dashboard') }}">
+                                        Espace Employé
+                                    </a>
+                                </li>
+                            {% endif %}
+                            {% if is_granted('ROLE_ADMIN') %}
+                                <li class="nav-item">
+                                    <a class="nav-link btn btn-outline-danger me-2" href="{{ path('admin') }}">
+                                        Administration
+                                    </a>
+                                </li>
+                            {% endif %}
                             {% if app.user %}
                                 <form action="{{ path('app_logout') }}" method="post" class="d-inline">
                                     <button type="submit" class="btn btn-secondary btn-sm">
@@ -56,10 +71,7 @@
                                     Connexion
                                 </a>
                             {% endif %}
-                        </li>
-
-
-                </div>
+                    </div>
             </div>
         </nav>
 
