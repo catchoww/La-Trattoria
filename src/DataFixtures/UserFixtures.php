@@ -24,7 +24,7 @@ class UserFixtures extends Fixture
             'firstname' => 'Eloy',
             'lastname' => 'Spinnler',
             'email' => 'user@example.com',
-            'roles' => ['ROLE_USER'],
+            'roles' => ['ROLE_EMPLOYEE'],
             'password' => 'test',
         ]);
 

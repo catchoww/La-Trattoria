@@ -38,7 +38,7 @@ security:
     access_control:
         - { path: ^/change_password, roles: ROLE_PASSWORD_RESET }
         - { path: ^/admin, roles: ROLE_ADMIN }
-        - { path: ^/dashboard, roles: ROLE_USER } # modif la route pour plus tard l'espace employé
+        - { path: ^/employee, roles: ROLE_EMPLOYEE } # ajouter ROLE_ADMIN si proprio effectue les tâches EMPLOYEE
         - { path: ^/, roles: PUBLIC_ACCESS }
         # - { path: ^/profile, roles: ROLE_USER }
 

@@ -1,4 +1,4 @@
-{% extends 'base.html.twig' %}
+{% extends 'employee/base.html.twig' %}
 
 {% block title %}Réservations {% endblock %}
 
@@ -16,45 +16,45 @@
 
     <div class="mb-3 d-flex flex-wrap gap-2">
 
-        <a href="{{ path('reservation_view', {filter: 'day'}) }}"
+        <a href="{{ path('employee_reservation_view', {filter: 'day'}) }}"
            class="btn btn-outline-primary {{ filter == 'day' ? 'active' }}">
             Aujourd'hui
         </a>
 
-        <a href="{{ path('reservation_view', {filter: 'week'}) }}"
+        <a href="{{ path('employee_reservation_view', {filter: 'week'}) }}"
            class="btn btn-outline-primary {{ filter == 'week' ? 'active' }}">
             Cette semaine
         </a>
 
 
-        <form method="get" action="{{ path('reservation_view') }}" class="d-inline-flex">
+        <form method="get" action="{{ path('employee_reservation_view') }}" class="d-inline-flex">
             <input type="date" name="selected_date" class="form-control form-control-sm me-2" required>
             <input type="hidden" name="filter" value="date">
             <button class="btn btn-sm btn-primary">Voir</button>
         </form>
 
-        <form method="get" action="{{ path('reservation_view') }}" class="d-inline-flex">
+        <form method="get" action="{{ path('employee_reservation_view') }}" class="d-inline-flex">
             <input type="month" name="selected_month" class="form-control form-control-sm me-2" required>
             <input type="hidden" name="filter" value="month">
             <button class="btn btn-sm btn-primary">Voir</button>
         </form>
 
-        <a href="{{ path('reservation_view', {filter: 'pending'}) }}"
+        <a href="{{ path('employee_reservation_view', {filter: 'pending'}) }}"
            class="btn btn-warning {{ filter == 'pending' ? 'active' }}">
             <i class="bi bi-hourglass-split me-1"></i> En attente
         </a>
 
-        <a href="{{ path('reservation_view', {filter: 'passed'}) }}"
+        <a href="{{ path('employee_reservation_view', {filter: 'passed'}) }}"
            class="btn btn-secondary {{ filter == 'passed' ? 'active' }}">
             <i class="bi bi-check-circle me-1"></i> Passées
         </a>
 
-        <a href="{{ path('reservation_view', {filter: 'cancelled'}) }}"
+        <a href="{{ path('employee_reservation_view', {filter: 'cancelled'}) }}"
            class="btn btn-danger {{ filter == 'cancelled' ? 'active' }}">
             <i class="bi bi-x-circle me-1"></i> Annulées
         </a>
 
-        <a href="{{ path('reservation_view', {filter: 'all'}) }}"
+        <a href="{{ path('employee_reservation_view', {filter: 'all'}) }}"
            class="btn btn-dark {{ filter == 'all' ? 'active' }}">
             <i class="bi bi-list-ul me-1"></i> Toutes
         </a>

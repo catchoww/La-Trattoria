@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Controller;
+namespace App\Controller\Employee;
 
 use App\Entity\Order;
 use App\Entity\OrderItem;
@@ -16,10 +16,10 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route('/order')]
+#[Route('/employee/order')]
 final class OrderController extends AbstractController
 {
-    #[Route('/', name: 'order_index')]
+    #[Route('/', name: 'employee_order_index')]
     public function index(
         OrderRepository $orderRepository,
         EntityManagerInterface $em,
@@ -28,14 +28,14 @@ final class OrderController extends AbstractController
         $statusEnPreparation = $em->getRepository(OrderStatus::class)->findOneBy(['name' => 'En préparation']);
         $statusServie = $em->getRepository(OrderStatus::class)->findOneBy(['name' => 'Servie']);
 
-        return $this->render('order/index.html.twig', [
+        return $this->render('employee/order/index.html.twig', [
             'ordersPrise' => $orderRepository->findBy(['status' => $statusPrise]),
             'ordersEnPreparation' => $orderRepository->findBy(['status' => $statusEnPreparation]),
             'ordersServie' => $orderRepository->findBy(['status' => $statusServie]),
         ]);
     }
 
-    #[Route('/new', name: 'order_new', methods: ['GET', 'POST'])]
+    #[Route('/new', name: 'employee_order_new', methods: ['GET', 'POST'])]
     public function new(Request $request, MenuItemRepository $menuItemRepository, EntityManagerInterface $entityManager, MenuOrderService $menuOrderService): Response
     {
         $order = new Order();
@@ -71,18 +71,18 @@ final class OrderController extends AbstractController
 
                 $this->addFlash('success', 'Commande créée avec succès !');
 
-                return $this->redirectToRoute('order_index');
+                return $this->redirectToRoute('employee_order_index');
             }
         }
 
-        return $this->render('order/new.html.twig', [
+        return $this->render('employee/order/new.html.twig', [
             'order' => $order,
             'form' => $form->createView(),
             'menuByCat' => $menuByCat,
         ]);
     }
 
-    #[Route('/{id}/edit', name: 'order_edit')]
+    #[Route('/{id}/edit', name: 'employee_order_edit')]
     public function edit(Request $request, Order $order, MenuItemRepository $menuItemRepository, EntityManagerInterface $entityManager, MenuOrderService $menuOrderService): Response
     {
         $form = $this->createForm(OrderType::class, $order);
@@ -134,10 +134,10 @@ final class OrderController extends AbstractController
 
             $this->addFlash('success', 'Commande modifiée avec succès !');
 
-            return $this->redirectToRoute('order_index');
+            return $this->redirectToRoute('employee_order_index');
         }
 
-        return $this->render('order/edit.html.twig', [
+        return $this->render('employee/order/edit.html.twig', [
             'order' => $order,
             'form' => $form,
             'menuByCat' => $menuByCat,
@@ -145,7 +145,7 @@ final class OrderController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}', name: 'order_delete', methods: ['POST'])]
+    #[Route('/{id}', name: 'employee_order_delete', methods: ['POST'])]
     public function delete(
         Request $request,
         Order $order,
@@ -164,7 +164,7 @@ final class OrderController extends AbstractController
             $this->addFlash('success', 'Commande supprimée et stocks restaurés si nécessaire.');
         }
 
-        return $this->redirectToRoute('order_index');
+        return $this->redirectToRoute('employee_order_index');
     }
 
     #[Route('/{id}/update-status/{status}', name: 'order_update_status', methods: ['GET', 'POST'])]
@@ -178,7 +178,7 @@ final class OrderController extends AbstractController
 
         if (!$newStatus) {
             $this->addFlash('error', 'Statut introuvable.');
-            return $this->redirectToRoute('order_index');
+            return $this->redirectToRoute('employee_order_index');
         }
 
         if ($status === 'En préparation' && $order->getStatus()->getName() === 'Prise') {
@@ -189,6 +189,6 @@ final class OrderController extends AbstractController
         $order->setStatus($newStatus);
         $em->flush();
 
-        return $this->redirectToRoute('order_index');
+        return $this->redirectToRoute('employee_order_index');
     }
 }

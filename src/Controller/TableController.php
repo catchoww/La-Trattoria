@@ -9,7 +9,7 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class TableController extends AbstractController
 {
-    #[Route('/table', name: 'app_table')]
+    #[Route('/employee/table', name: 'app_table')]
     public function index(TableRepository $tableRepository): Response
     {
         $tables = $tableRepository->findAll();
