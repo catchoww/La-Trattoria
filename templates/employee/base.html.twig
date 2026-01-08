@@ -1,16 +1,17 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Espace Employé {% endblock %}
+{% block title %}Espace Employé{% endblock %}
 
 {% block navbar %}
-    <nav class="navbar navbar-expand-lg custom-navbar bg-dark">
+    <nav class="navbar navbar-expand-lg custom-navbar w-100">
         <div class="container-fluid">
 
-            <a class="navbar-brand text-white" href="{{ path('employee_dashboard') }}">
-                {{ restaurant.get().name }} - Espace Employé
+            <a class="navbar-brand text-white fw-bold d-flex align-items-center gap-2" href="{{ path('app_accueil') }}">
+                <img src="{{ asset('images/logo.png') }}" alt="La Trattoria" height="60">
+                <span class="d-none d-md-inline">| Espace Employé</span>
             </a>
 
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse"
                     data-bs-target="#navbarEmployee"
                     aria-controls="navbarEmployee"
                     aria-expanded="false"
@@ -19,38 +20,42 @@
             </button>
 
             <div class="collapse navbar-collapse" id="navbarEmployee">
-                <ul class="navbar-nav flex-grow-1 justify-content-evenly mb-2 mb-lg-0">
 
-                    <li class="nav-item">
-                        <a class="nav-link text-white" href="{{ path('employee_dashboard') }}">
+                <ul class="navbar-nav flex-grow-1 justify-content-center mb-2 mb-lg-0 align-items-center gap-4">
+
+                    <li class="nav-link btn text-white fw-bold px-3 shadow-sm" style="list-style: none;">
+                        <a class="nav-link text-white fs-5" href="{{ path('employee_dashboard') }}">
                             Dashboard
                         </a>
                     </li>
 
-                    <li class="nav-item">
-                        <a class="nav-link text-white" href="{{ path('employee_reservation_view') }}">
+                    <li class="nav-link btn text-white fw-bold px-3 shadow-sm" style="list-style: none;">
+                        <a class="nav-link text-white fs-5" href="{{ path('employee_reservation_view') }}">
                             Réservations
                         </a>
                     </li>
 
-                    <li class="nav-item">
-                        <a class="nav-link text-white" href="{{ path('employee_order_index') }}">
+                    <li class="nav-link btn text-white fw-bold px-3 shadow-sm" style="list-style: none;">
+                        <a class="nav-link text-white fs-5" href="{{ path('employee_order_index') }}">
                             Commandes
                         </a>
                     </li>
+                </ul>
 
-                    <li class="nav-item">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+                    <li class="nav-item" style="list-style: none;">
                         <form action="{{ path('app_logout') }}" method="post" class="d-inline">
-                            <button type="submit" class="btn btn-secondary btn-sm">
+                            <button type="submit" class="btn btn-outline-light btn-sm fw-bold">
                                 Déconnexion {{ app.user.firstname }} {{ app.user.lastname }}
                             </button>
                         </form>
                     </li>
-
                 </ul>
+
             </div>
         </div>
     </nav>
 {% endblock %}
 
+{# On supprime le chatbot sur l'espace employé #}
 {% block chatbot %}{% endblock %}
