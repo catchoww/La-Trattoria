@@ -45,7 +45,7 @@ class ReservationManager
         if ($alreadyBooked + $reservation->getNbPersons() > $restaurant->getCapacity()) {
             return ['error' => 'Nous sommes désolés, cependant nous semblons être victimes de notre succès pour cet horaire.'];
         }
-
+        $restau = $restaurant->getAddress();
         $reservation->setRestaurant($restaurant);
         $this->em->persist($reservation);
         $this->em->flush();
@@ -62,6 +62,7 @@ class ReservationManager
                 <p><strong>Date :</strong> {$reservation->getDate()->format('d/m/Y')}<br>
                 <strong>Heure :</strong> {$reservation->getTime()}<br>
                 <strong>Nombre de personnes :</strong> {$reservation->getNbPersons()}</p>
+                <p>Au {$restau}</p>
             ");
 
         $this->mailer->send($email);
