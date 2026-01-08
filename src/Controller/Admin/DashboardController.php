@@ -10,6 +10,7 @@ use App\Entity\User;
 use App\Entity\MenuItem;
 use App\Repository\StockItemRepository;
 use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminDashboard;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Assets;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Dashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\MenuItem as ConfigMenu;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractDashboardController;
@@ -50,7 +51,18 @@ class DashboardController extends AbstractDashboardController
     public function configureDashboard(): Dashboard
     {
         return Dashboard::new()
-            ->setTitle('Sae3 01 Real'); // a changer par le nom du resto ou autre
+            ->setTitle('La Trattoria');
+    }
+    public function configureAssets(): Assets
+    {
+        return Assets::new()->addHtmlContentToBody('<script>
+            document.addEventListener("DOMContentLoaded", function() {
+                var logo = document.querySelector("a.logo");
+                if (logo) {
+                    logo.setAttribute("href", "/");
+                }
+            });
+        </script>');
     }
 
     public function configureMenuItems(): iterable
