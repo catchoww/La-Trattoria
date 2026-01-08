@@ -63,6 +63,7 @@ class ReservationManager
                 <strong>Heure :</strong> {$reservation->getTime()}<br>
                 <strong>Nombre de personnes :</strong> {$reservation->getNbPersons()}</p>
                 <p>Au {$restau}</p>
+                <p>Contact : {$restaurant->getPhone()}</p>
             ");
 
         $this->mailer->send($email);
