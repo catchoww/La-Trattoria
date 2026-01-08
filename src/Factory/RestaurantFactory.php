@@ -35,7 +35,8 @@ final class RestaurantFactory extends PersistentObjectFactory
         return [
             'name' => 'La Trattoria',
             'capacity' => 60,
-            'address' => '123 Rue Principale, Reims',
+            'address' => '7 rue de venizel, Acy',
+            'phone' => self::faker()->numerify('06 ## ## ## ##'),
         ];
     }
 

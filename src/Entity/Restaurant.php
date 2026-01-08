@@ -30,6 +30,22 @@ class Restaurant
     #[ORM\OneToMany(targetEntity: Reservation::class, mappedBy: 'restaurant', orphanRemoval: true)]
     private Collection $reservations;
 
+
+    #[ORM\Column(length: 20, nullable: false)]
+    private ?string $phone = null;
+
+    public function getPhone(): ?string
+    {
+        return $this->phone;
+    }
+
+    public function setPhone(?string $phone): self
+    {
+        $this->phone = $phone;
+        return $this;
+    }
+
+
     public function __construct()
     {
         $this->reservations = new ArrayCollection();
