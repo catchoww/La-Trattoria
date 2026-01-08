@@ -53,6 +53,7 @@ class DashboardController extends AbstractDashboardController
         return Dashboard::new()
             ->setTitle('La Trattoria');
     }
+
     public function configureAssets(): Assets
     {
         return Assets::new()->addHtmlContentToBody('<script>
