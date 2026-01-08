@@ -1,0 +1,34 @@
+[
+    {
+        "places": 2,
+        "occupied": false
+    },
+    {
+        "places": 4,
+        "occupied": false
+    },
+    {
+        "places": 2,
+        "occupied": true
+    },
+    {
+        "places": 10,
+        "occupied": true
+    },
+    {
+        "places": 6,
+        "occupied": true
+    },
+    {
+        "places": 6,
+        "occupied": false
+    },
+    {
+        "places": 10,
+        "occupied": false
+    },
+    {
+        "places": 4,
+        "occupied": true
+    }
+]

@@ -1,0 +1,50 @@
+[
+    {
+        "name": "Bruschetta à la tomate",
+        "price": 5.50,
+        "menuCategory": 1
+    },
+    {
+        "name": "Carpaccio de bœuf",
+        "price": 8.90,
+        "menuCategory": 1
+    },
+
+    {
+        "name": "Spaghetti à la carbonara",
+        "price": 13.50,
+        "menuCategory": 2
+    },
+    {
+        "name": "Pizza Margherita",
+        "price": 12.00,
+        "menuCategory": 2
+    },
+
+    {
+        "name": "Tiramisu",
+        "price": 6.50,
+        "menuCategory": 3
+    },
+    {
+        "name": "Panna cotta à la vanille",
+        "price": 6.00,
+        "menuCategory": 3
+    },
+
+    {
+        "name": "Eau minérale",
+        "price": 3.00,
+        "menuCategory": 4
+    },
+    {
+        "name": "Coca-Cola",
+        "price": 4.50,
+        "menuCategory": 4
+    },
+    {
+        "name": "Expresso",
+        "price": 2.20,
+        "menuCategory": 4
+    }
+]

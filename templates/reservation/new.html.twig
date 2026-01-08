@@ -1,0 +1,70 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Réserver{% endblock %}
+
+{% block main %}
+
+    {{ parent() }}
+
+    <h1 class="text mb-5 text-decoration-underline">Réserver votre table :</h1>
+
+    {{ form_start(form) }}
+
+    <div class="mb-3">
+        {{ form_label(form.lastname) }}
+        {{ form_widget(form.lastname, {'attr': {'class': 'form-control'}}) }}
+        {{ form_errors(form.lastname) }}
+    </div>
+
+    <div class="mb-3">
+        {{ form_label(form.firstname) }}
+        {{ form_widget(form.firstname, {'attr': {'class': 'form-control'}}) }}
+        {{ form_errors(form.firstname) }}
+    </div>
+
+    <div class="mb-3">
+        <span class=""
+        {{ form_label(form.email) }}
+        {{ form_widget(form.email, {'attr': {'class': 'form-control'}}) }}
+        <div class="form-text">
+            Votre réservation sera confirmée par email.
+        </div>
+        {{ form_errors(form.email) }}
+    </div>
+
+    <div class="mb-3">
+        {{ form_label(form.phone) }}
+        {{ form_widget(form.phone, {'attr': {'class': 'form-control'}}) }}
+        {{ form_errors(form.phone) }}
+    </div>
+
+    <div class="mb-3">
+        {{ form_label(form.date) }}
+        {{ form_widget(form.date, {'attr': {'class': 'form-control'}}) }}
+        {{ form_errors(form.date) }}
+    </div>
+
+    <div class="mb-3">
+        {{ form_label(form.time) }}
+        {{ form_widget(form.time, {'attr': {'class': 'form-select'}}) }}
+        {{ form_errors(form.time) }}
+    </div>
+
+    <div class="mb-3">
+        {{ form_label(form.nbPersons) }}
+        {{ form_widget(form.nbPersons, {'attr': {'class': 'form-control'}}) }}
+        {{ form_errors(form.nbPersons) }}
+    </div>
+
+    {% for message in app.flashes('danger') %}
+        <div class="alert alert-danger mt-3">
+            {{ message }}
+        </div>
+    {% endfor %}
+
+
+    <button class="btn btn-primary">Reserve</button>
+
+    {{ form_end(form) }}
+
+{% endblock %}
