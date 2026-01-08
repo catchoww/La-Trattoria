@@ -9,6 +9,7 @@ use App\Form\OrderType;
 use App\Repository\MenuItemRepository;
 use App\Repository\OrderRepository;
 use App\Service\MenuOrderService;
+use App\Service\StockManager;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -54,7 +55,7 @@ final class OrderController extends AbstractController
                     if ($menuItem) {
                         $orderItem = new OrderItem();
                         $orderItem->setMenuItem($menuItem);
-                        $orderItem->setQuantite($qty);
+                        $orderItem->setQuantity($qty);
 
                         $order->addOrderItem($orderItem);
                         $hasItems = true;
@@ -82,7 +83,7 @@ final class OrderController extends AbstractController
     }
 
     #[Route('/{id}/edit', name: 'order_edit')]
-    public function edit(Request $request, Order $order, MenuItemRepository $menuItemRepository, EntityManagerInterface $entityManager, MenuOrderService $menuOrderService,): Response
+    public function edit(Request $request, Order $order, MenuItemRepository $menuItemRepository, EntityManagerInterface $entityManager, MenuOrderService $menuOrderService): Response
     {
         $form = $this->createForm(OrderType::class, $order);
         $form->handleRequest($request);
@@ -94,7 +95,7 @@ final class OrderController extends AbstractController
 
         $currentQuantities = [];
         foreach ($order->getOrderItems() as $orderItem) {
-            $currentQuantities[$orderItem->getMenuItem()->getId()] = $orderItem->getQuantite();
+            $currentQuantities[$orderItem->getMenuItem()->getId()] = $orderItem->getQuantity();
         }
 
         if ($form->isSubmitted() && $form->isValid()) {
@@ -114,7 +115,7 @@ final class OrderController extends AbstractController
 
                 if ($existingItem) {
                     if ($qty > 0) {
-                        $existingItem->setQuantite($qty);
+                        $existingItem->setQuantity($qty);
                     } else {
                         $order->removeOrderItem($existingItem);
                         $entityManager->remove($existingItem);
@@ -124,7 +125,7 @@ final class OrderController extends AbstractController
                     if ($menuItem) {
                         $orderItem = new OrderItem();
                         $orderItem->setMenuItem($menuItem);
-                        $orderItem->setQuantite($qty);
+                        $orderItem->setQuantity($qty);
                         $order->addOrderItem($orderItem);
                     }
                 }
@@ -145,13 +146,48 @@ final class OrderController extends AbstractController
     }
 
     #[Route('/{id}', name: 'order_delete', methods: ['POST'])]
-    public function delete(Request $request, Order $order, EntityManagerInterface $em): Response
-    {
+    public function delete(
+        Request $request,
+        Order $order,
+        EntityManagerInterface $em,
+        StockManager $stockManager)
+    : Response {
         if ($this->isCsrfTokenValid('delete'.$order->getId(), $request->request->get('_token'))) {
+
+            $status = $order->getStatus()->getName();
+            if ($status === 'En préparation' || $status === 'Servie') {
+                $stockManager->updateStock($order, true);
+            }
+
             $em->remove($order);
             $em->flush();
-            $this->addFlash('success', 'Commande supprimée.');
+            $this->addFlash('success', 'Commande supprimée et stocks restaurés si nécessaire.');
         }
+
+        return $this->redirectToRoute('order_index');
+    }
+
+    #[Route('/{id}/update-status/{status}', name: 'order_update_status', methods: ['GET', 'POST'])]
+    public function updateStatus(
+        Order $order,
+        string $status,
+        EntityManagerInterface $em,
+        StockManager $stockManager
+    ): Response {
+        $newStatus = $em->getRepository(OrderStatus::class)->findOneBy(['name' => $status]);
+
+        if (!$newStatus) {
+            $this->addFlash('error', 'Statut introuvable.');
+            return $this->redirectToRoute('order_index');
+        }
+
+        if ($status === 'En préparation' && $order->getStatus()->getName() === 'Prise') {
+            $stockManager->updateStock($order, false);
+            $this->addFlash('success', 'Commande validée et stocks mis à jour !');
+        }
+
+        $order->setStatus($newStatus);
+        $em->flush();
 
         return $this->redirectToRoute('order_index');
     }

@@ -30,9 +30,16 @@ class MenuItem
     #[ORM\OneToMany(targetEntity: OrderItem::class, mappedBy: 'menuItem')]
     private Collection $orderItems;
 
+    /**
+     * @var Collection<int, RecipeIngredient>
+     */
+    #[ORM\OneToMany(targetEntity: RecipeIngredient::class, mappedBy: 'menuItem', cascade: ['persist', 'remove'], orphanRemoval: true)]
+    private Collection $recipeIngredients;
+
     public function __construct()
     {
         $this->orderItems = new ArrayCollection();
+        $this->recipeIngredients = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -100,6 +107,36 @@ class MenuItem
             // set the owning side to null (unless already changed)
             if ($orderItem->getMenuItem() === $this) {
                 $orderItem->setMenuItem(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, RecipeIngredient>
+     */
+    public function getRecipeIngredients(): Collection
+    {
+        return $this->recipeIngredients;
+    }
+
+    public function addRecipeIngredient(RecipeIngredient $recipeIngredient): static
+    {
+        if (!$this->recipeIngredients->contains($recipeIngredient)) {
+            $this->recipeIngredients->add($recipeIngredient);
+            $recipeIngredient->setMenuItem($this);
+        }
+
+        return $this;
+    }
+
+    public function removeRecipeIngredient(RecipeIngredient $recipeIngredient): static
+    {
+        if ($this->recipeIngredients->removeElement($recipeIngredient)) {
+            // set the owning side to null (unless already changed)
+            if ($recipeIngredient->getMenuItem() === $this) {
+                $recipeIngredient->setMenuItem(null);
             }
         }
 
