@@ -67,7 +67,7 @@ class ChatBotController extends AbstractController
 
         if (str_contains($message, 'réserver') || str_contains($message, 'reservation')) {
             return new JsonResponse(['reply' => 'Pour réserver une table, cliquez sur <a href="/reservation/new" class="fw-bold text-white">Réservation</a>,
-                                                 Pour voir votre réservation, envoyez moi votre code']);
+                                                 Pour voir votre réservation, envoyez-moi votre code']);
         }
 
         if (str_contains($message, 'bonjour') || str_contains($message, 'salut')) {
@@ -90,7 +90,7 @@ class ChatBotController extends AbstractController
                     ),
                 ]);
             } else {
-                return new JsonResponse(['reply' => 'Je n’ai trouvé aucune réservation avec le code. Veillez à donner le code en premier.']);
+                return new JsonResponse(['reply' => "Je n’ai trouvé aucune réservation avec le code $code. Veillez à donner le code en premier."]);
             }
         }
 
