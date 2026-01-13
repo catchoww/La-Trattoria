@@ -36,17 +36,19 @@
                         {% if reservation.status == 'passée' %}
                         <div class="mt-3">
                             <a href="{{ path('employee_reservation_update', {id: reservation.id}) }}"
-                               class="btn btn-success btn-sm">
+                               class="btn btn-primary btn-sm">
                                 Modifier
                             </a>
+                        </div>
                         {% else%}
                         <div class="mt-3">
                             <a href="#" class="btn btn-danger btn-sm">
                                 Non Modifiable
                             </a>
-                        {% endif %}
-
                         </div>
+
+                            {% endif %}
+
                             {% if reservation.status == 'passée' %}
                             <div class="mt-3">
 
