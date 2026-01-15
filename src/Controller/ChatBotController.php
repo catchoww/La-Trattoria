@@ -57,7 +57,7 @@ class ChatBotController extends AbstractController
         }
 
         if ((str_contains($message, 'informations') && str_contains($message, 'reservation'))
-            || (str_contains($message, 'informations') && str_contains($message, 'réservation'))) {
+            || (str_contains($message, 'information') && str_contains($message, 'réservations'))) {
             return new JsonResponse(['reply' => 'si vous recherchez des informations quant à vos réservations, envoyez votre code ou prenez contact avec le restarant']);
         }
 

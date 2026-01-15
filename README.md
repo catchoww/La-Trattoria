@@ -51,7 +51,12 @@ git clone https://iut-info.univ-reims.fr/gitlab/re0055/sae3.01.real.git
 cd la-trattoria
 composer install --no-dev --optimize-autoloader
 ```
+Pour le CSS en production:
+```bash
+php bin/console assets:install
+php bin/console asset-map:compile
 
+```
 ### Configuration de l'environnement
 
 Créer un fichier `.env.local` pour surcharger la configuration de production :

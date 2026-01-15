@@ -6,6 +6,7 @@ use App\Entity\Reservation;
 use App\Form\ReservationType;
 use App\Repository\ReservationRepository;
 use App\Service\ReservationManager;
+use App\Service\ReservationUpdateManager;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -130,5 +131,35 @@ final class ReservationController extends AbstractController
         $em->flush();
 
         return $this->redirectToRoute('employee_reservation_view');
+    }
+
+
+    // route pour update les réservations
+    #[Route('/update/{id}', name: 'employee_reservation_update')]
+    public function update(
+        Reservation $reservation,
+        Request $request,
+        ReservationUpdateManager $editManager,
+    ): Response {
+        $form = $this->createForm(ReservationType::class, $reservation, ['is_edit' => true]);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $result = $editManager->updateReservation($reservation);
+
+            if (isset($result['error'])) {
+                $this->addFlash('danger', $result['error']);
+            } else {
+                $this->addFlash('success', 'La réservation a été mise à jour.');
+
+                return $this->redirectToRoute('employee_reservation_view');
+            }
+        }
+
+        return $this->render('employee/reservation/update.html.twig',
+            [
+                'form' => $form->createView(),
+                'reservation' => $reservation,
+            ]);
     }
 }
