@@ -101,6 +101,13 @@
         "fix:twigcs": [
             "vendor/bin/twig-cs-fixer lint --fix"
         ],
+        "test:codeception": [
+            "php vendor/bin/codecept clean",
+            "php bin/console doctrine:database:drop --force --quiet --env=test",
+            "php bin/console doctrine:database:create --quiet --env=test",
+            "php bin/console doctrine:schema:create --quiet --env=test",
+            "php vendor/bin/codecept run"
+        ],
         "test" : [
             "@test:phpcs",
             "@test:twigcs",
@@ -129,6 +136,7 @@
         "fix:phpcs": "Corrige toutes les erreurs de formatage du code PHP",
         "test:twigcs": "Exécute tous les tests de formatage du code TWIG",
         "fix:twigcs": "Corrige toutes les erreurs de formatage du code TWIG",
+        "test:codeception": "lance un nettoiage du repertoire '_output'+ Destruction silencieuse forcée de la base de données + Création silencieuse de la base de données + Création silencieuse du schéma de la base de données  + les generations de codecepion et lance les tests de codeceptions",
         "test": "Exécute tous les tests",
         "fix": "Corrige les erreurs de formatage du code PHP et TWIG"
     },
@@ -144,6 +152,7 @@
     "require-dev": {
         "codeception/codeception": "^5.3.3",
         "codeception/module-asserts": "^3.2.1",
+        "codeception/module-doctrine": "^3.3",
         "codeception/module-symfony": "^3.8",
         "doctrine/doctrine-fixtures-bundle": "^4.3.1",
         "friendsofphp/php-cs-fixer": "^3.92.3",
