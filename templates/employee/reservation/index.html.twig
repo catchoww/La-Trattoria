@@ -26,7 +26,6 @@
             Cette semaine
         </a>
 
-
         <form method="get" action="{{ path('employee_reservation_view') }}" class="d-inline-flex">
             <input type="date" name="selected_date" class="form-control form-control-sm me-2" required>
             <input type="hidden" name="filter" value="date">
@@ -61,22 +60,19 @@
 
     </div>
 
-
-
-    {% include 'reservation/_reservation.html.twig' with {
+    {{ include('reservation/_reservation.html.twig', {
         reservations: reservations,
         titre: {
-            'day': 'Réservations du jour',
-            'week': 'Réservations de la semaine',
-            'all': 'Toutes les réservations',
-            'passed': 'Réservations passées',
-            'pending': 'Réservations en attente',
-            'cancelled': 'Réservations annulées',
-            'date': "Réservations du " ~ (selectedDate ? selectedDate|date('d/m/Y') : ''),
-            'month': "Réservations de " ~ (selectedMonth ? selectedMonth|date('F Y') : ''),
+            day: 'Réservations du jour',
+            week: 'Réservations de la semaine',
+            all: 'Toutes les réservations',
+            passed: 'Réservations passées',
+            pending: 'Réservations en attente',
+            cancelled: 'Réservations annulées',
+            date: 'Réservations du ' ~ (selectedDate ? selectedDate|date('d/m/Y') : ''),
+            month: 'Réservations de ' ~ (selectedMonth ? selectedMonth|date('F Y') : ''),
         }[filter] ?? 'Réservations',
-        filtre: filter
-    } %}
-
+        filtre: filter,
+    }) }}
 
 {% endblock %}

@@ -65,6 +65,4 @@ class StockItem
 
         return $this;
     }
-
-
 }

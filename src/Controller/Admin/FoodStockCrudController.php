@@ -31,11 +31,14 @@ class FoodStockCrudController extends AbstractCrudController
                             '<span class="badge badge-danger" style="background-color: #dc3545;">%d</span>',
                             $value);
                     }
+
                     return $value;
                 }),
             DateField::new('expirationDate', 'Date de péremption')
                 ->formatValue(function ($value, $entity) {
-                    if (!$value) return '';
+                    if (!$value) {
+                        return '';
+                    }
                     $limitDate = (new \DateTime())->modify('+7 days');
                     if ($entity->getExpirationDate() <= $limitDate) {
                         return sprintf(
@@ -43,6 +46,7 @@ class FoodStockCrudController extends AbstractCrudController
                             $value->format('d/m/Y')
                         );
                     }
+
                     return $value->format('d/m/Y');
                 }),
         ];

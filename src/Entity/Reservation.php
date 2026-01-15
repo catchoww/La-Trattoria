@@ -55,10 +55,8 @@ class Reservation
         }
     }
 
-
     #[ORM\Column(length: 20)]
     private ?string $status = 'passée';
-
 
     public function getStatus(): ?string
     {
@@ -68,9 +66,9 @@ class Reservation
     public function setStatus(string $status): self
     {
         $this->status = $status;
+
         return $this;
     }
-
 
     public function getCode(): ?string
     {

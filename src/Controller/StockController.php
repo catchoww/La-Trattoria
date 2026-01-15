@@ -23,14 +23,14 @@ final class StockController extends AbstractController
         foreach ($stockItems as $item) {
             if ($item instanceof FoodStock) {
                 if ($item->getQuantity() < 5) {
-                    $alerts['lowStock']++;
+                    ++$alerts['lowStock'];
                 }
                 if ($item->getExpirationDate() <= $dateThreshold) {
-                    $alerts['shortDlc']++;
+                    ++$alerts['shortDlc'];
                 }
-            } else if ($item instanceof EquipmentStock) {
-                if ($item->getConditionState() === 'À remplacer') {
-                    $alerts['badCondition']++;
+            } elseif ($item instanceof EquipmentStock) {
+                if ('À remplacer' === $item->getConditionState()) {
+                    ++$alerts['badCondition'];
                 }
             }
         }

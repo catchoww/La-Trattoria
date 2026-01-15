@@ -175,7 +175,6 @@ class ReservationRepository extends ServiceEntityRepository
             ->getResult();
     }
 
-
     public function findByDate(\DateTimeInterface $date): array
     {
         return $this->createQueryBuilder('r')
@@ -200,6 +199,4 @@ class ReservationRepository extends ServiceEntityRepository
             ->getQuery()
             ->getResult();
     }
-
-
 }

@@ -33,11 +33,12 @@ class EquipmentStockCrudController extends AbstractCrudController
                     'À remplacer' => 'À remplacer',
                 ])
                 ->formatValue(function ($value) {
-                    if ($value === 'À remplacer') {
+                    if ('À remplacer' === $value) {
                         return sprintf(
                             '<span class="badge badge-danger" style="background-color: #dc3545;">%s</span>',
                             $value);
                     }
+
                     return $value;
                 }),
         ];

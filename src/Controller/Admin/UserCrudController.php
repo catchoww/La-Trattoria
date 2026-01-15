@@ -84,7 +84,6 @@ class UserCrudController extends AbstractCrudController
     public function persistEntity(EntityManagerInterface $entityManager, $entityInstance): void
     {
         if ($entityInstance instanceof User) {
-
             $tempPassword = bin2hex(random_bytes(4));
 
             $hashed = $this->passwordHasher->hashPassword($entityInstance, $tempPassword);
@@ -112,7 +111,6 @@ class UserCrudController extends AbstractCrudController
     public function updateEntity(EntityManagerInterface $entityManager, $entityInstance): void
     {
         if ($entityInstance instanceof User) {
-
             $roles = $entityInstance->getRoles();
 
             if (!empty($roles)) {

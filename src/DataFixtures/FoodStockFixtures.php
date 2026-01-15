@@ -10,8 +10,9 @@ use Doctrine\Persistence\ObjectManager;
 class FoodStockFixtures extends Fixture
 {
     public function __construct(
-        private FoodStockJsonLoader $loader
-    ) {}
+        private FoodStockJsonLoader $loader,
+    ) {
+    }
 
     public function load(ObjectManager $manager): void
     {

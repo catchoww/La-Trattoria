@@ -2,12 +2,12 @@
 
 namespace App\Controller\Admin;
 
-use App\Entity\Restaurant;
 use App\Entity\EquipmentStock;
 use App\Entity\FoodStock;
 use App\Entity\MenuCategory;
-use App\Entity\User;
 use App\Entity\MenuItem;
+use App\Entity\Restaurant;
+use App\Entity\User;
 use App\Repository\StockItemRepository;
 use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminDashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Assets;
@@ -72,7 +72,6 @@ class DashboardController extends AbstractDashboardController
 
         yield ConfigMenu::section('Restaurant');
         yield ConfigMenu::linkToCrud('Informations du restaurant', 'fas fa-store', Restaurant::class);
-
 
         yield ConfigMenu::section('Utilisateurs');
         yield ConfigMenu::linkToCrud('Employés', 'fa fa-user', User::class);

@@ -7,11 +7,12 @@ use App\Repository\MenuItemRepository;
 class MenuOrderService
 {
     public function __construct(
-        private readonly MenuItemRepository $menuItemRepository
-    ) {}
+        private readonly MenuItemRepository $menuItemRepository,
+    ) {
+    }
 
     /**
-     * Récupère tous les items et les trie par catégorie dans un tableau
+     * Récupère tous les items et les trie par catégorie dans un tableau.
      */
     public function getMenuOrganizedByCategory(): array
     {

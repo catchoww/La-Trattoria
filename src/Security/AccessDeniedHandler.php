@@ -17,9 +17,6 @@ class AccessDeniedHandler implements AccessDeniedHandlerInterface
     ) {
     }
 
-    /**
-     * @inheritDoc
-     */
     public function handle(Request $request, AccessDeniedException $accessDeniedException): RedirectResponse
     {
         $user = $this->security->getUser();

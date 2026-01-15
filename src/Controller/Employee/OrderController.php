@@ -150,12 +150,11 @@ final class OrderController extends AbstractController
         Request $request,
         Order $order,
         EntityManagerInterface $em,
-        StockManager $stockManager)
-    : Response {
+        StockManager $stockManager): Response
+    {
         if ($this->isCsrfTokenValid('delete'.$order->getId(), $request->request->get('_token'))) {
-
             $status = $order->getStatus()->getName();
-            if ($status === 'En préparation' || $status === 'Servie') {
+            if ('En préparation' === $status || 'Servie' === $status) {
                 $stockManager->updateStock($order, true);
             }
 
@@ -172,16 +171,17 @@ final class OrderController extends AbstractController
         Order $order,
         string $status,
         EntityManagerInterface $em,
-        StockManager $stockManager
+        StockManager $stockManager,
     ): Response {
         $newStatus = $em->getRepository(OrderStatus::class)->findOneBy(['name' => $status]);
 
         if (!$newStatus) {
             $this->addFlash('error', 'Statut introuvable.');
+
             return $this->redirectToRoute('employee_order_index');
         }
 
-        if ($status === 'En préparation' && $order->getStatus()->getName() === 'Prise') {
+        if ('En préparation' === $status && 'Prise' === $order->getStatus()->getName()) {
             $stockManager->updateStock($order, false);
             $this->addFlash('success', 'Commande validée et stocks mis à jour !');
         }

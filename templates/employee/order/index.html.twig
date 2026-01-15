@@ -42,7 +42,7 @@
 
                                 {# --- BOUTON D'ACTION (DÉDUIT LE STOCK) --- #}
                                 <div class="px-3 mt-3">
-                                    <a href="{{ path('order_update_status', {'id': order.id, 'status': 'En préparation'}) }}"
+                                    <a href="{{ path('order_update_status', {id: order.id, status: 'En préparation'}) }}"
                                        class="btn btn-success w-100 btn-sm fw-bold">
                                         <i class="fas fa-fire"></i> Envoyer en Cuisine
                                     </a>
@@ -97,7 +97,7 @@
 
                                 {# --- BOUTON D'ACTION (PASSE EN SERVIE) --- #}
                                 <div class="px-3 mt-3">
-                                    <a href="{{ path('order_update_status', {'id': order.id, 'status': 'Servie'}) }}"
+                                    <a href="{{ path('order_update_status', {id: order.id, status: 'Servie'}) }}"
                                        class="btn btn-info w-100 btn-sm fw-bold text-white">
                                         <i class="fas fa-bell"></i> Servir
                                     </a>
