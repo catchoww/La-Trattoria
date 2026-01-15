@@ -1,20 +1,29 @@
-# SAE 3.01 REAL
+# La Trattoria - Application de gestion de restaurant
+**SAE 3.01 REAL**
 
-Bienvenue sur le dépôt du projet La Trattoria. Cette application Web permet la gestion des commandes et des menus d'un
-restaurant.
+La Trattoria est une application Web développée avec Symfony permettant de gérer l'ensemble des opérations internes d'un restaurant : gestion des menus, des commandes, des réservations, des stocks et des utilisateurs.  
+Le projet a été conçu pour être maintenable, sécurisé et adapté à un usage réel, avec un back-office complet et une interface claire.
 
 ## Sommaire
 
 1. [Auteurs](#auteurs)
-2. [Accès à l'application](#accès-à-lapplication)
-3. [Utilisateurs test](#utilisateurs-test)
-4. [Guide de Déploiement](#guide-de-déploiement)
+2. [Fonctionnalités principales](#Fonctionnalités-principales)
+    - [Gestion des utilisateurs](#Gestion-des-utilisateurs)
+    - [Gestion des plats et du menu](#Gestion-des-plats-et-du-menu)
+    - [Gestion des commandes](#Gestion-des-commandes)
+    - [Réservations](#Réservations)
+    - [Gestion des stocks](#Gestion-des-stocks)
+    - [Chatbot](#Chatbot)
+3. [Guide d'utilisation](#Guide-dutilisation)
+4. [Accès à l'application](#accès-à-lapplication)
+5. [Utilisateurs test](#utilisateurs-test)
+6. [Guide de Déploiement](#guide-de-déploiement)
     - [Récupération du code](#récupération-du-code-et-dépendances)
     - [Configuration de l'environnement](#configuration-de-lenvironnement)
     - [Base de données et Fixtures](#base-de-données-et-données-de-test)
     - [Permissions](#configuration-des-permissions)
     - [Configuration Apache](#configuration-apache)
-5. [Scripts utilitaires](#scripts-utilitaires)
+7. [Scripts utilitaires](#scripts-utilitaires)
 
 ## Auteurs
 
@@ -23,6 +32,62 @@ restaurant.
 - Mathis JEUDI
 - Antoine MATHIEU
 - Raphael VERY
+
+## Fonctionnalités principales
+
+### Gestion des utilisateurs
+
+- Authentification sécurisée (Symfony Security)
+- Rôles disponibles :
+  - **ROLE_ADMIN** : accès complet à l'administration
+  - **ROLE_EMPLOYEE** : accès aux fonctionnalités opérationnelles
+- Gestion des comptes via l'interface d'administration
+
+### Gestion des plats et du menu
+
+- CRUD complet sur les plats
+- Gestion des catégories (entrées, plats, desserts, boissons…)
+- Nom, prix, description
+
+### Gestion des commandes
+
+- Création de commandes
+- Ajout de plats à la commande
+- Suivi du statut (prise, en préparation, servi)
+- Calcul automatique du total
+- Association à une table
+
+### Réservations
+
+- Création et gestion des réservations
+- Nombre de couverts, date, heure
+- Consultation sous forme de liste(employé)
+- Mailer pour confirmer la réservation
+
+### Gestion des stocks
+- Suivi des ingrédients
+- Mise à jour automatique en fonction des commandes de plats
+- Alertes de seuil
+
+### Chatbot
+- guider l’utilisateur vers différentes pages du site
+- référer l’utilisateur aux serveurs du restaurant
+- partager les informations d’une réservation (sur authentification)
+- donner le nombre de places à une date - heure
+
+
+## Guide d'utilisation
+
+1. Connexion via les identifiants fournis ci-dessous
+2. Accès au tableau de bord selon le rôle
+3. Navigation via la navbar :
+    - Plats (public)
+    - Catégories (public)
+    - Commandes (employé)
+    - Réservations (employé)
+    - Espace Employé (employé)
+    - Espace Administrateur (admin)
+4. Création / modification / suppression des éléments via les formulaires Symfony
 
 ## Accès à l'application
 
@@ -33,10 +98,10 @@ Le site est déployé sur une machine virtuelle de l'IUT.
 
 ## Utilisateurs test
 
-| Prénom / Nom       | Email            | Mot de passe | Rôles      |
-|--------------------|------------------|--------------|------------|
-| Philippe Etchebest | root@example.com | test         | ROLE_ADMIN |
-| Eloy Spinnler      | user@example.com | test         | ROLE_USER  |
+| Prénom / Nom       | Email            | Mot de passe | Rôles         |
+|--------------------|------------------|--------------|---------------|
+| Philippe Etchebest | root@example.com | test         | ROLE_ADMIN    |
+| Eloy Spinnler      | user@example.com | test         | ROLE_EMPLOYEE |
 
 
 ## Guide de déploiement
