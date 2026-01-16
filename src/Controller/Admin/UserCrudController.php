@@ -131,16 +131,24 @@ class UserCrudController extends AbstractCrudController
         parent::updateEntity($entityManager, $entityInstance);
     }
 
-    // Bouton reset mot de passe dans modifier un employé
     public function configureActions(Actions $actions): Actions
     {
+        // Bouton reset mot de passe
         $resetPassword = Action::new('resetPassword', 'Forcer reset mot de passe')
             ->linkToCrudAction('resetPasswordAction')
-            ->setCssClass('btn btn-warning');
+            ->setCssClass('btn btn-warning')
+            ->displayIf(function ($entity) {
+                return $entity->getId() !== $this->getUser()->getId();
+            });
 
         return $actions
             ->add(Crud::PAGE_EDIT, $resetPassword)
-            ->remove(Crud::PAGE_EDIT, Action::SAVE_AND_CONTINUE);
+            ->remove(Crud::PAGE_EDIT, Action::SAVE_AND_CONTINUE)
+            ->update(Crud::PAGE_INDEX, Action::DELETE, function (Action $action) {
+                return $action->displayIf(function ($entity) {
+                    return $entity->getId() !== $this->getUser()->getId();
+                });
+            });
     }
 
     public function resetPasswordAction(
@@ -155,6 +163,16 @@ class UserCrudController extends AbstractCrudController
             $this->addFlash('danger', 'Utilisateur introuvable.');
 
             return $this->redirect($adminUrlGenerator->setAction('index')->generateUrl());
+        }
+
+        // Empeche l'admin de reset son mot de passe
+        $currentUser = $this->getUser();
+        if ($user === $currentUser) {
+            $this->addFlash('danger', 'Vous ne pouvez pas réinitialiser votre propre mot de passe.');
+
+            return $this->redirect(
+                $adminUrlGenerator->setAction('edit')->setEntityId($id)->generateUrl()
+            );
         }
 
         // Génère un mot de passe aléatoire de 8 caractères hexa(0-9, a-f)
