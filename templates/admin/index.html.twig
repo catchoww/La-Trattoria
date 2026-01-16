@@ -1,5 +1,19 @@
 {% extends '@EasyAdmin/page/content.html.twig' %}
 
+{% block content_title %}Statistiques du restaurant{% endblock %}
+
+{% block head_stylesheets %}
+    {{ parent() }}
+    <style>
+        :root {
+            --body-max-width: 100%;
+        }
+        .container-fluid {
+            padding: 0 20px;
+        }
+    </style>
+{% endblock %}
+
 {% block main %}
     <div class="container-fluid mt-4">
 
@@ -26,6 +40,150 @@
                 <p>Aucune alerte de stock ni de matériel aujourd'hui.</p>
             </div>
         {% endif %}
+
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card mb-4 border-0 shadow-sm">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <div class="text-uppercase text-primary fw-bold text-xs mb-1">Chiffre d'Affaires</div>
+                                    <div class="h3 mb-0 fw-bold">{{ revenue|number_format(2, ',', ' ') }} €</div>
+                                </div>
+                                <i class="fa fa-euro-sign fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card mb-4 border-0 shadow-sm">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <div class="text-uppercase text-primary fw-bold text-xs mb-1">Commandes Aujourd'hui</div>
+                                    <div class="h3 mb-0 fw-bold">{{ orders_today }}</div>
+                                </div>
+                                <i class="fa fa-clipboard-list fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card mb-4 border-0 shadow-sm">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <div class="text-uppercase text-primary fw-bold text-xs mb-1">Panier Moyen</div>
+                                    <div class="h3 mb-0 fw-bold">
+                                        {% if orders_today > 0 %}
+                                            {{ (revenue / orders_today)|number_format(2, ',', ' ') }}
+                                        {% else %}
+                                            {{ orders_today }}
+                                        {% endif %}
+                                        €
+                                    </div>
+                                </div>
+                                <i class="fa fa-shopping-basket fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card mb-4 border-0 shadow-sm">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <div class="text-uppercase text-primary fw-bold text-xs mb-1">Plats Servis</div>
+                                    <div class="h3 mb-0 fw-bold">{{ total_items }}</div>
+                                </div>
+                                <i class="fa fa-utensils fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="card shadow mb-4 h-100">
+                        <div class="card-header py-3">
+                            <h6 class="m-0 fw-bold text-primary">Top Ventes</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-striped">
+                                    <thead>
+                                    <tr>
+                                        <th>Plat</th>
+                                        <th class="text-center">Ventes</th>
+                                        <th class="text-end">Prix unitaire</th>
+                                        <th class="text-end">Prix total</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    {% for plat in best_sellers %}
+                                        <tr>
+                                            <td>{{ plat.name }}</td>
+                                            <td class="fw-bold text-center">{{ plat.totalSold }}</td>
+                                            <td class="text-end">{{ plat.price|number_format(2, ',', ' ') }} €</td>
+                                            <td class="text-end">{{ (plat.price * plat.totalSold)|number_format(2, ',', ' ') }} €</td>
+
+                                        </tr>
+                                    {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 mb-4">
+                    <div class="card shadow mb-4 h-100">
+                        <div class="card-header py-3">
+                            <h6 class="m-0 fw-bold text-primary">Répartition des ventes</h6>
+                        </div>
+                        <div class="card-body d-flex justify-content-center align-items-center">
+                            <div style="width: 100%; height: 300px;">
+                                <canvas id="myPieChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                const ctx = document.getElementById('myPieChart');
+                if (ctx) {
+                    new Chart(ctx, {
+                        type: 'doughnut',
+                        data: {
+                            labels: {{ chart_labels|raw }},
+                            datasets: [{
+                                data: {{ chart_data|raw }},
+                                backgroundColor: ['#4e73df', '#1cc88a', '#36b9cc', '#f6c23e', '#e74a3b', '#858796'],
+                                hoverOffset: 4
+                            }]
+                        },
+                        options: {
+                            maintainAspectRatio: false,
+                            plugins: {
+                                legend: {
+                                    position: 'bottom',
+                                    labels: { color: '#858796' }
+                                }
+                            }
+                        }
+                    });
+                }
+            });
+        </script>
 
         <div class="mt-4">
             <p class="text-muted">Sélectionnez un menu à gauche pour gérer les ressources.</p>

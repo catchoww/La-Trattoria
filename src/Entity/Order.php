@@ -29,8 +29,12 @@ class Order
     #[ORM\OneToMany(targetEntity: OrderItem::class, mappedBy: 'orders', cascade: ['persist', 'remove'], orphanRemoval: true)]
     private Collection $orderItems;
 
+    #[ORM\Column]
+    private ?\DateTime $date = null;
+
     public function __construct()
     {
+        $this->date = new \DateTime();
         $this->orderItems = new ArrayCollection();
     }
 
@@ -52,7 +56,7 @@ class Order
     }
 
     /**
-     * @return Collection<int, MenuItem>
+     * @return orderStatus|null
      */
     public function getStatus(): ?orderStatus
     {
@@ -62,6 +66,18 @@ class Order
     public function setStatus(?orderStatus $status): static
     {
         $this->status = $status;
+
+        return $this;
+    }
+
+    public function getDate(): ?\DateTime
+    {
+        return $this->date;
+    }
+
+    public function setDate(\DateTime $date): static
+    {
+        $this->date = $date;
 
         return $this;
     }
@@ -95,4 +111,5 @@ class Order
 
         return $this;
     }
+
 }

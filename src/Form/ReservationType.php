@@ -60,6 +60,7 @@ class ReservationType extends AbstractType
     {
         $resolver->setDefaults([
             'data_class' => Reservation::class,
+            'is_edit' => false,
         ]);
     }
 }

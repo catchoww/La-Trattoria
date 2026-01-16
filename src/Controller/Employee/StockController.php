@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Controller;
+namespace App\Controller\Employee;
 
 use App\Entity\EquipmentStock;
 use App\Entity\FoodStock;
@@ -11,7 +11,7 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class StockController extends AbstractController
 {
-    #[Route('/employee/stock', name: 'app_stock')]
+    #[Route('/employee/stock', name: 'employee_stock')]
     public function index(StockItemRepository $repository): Response
     {
         $stockItems = $repository->findAll();
@@ -35,7 +35,7 @@ final class StockController extends AbstractController
             }
         }
 
-        return $this->render('stock/index.html.twig', [
+        return $this->render('employee/stock/index.html.twig', [
             'stockItems' => $stockItems,
             'alerts' => $alerts,
         ]);

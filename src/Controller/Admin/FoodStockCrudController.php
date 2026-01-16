@@ -4,13 +4,12 @@ namespace App\Controller\Admin;
 
 use App\Entity\FoodStock;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
-use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\DateField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IntegerField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\MoneyField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 
-class FoodStockCrudController extends AbstractCrudController
+class FoodStockCrudController extends BaseCrudController
 {
     public static function getEntityFqcn(): string
     {
@@ -50,6 +49,7 @@ class FoodStockCrudController extends AbstractCrudController
 
     public function configureCrud(Crud $crud): Crud
     {
+        $crud = parent::configureCrud($crud);
         return $crud
             ->setEntityLabelInSingular('Aliment')
             ->setEntityLabelInPlural('Nourriture')
