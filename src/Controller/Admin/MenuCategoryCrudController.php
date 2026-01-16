@@ -4,12 +4,10 @@ namespace App\Controller\Admin;
 
 use App\Entity\MenuCategory;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
-use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
-use EasyCorp\Bundle\EasyAdminBundle\Field\TextEditorField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 
-class MenuCategoryCrudController extends AbstractCrudController
+class MenuCategoryCrudController extends BaseCrudController
 {
     public static function getEntityFqcn(): string
     {
@@ -18,6 +16,8 @@ class MenuCategoryCrudController extends AbstractCrudController
 
     public function configureCrud(Crud $crud): Crud
     {
+        $crud = parent::configureCrud($crud);
+
         return $crud
             ->setEntityLabelInSingular('Catégorie')
             ->setEntityLabelInPlural('Catégories')

@@ -5,14 +5,13 @@ namespace App\Controller\Admin;
 use App\Entity\MenuItem;
 use App\Form\RecipeIngredientType;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
-use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\CollectionField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\MoneyField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 
-class MenuItemCrudController extends AbstractCrudController
+class MenuItemCrudController extends BaseCrudController
 {
     public static function getEntityFqcn(): string
     {
@@ -21,6 +20,8 @@ class MenuItemCrudController extends AbstractCrudController
 
     public function configureCrud(Crud $crud): Crud
     {
+        $crud = parent::configureCrud($crud);
+
         return $crud
             ->setEntityLabelInSingular('Élément du menu')
             ->setEntityLabelInPlural('Éléments du menu')
