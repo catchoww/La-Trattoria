@@ -72,6 +72,7 @@ class DashboardController extends AbstractDashboardController
 
         yield ConfigMenu::section('Restaurant');
         yield ConfigMenu::linkToCrud('Informations du restaurant', 'fas fa-store', Restaurant::class);
+        yield ConfigMenu::linkToRoute('Rapports', 'fa fa-chart-pie', 'app_admin_stats');
 
 
         yield ConfigMenu::section('Utilisateurs');
