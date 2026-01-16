@@ -16,28 +16,39 @@ class OrderRepository extends ServiceEntityRepository
         parent::__construct($registry, Order::class);
     }
 
-    //    /**
-    //     * @return Order[] Returns an array of Order objects
-    //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('o')
-    //            ->andWhere('o.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('o.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
+    public function countTotalRevenue(): float
+    {
+        return (float) $this->createQueryBuilder('o')
+            ->select('SUM(m.price * oi.quantity)')
+            ->join('o.orderItems', 'oi')
+            ->join('oi.menuItem', 'm')
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
 
-    //    public function findOneBySomeField($value): ?Order
-    //    {
-    //        return $this->createQueryBuilder('o')
-    //            ->andWhere('o.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->getQuery()
-    //            ->getOneOrNullResult()
-    //        ;
-    //    }
+    public function countTodaysOrders(): int
+    {
+        $start = new \DateTime('today midnight');
+        $end = new \DateTime('tomorrow midnight');
+
+        return (int) $this->createQueryBuilder('o')
+            ->select('COUNT(o.id)')
+            ->where('o.date >= :start AND o.date < :end')
+            ->setParameter('start', $start)
+            ->setParameter('end', $end)
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
+
+    public function countTotalItemsSold(): int
+    {
+        return (int) $this->createQueryBuilder('o')
+            ->select('SUM(oi.quantity)')
+            ->join('o.orderItems', 'oi')
+            ->join('oi.menuItem', 'm')
+            ->where('m.menuCategory != :categoryId')
+            ->setParameter('categoryId', 4)
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
 }
