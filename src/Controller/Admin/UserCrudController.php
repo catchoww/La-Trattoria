@@ -7,7 +7,6 @@ use Doctrine\ORM\EntityManagerInterface;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
-use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\ChoiceField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\EmailField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
@@ -17,7 +16,7 @@ use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
-class UserCrudController extends AbstractCrudController
+class UserCrudController extends BaseCrudController
 {
     private UserPasswordHasherInterface $passwordHasher;
     private RequestStack $requestStack;
@@ -35,6 +34,8 @@ class UserCrudController extends AbstractCrudController
 
     public function configureCrud(Crud $crud): Crud
     {
+        $crud = parent::configureCrud($crud);
+
         return $crud
             ->setEntityLabelInSingular('employé')
             ->setEntityLabelInPlural('employés')
@@ -84,7 +85,6 @@ class UserCrudController extends AbstractCrudController
     public function persistEntity(EntityManagerInterface $entityManager, $entityInstance): void
     {
         if ($entityInstance instanceof User) {
-
             $tempPassword = bin2hex(random_bytes(4));
 
             $hashed = $this->passwordHasher->hashPassword($entityInstance, $tempPassword);
@@ -112,7 +112,6 @@ class UserCrudController extends AbstractCrudController
     public function updateEntity(EntityManagerInterface $entityManager, $entityInstance): void
     {
         if ($entityInstance instanceof User) {
-
             $roles = $entityInstance->getRoles();
 
             if (!empty($roles)) {
@@ -131,16 +130,25 @@ class UserCrudController extends AbstractCrudController
         parent::updateEntity($entityManager, $entityInstance);
     }
 
-    // Bouton reset mot de passe dans modifier un employé
     public function configureActions(Actions $actions): Actions
     {
+        $actions = parent::configureActions($actions);
+        // Bouton reset mot de passe
         $resetPassword = Action::new('resetPassword', 'Forcer reset mot de passe')
             ->linkToCrudAction('resetPasswordAction')
-            ->setCssClass('btn btn-warning');
+            ->setCssClass('btn btn-warning')
+            ->displayIf(function ($entity) {
+                return $entity->getId() !== $this->getUser()->getId();
+            });
 
         return $actions
             ->add(Crud::PAGE_EDIT, $resetPassword)
-            ->remove(Crud::PAGE_EDIT, Action::SAVE_AND_CONTINUE);
+            ->remove(Crud::PAGE_EDIT, Action::SAVE_AND_CONTINUE)
+            ->update(Crud::PAGE_INDEX, Action::DELETE, function (Action $action) {
+                return $action->displayIf(function ($entity) {
+                    return $entity->getId() !== $this->getUser()->getId();
+                });
+            });
     }
 
     public function resetPasswordAction(
@@ -155,6 +163,16 @@ class UserCrudController extends AbstractCrudController
             $this->addFlash('danger', 'Utilisateur introuvable.');
 
             return $this->redirect($adminUrlGenerator->setAction('index')->generateUrl());
+        }
+
+        // Empeche l'admin de reset son mot de passe
+        $currentUser = $this->getUser();
+        if ($user === $currentUser) {
+            $this->addFlash('danger', 'Vous ne pouvez pas réinitialiser votre propre mot de passe.');
+
+            return $this->redirect(
+                $adminUrlGenerator->setAction('edit')->setEntityId($id)->generateUrl()
+            );
         }
 
         // Génère un mot de passe aléatoire de 8 caractères hexa(0-9, a-f)

@@ -4,13 +4,12 @@ namespace App\Controller\Admin;
 
 use App\Entity\EquipmentStock;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
-use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\ChoiceField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IntegerField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\MoneyField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 
-class EquipmentStockCrudController extends AbstractCrudController
+class EquipmentStockCrudController extends BaseCrudController
 {
     public static function getEntityFqcn(): string
     {
@@ -45,6 +44,8 @@ class EquipmentStockCrudController extends AbstractCrudController
 
     public function configureCrud(Crud $crud): Crud
     {
+        $crud = parent::configureCrud($crud);
+
         return $crud
             ->setEntityLabelInSingular('Equipement')
             ->setEntityLabelInPlural('Equipements')

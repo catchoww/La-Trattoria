@@ -3,15 +3,14 @@
 namespace App\Controller\Admin;
 
 use App\Entity\Restaurant;
-use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IntegerField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
-use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
-use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
-use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 
-class RestaurantCrudController extends AbstractCrudController
+class RestaurantCrudController extends BaseCrudController
 {
     public static function getEntityFqcn(): string
     {
@@ -20,6 +19,8 @@ class RestaurantCrudController extends AbstractCrudController
 
     public function configureCrud(Crud $crud): Crud
     {
+        $crud = parent::configureCrud($crud);
+
         return $crud
             ->setEntityLabelInSingular('Restaurant')
             ->setEntityLabelInPlural('Restaurants')
@@ -30,6 +31,7 @@ class RestaurantCrudController extends AbstractCrudController
 
     public function configureActions(Actions $actions): Actions
     {
+        $crud = parent::configureActions($actions);
         return $actions
             ->disable(
                 Action::NEW,
@@ -51,5 +53,4 @@ class RestaurantCrudController extends AbstractCrudController
             TextField::new('phone', 'Numéro de téléphone'),
         ];
     }
-
 }
