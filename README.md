@@ -100,7 +100,7 @@ Le site est déployé sur une machine virtuelle de l'IUT.
 
 | Prénom / Nom       | Email            | Mot de passe | Rôles         |
 |--------------------|------------------|--------------|---------------|
-| Philippe Etchebest | root@example.com | test         | ROLE_ADMIN    |
+| Philippe Etchebest | root@example.com | q$5:Y6?~_45H4vrm(;cP2!vpDiNT2n47sT7SZV=         | ROLE_ADMIN    |
 | Eloy Spinnler      | user@example.com | test         | ROLE_EMPLOYEE |
 
 

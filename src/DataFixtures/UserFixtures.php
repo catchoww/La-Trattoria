@@ -16,7 +16,7 @@ class UserFixtures extends Fixture
             'lastname' => 'Etchebest',
             'email' => 'root@example.com',
             'roles' => ['ROLE_ADMIN'],
-            'password' => 'test',
+            'password' => 'q$5:Y6?~_45H4vrm(;cP2!vpDiNT2n47sT7SZV=',
         ]);
 
         // Eloy Spinnler - User
