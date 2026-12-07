@@ -134,7 +134,7 @@ Y insérer et remplacer si nécessaire les configurations spécifiques au serveu
 APP_ENV=prod
 APP_DEBUG=0
 DATABASE_URL="mysql://sae301:sae301@127.0.0.1:3306/la_trattoria?serverVersion=10.2.25-MariaDB&charset=utf8mb4"
-MAILER_DSN=smtp://grossnathan293@gmail.com:jlqgifvjzooxiqry@smtp.gmail.com:587
+MAILER_DSN=smtp://utilisateur:mot-de-passe-application@smtp.gmail.com:587
 ```
 
 ### Base de données et données de test
