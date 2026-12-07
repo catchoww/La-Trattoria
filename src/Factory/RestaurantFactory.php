@@ -35,8 +35,9 @@ final class RestaurantFactory extends PersistentObjectFactory
         return [
             'name' => 'La Trattoria',
             'capacity' => 60,
-            'address' => '7 rue de venizel, Acy',
-            'phone' => self::faker()->numerify('06 ## ## ## ##'),
+            'address' => 'Place Stanislas, 54000 Nancy',
+            // plage ARCEP réservée aux fictions, aucun abonné derrière
+            'phone' => '03 53 01 00 00',
         ];
     }
 

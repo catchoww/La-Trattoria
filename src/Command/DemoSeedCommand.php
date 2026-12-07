@@ -120,7 +120,7 @@ class DemoSeedCommand extends Command
             ->setFirstname($firstname)
             ->setLastname($lastname)
             ->setEmail(sprintf('client%d@example.com', $this->people))
-            ->setPhone(sprintf('06 00 00 %02d %02d', intdiv($this->people, 100), $this->people % 100))
+            ->setPhone(sprintf('06 39 98 %02d %02d', intdiv($this->people, 100), $this->people % 100))
             ->setNbPersons(mt_rand(2, 8))
             ->setDate(\DateTime::createFromImmutable($date))
             ->setTime($time)
