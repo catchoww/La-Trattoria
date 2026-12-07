@@ -2,6 +2,7 @@ twig:
     file_name_pattern: '*.twig'
     globals:
         restaurant: '@App\Service\RestaurantProvider'
+        demo: '%env(bool:APP_DEMO)%'
 
 when@test:
     twig:

@@ -4,6 +4,13 @@
 
 {% block main %}
     <form method="post">
+        {% if demo %}
+            <div class="alert alert-info">
+                Version de démo, remise à zéro toutes les heures.<br>
+                Admin : <code>admin@demo.fr</code> · Employé : <code>employe@demo.fr</code> · mot de passe : <code>demo</code>
+            </div>
+        {% endif %}
+
         {% if error %}
             <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
         {% endif %}

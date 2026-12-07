@@ -16,6 +16,7 @@ Le projet a été conçu pour être maintenable, sécurisé et adapté à un usa
     - [Chatbot](#Chatbot)
 3. [Guide d'utilisation](#Guide-dutilisation)
 4. [Accès à l'application](#accès-à-lapplication)
+    - [Démo en ligne](#démo-en-ligne)
 5. [Utilisateurs test](#utilisateurs-test)
 6. [Guide de Déploiement](#guide-de-déploiement)
     - [Récupération du code](#récupération-du-code-et-dépendances)
@@ -94,6 +95,22 @@ Le projet a été conçu pour être maintenable, sécurisé et adapté à un usa
 Le site est déployé sur une machine virtuelle de l'IUT.
 
 **URL d'accès (Interne/VPN)** : `http://10.31.33.2/`
+
+### Démo en ligne
+
+Une démo publique tourne sur Render, avec l'offre gratuite. Elle est décrite par `render.yaml` : sur Render,
+**New → Blueprint** sur ce dépôt la crée, puis chaque push sur la branche la redéploie.
+
+- Comptes : `admin@demo.fr` (admin) et `employe@demo.fr` (employé), mot de passe `demo`.
+- Sans visite pendant 15 minutes, le service s'endort et met environ une minute à se réveiller.
+- La base est un fichier SQLite construit au build à partir des fixtures. À chaque démarrage puis toutes les heures,
+  elle repart de zéro et `app:demo:seed` y ajoute les comptes de démo, des commandes et des réservations autour du jour.
+
+Pour lancer la même image en local :
+```bash
+docker build -t trattoria-demo .
+docker run --rm -p 8080:10000 -e APP_SECRET=un-secret-local trattoria-demo
+```
 
 
 ## Utilisateurs test

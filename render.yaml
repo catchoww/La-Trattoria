@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: la-trattoria-demo
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /
+    autoDeployTrigger: commit
+    envVars:
+      - key: APP_SECRET
+        generateValue: true
+      # Render termine le HTTPS devant le conteneur
+      - key: SYMFONY_TRUSTED_PROXIES
+        value: REMOTE_ADDR
+      - key: SYMFONY_TRUSTED_HEADERS
+        value: x-forwarded-for,x-forwarded-proto,x-forwarded-host,x-forwarded-port
